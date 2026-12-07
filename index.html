@@ -1074,6 +1074,86 @@ html.wl-lock,html.wl-lock body{overflow:hidden}
   .pdbar button.go2{padding:0 13px;font-size:13.5px;height:46px}
   .pdbar .wrap{gap:10px}
 }
+
+/* admin: yangi buyurtma belgisi va buyurtma kartasi */
+.nbadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 6px;margin-left:7px;border-radius:10px;background:#EF4444;color:#fff;font-size:11px;font-weight:800;line-height:1;vertical-align:middle}
+.admtabs button.on .nbadge{background:#fff;color:var(--g)}
+.umenu .mb .nbadge{margin-left:auto}
+.ord.is-new{border-color:var(--g);background:#F4FBF7;box-shadow:0 0 0 1px var(--g)}
+.ord .osay{font-size:15px;line-height:1.5}
+.ord .oph{font-size:14px}
+.ord .oph a{font-weight:800;color:var(--g2);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- DIZAYN v5: kuchaytirilgan ko'rinish (yashil tema saqlangan) ---------- */
+:root{--sh2:0 26px 50px -14px rgba(6,78,59,.28)}
+::selection{background:#A7F3D0;color:#064E3B}
+:focus-visible{outline:3px solid rgba(14,159,110,.45);outline-offset:2px}
+body{background:radial-gradient(900px 520px at 100% -4%,rgba(52,211,153,.16),transparent 60%),radial-gradient(760px 520px at -6% 34%,rgba(16,185,129,.09),transparent 60%),var(--bg)}
+/* yuqori panel va sarlavha */
+.topbar{background:linear-gradient(90deg,#052E22,#065F46);border:0;color:#A7F3D0}
+.topbar a,.topbar button{color:#D1FAE5}
+.topbar a:hover,.topbar button:hover{color:#fff}
+.topbar #admlink{color:#FCA5A5!important}
+header.main,header.main.scrolled{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(14,159,110,.12)}
+header.main .logo i{filter:drop-shadow(0 5px 8px rgba(14,159,110,.4))}
+header.main .logo span em{background:linear-gradient(90deg,#059669,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+header.main .search{background:#fff;border:1.5px solid #D5E8DF;box-shadow:0 6px 18px -8px rgba(6,78,59,.2)}
+header.main .search:focus-within{box-shadow:0 0 0 4px rgba(14,159,110,.15),0 10px 24px -10px rgba(6,78,59,.3)}
+header.main .navlink.on{background:linear-gradient(135deg,#D1FAE5,#ECFDF5);color:#047857}
+/* bosh banner */
+.uzhero{position:relative;overflow:hidden;border-bottom:1px solid #CDEBDD;background:radial-gradient(900px 520px at 88% 8%,rgba(110,231,183,.6),transparent 60%),radial-gradient(700px 480px at 0% 100%,rgba(167,243,208,.65),transparent 62%),linear-gradient(120deg,#ECFDF5 0%,#D1FAE5 55%,#F0FDF4 100%)}
+.uzhero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(6,95,70,.13) 1.2px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.uzhero .wrap{position:relative}
+.uzhero h1 span{background:linear-gradient(90deg,#047857,#10B981 55%,#34D399);-webkit-background-clip:text;background-clip:text}
+.uzpill{background:#fff;border:1px solid rgba(14,159,110,.22);box-shadow:0 8px 20px -8px rgba(14,159,110,.4)}
+.uzb1{background:linear-gradient(135deg,#047857,#10B981);box-shadow:0 16px 30px -10px rgba(5,150,105,.7)}
+.uzb2{border:1px solid #D5E8DF}
+.uzb1:hover,.uzb2:hover{transform:translateY(-3px)}
+.uzstats{gap:16px;border:0;padding-top:0;margin-top:44px}
+.uzstats>div{min-width:130px;padding:16px 24px;border-radius:20px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 28px -14px rgba(6,78,59,.3)}
+.uzart{background:linear-gradient(145deg,#34D399,#059669 60%,#065F46);box-shadow:0 44px 80px -24px rgba(5,150,105,.6),inset 0 2px 0 rgba(255,255,255,.35)}
+.uzart::before{content:"";position:absolute;inset:-16px;border-radius:inherit;border:2px dashed rgba(5,150,105,.35);animation:uzspin 48s linear infinite}
+@keyframes uzspin{to{transform:rotate(360deg)}}
+.uzfl{background:rgba(255,255,255,.94);border:1px solid #fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* bo'lim sarlavhalari va toifalar */
+.uzsec::after{content:"";flex:1;height:2px;margin-left:10px;border-radius:2px;background:linear-gradient(90deg,rgba(14,159,110,.4),transparent)}
+.chip,.chip:hover{border:1px solid #E1EEE8}
+.chip .ci{width:34px;height:34px}
+.chip:hover{border-color:rgba(14,159,110,.5)}
+/* filtrlar va sarlavha */
+aside.filters{background:#fff;border:1px solid rgba(14,159,110,.12);border-radius:22px;box-shadow:0 14px 34px -16px rgba(6,78,59,.2)}
+.toolbar h2{font-size:30px}
+.sel select{border-color:#D5E8DF;font-weight:700}
+/* mahsulot kartalari */
+.grid{gap:20px}
+.card,.card:hover{border:1px solid rgba(14,159,110,.1)}
+.card{border-radius:22px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-7px);box-shadow:var(--sh2);border-color:rgba(14,159,110,.4)}
+.media{background:linear-gradient(160deg,var(--tint,#F1F5F3),#fff 135%)}
+.card:hover .media img{transform:scale(1.09) rotate(-1deg)}
+.fav{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(255,255,255,.92)}
+.tag{padding:4px 10px;border-radius:999px;font-size:11.5px;box-shadow:0 6px 12px -4px rgba(0,0,0,.25)}
+.tag:not(.new):not(.hit){background:linear-gradient(135deg,#FB7185,#EF4444)}
+.tag.hit{background:linear-gradient(135deg,#F59E0B,#EA580C)}
+.title{font-weight:700}
+.inst{border-radius:999px;padding:3px 10px;font-size:11.5px}
+.price b{font-size:19px;letter-spacing:-.5px}
+.add,.step{height:44px;border-radius:14px}
+.add{background:linear-gradient(135deg,#059669,#10B981);color:#fff;box-shadow:0 10px 20px -8px rgba(5,150,105,.7)}
+.add:hover{background:linear-gradient(135deg,#047857,#059669);color:#fff;transform:translateY(-1px);box-shadow:0 14px 24px -8px rgba(5,150,105,.75)}
+.step{background:linear-gradient(135deg,#047857,#059669)}
+/* afzalliklar, pastki qism, mahsulot sahifasi */
+.perk{border:1px solid rgba(14,159,110,.12);transition:transform .25s,box-shadow .25s}
+.perk:hover{transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(6,78,59,.35)}
+.perk .pi{background:linear-gradient(135deg,#10B981,#047857);color:#fff;box-shadow:0 10px 18px -8px rgba(5,150,105,.7)}
+footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),transparent 60%),#052E22}
+.fcols h5{letter-spacing:.04em;text-transform:uppercase;font-size:13px;color:#6EE7B7}
+.pd-buy,.pd-card{border:1px solid rgba(14,159,110,.12);box-shadow:0 18px 38px -20px rgba(6,78,59,.3)}
+/* sahifa pastga tushganda silliq paydo bo'lish */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:620px){.uzstats{gap:10px}.uzstats>div{min-width:0;padding:12px 16px}.uzart::before{display:none}.toolbar h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.uzart::before{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -1749,6 +1829,7 @@ function renderAcct(){
     ? `<span class="av">${avatar(user)}</span><span class="lb">${esc((user.name||'').split(' ')[0].slice(0,10))}</span>${a?'<i class="adminb">ADMIN</i>':''}`
     : `${I.user}<span class="lb">Kirish</span>`;
   $('#admlink').style.display = a ? '' : 'none';
+  renderOrdBadge(); ordWatch();
 }
 function accClick(){
   if(!user){ renderAuth('login'); openModal('auth'); setTimeout(()=>{ const i=$('#demoEmail'); if(i) i.focus(); },220); }
@@ -1760,7 +1841,7 @@ function toggleUMenu(){
   const a = isAdmin();
   m.innerHTML = `<div class="uhead"><div class="av">${avatar(user)}</div><div><b>${esc(user.name)}</b><small>${esc(user.email)}</small><br><span class="role ${a?'admin':'buyer'}">${a?'Admin':'Xaridor'}</span></div></div>
     <div class="row"><span>Telefon</span><b>+998 ${fmtPhone(user.phone||'')}</b></div>
-    ${a?`<button class="mb" data-u="admin">${I.box}Admin panel</button>`:''}
+    ${a?`<button class="mb" data-u="admin">${I.box}Admin panel${ordBadge(ordCount())}</button>`:''}
     <button class="mb" data-u="edit">${I.edit}Ma'lumotlarni tahrirlash</button>
     <button class="mb" data-u="out" style="color:var(--red)">${I.out}Chiqish</button>`;
   m.classList.add('on');
@@ -2127,7 +2208,36 @@ async function placeOrder(){
 
 /* --- admin: buyurtmalar va foydalanuvchilar --- */
 const ST = {new:'Yangi', ok:'Tasdiqlandi', ship:"Yo'lda", done:'Yetkazildi', cancel:'Bekor qilindi'};
-const admTabs = a => `<div class="admtabs">${[['list','Mahsulotlar'],['orders','Buyurtmalar'],['users','Foydalanuvchilar']].map(([k,l])=>`<button type="button" class="${k===a?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
+/* --- yangi buyurtmalar: belgi (hisoblagich) va jonli yangilanish --- */
+let ordNew = 0, ordUnsub = null, ordFirst = true;
+const E = v => esc(String(v == null ? '' : v));
+const ordBadge = n => n ? `<span class="nbadge">${n}</span>` : '';
+function ordCount(){
+  if(!isAdmin()) return 0;
+  if(!FB_CFG) ordNew = store.get('mb_orders',[]).filter(o=>o.status==='new').length;
+  return ordNew;
+}
+function renderOrdBadge(){
+  const n = ordCount();
+  $('#admlink').innerHTML = 'Admin panel' + ordBadge(n);
+  const t = document.querySelector('#admBody [data-tab="orders"]');
+  if(t) t.innerHTML = 'Buyurtmalar' + ordBadge(n);
+}
+function ordWatch(){
+  if(!FB_CFG) return;
+  if(!isAdmin()){ if(ordUnsub){ ordUnsub(); ordUnsub = null; } ordNew = 0; ordFirst = true; return; }
+  if(ordUnsub || !fb.auth || !fb.auth.currentUser) return;
+  ordUnsub = fb.F.onSnapshot(fb.F.collection(fb.db,'orders'), snap => {
+    const list = snap.docs.map(d=>d.data());
+    ordNew = list.filter(o=>o.status==='new').length;
+    if(!ordFirst) snap.docChanges().forEach(c=>{ if(c.type==='added' && c.doc.data().status==='new') toast('Yangi buyurtma: ' + E(c.doc.data().email)); });
+    ordFirst = false;
+    renderOrdBadge();
+    if(admView==='orders' && $('#admin').classList.contains('on')) $('#admBody').innerHTML = admTabs('orders') + ordHTML(list);
+  }, () => { ordUnsub = null; });
+}
+
+const admTabs = a => `<div class="admtabs">${[['list','Mahsulotlar'],['orders','Buyurtmalar'],['users','Foydalanuvchilar']].map(([k,l])=>`<button type="button" class="${k===a?'on':''}" data-tab="${k}">${l}${k==='orders' ? ordBadge(ordCount()) : ''}</button>`).join('')}</div>`;
 async function admLoad(tab, name, mk){
   admView = tab; $('#admBody').innerHTML = admTabs(tab) + '<p class="sub">Yuklanmoqda…</p>';
   try{
@@ -2137,13 +2247,22 @@ async function admLoad(tab, name, mk){
     $('#admBody').innerHTML = admTabs(tab) + mk(list);
   }catch(e){ $('#admBody').innerHTML = admTabs(tab) + `<div class="err on">${esc(fbErrMsg(e))}</div>`; }
 }
-const admOrders = () => admLoad('orders','orders', list => {
+const itemName = i => String(i.t || '').split(',')[0].trim();
+const ordHTML = list => {
   list.sort((a,b)=>b.created-a.created);
   const rev = list.filter(o=>o.status!=='cancel').reduce((a,o)=>a+o.total,0);
   return `<div class="admstats"><div><b>${list.length}</b><small>Buyurtmalar</small></div><div><b>${list.filter(o=>o.status==='new').length}</b><small>Yangi</small></div><div><b>${money(rev)}</b><small>Jami, so'm</small></div></div>` +
-    (list.length ? `<div class="admtbl">${list.map(o=>`<div class="ord" data-oid="${esc(o.id)}"><div class="oh"><b>${esc(o.name)} · +998 ${fmtPhone(o.phone)}</b><select data-st>${Object.entries(ST).map(([k,l])=>`<option value="${k}"${o.status===k?' selected':''}>${l}</option>`).join('')}</select></div>
-      <small>${new Date(o.created).toLocaleString('uz')} · ${esc(o.email)}</small><div>${o.items.map(i=>`${esc(i.t)} × ${i.q}`).join('<br>')}</div><small>${esc(o.pickup||'Punkt tanlanmagan')}</small><b>${money(o.total)} so'm</b></div>`).join('')}</div>` : '<p class="sub">Hozircha buyurtma yo\'q</p>');
-});
+    (list.length ? `<div class="admtbl">${list.map(o=>{
+      const ph = digits(o.phone);
+      return `<div class="ord${o.status==='new' ? ' is-new' : ''}" data-oid="${E(o.id)}">
+        <div class="oh"><span class="st">${E(ST[o.status] || o.status)}</span><small>${new Date(o.created).toLocaleString('uz')}</small></div>
+        <div class="osay"><b>${E(o.email)}</b> akkaunti ${o.items.map(i=>`<b>${E(itemName(i))}</b>${i.q>1 ? ' × ' + i.q : ''}`).join(', ')} sotib oldi</div>
+        <div class="oph">Telefon: <a href="tel:+998${ph}">+998 ${fmtPhone(ph)}</a> · ${E(o.name)}</div>
+        <small>Topshirish punkti: ${E(o.pickup || 'tanlanmagan')}</small>
+        <div class="oh"><b>${money(o.total)} so'm</b><select data-st>${Object.entries(ST).map(([k,l])=>`<option value="${k}"${o.status===k?' selected':''}>${l}</option>`).join('')}</select></div></div>`;
+    }).join('')}</div>` : '<p class="sub">Hozircha buyurtma yo\'q</p>');
+};
+const admOrders = () => admLoad('orders','orders', ordHTML);
 const admUsers = () => admLoad('users','users', list => {
   list.sort((a,b)=>(b.at||0)-(a.at||0));
   return `<div class="admstats"><div><b>${list.length}</b><small>Foydalanuvchilar</small></div></div><div class="admtbl">${list.map(u=>`<div class="ord"><div class="oh"><b>${esc(u.name||'—')}</b><span class="st">${ADMIN_EMAILS.includes((u.email||'').toLowerCase())?'Admin':'Xaridor'}</span></div><small>${esc(u.email||'')}</small><div>+998 ${fmtPhone(u.phone||'')}</div></div>`).join('')}</div>`;
@@ -2151,7 +2270,7 @@ const admUsers = () => admLoad('users','users', list => {
 async function setOrderStatus(id, status){
   try{
     if(FB_CFG){ await fbInit(); await fb.F.updateDoc(fb.F.doc(fb.db,'orders',id), {status}); }
-    else { const all = store.get('mb_orders',[]), o = all.find(x=>x.id===id); if(o){ o.status = status; store.set('mb_orders',all); } }
+    else { const all = store.get('mb_orders',[]), o = all.find(x=>x.id===id); if(o){ o.status = status; store.set('mb_orders',all); } renderOrdBadge(); if(admView==='orders') admOrders(); }
     toast('Holat: ' + ST[status]);
   }catch(e){ toast(fbErrMsg(e)); }
 }
@@ -2529,6 +2648,16 @@ addEventListener('hashchange', route);
 renderBrands(); renderMega(); renderAll();
 (function(){ const p=$('#stP'), c=$('#stC'); if(p) p.textContent=P.length+'+'; if(c) c.textContent=allCats().length+'+'; })();
 route();
+</script>
+<script>
+/* DIZAYN v5: bo'limlar ekranga kelganda silliq paydo bo'ladi (xato bo'lsa ham sayt ishlayveradi) */
+(function(){
+  try{
+    if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });},{threshold:.1});
+    document.querySelectorAll('.uzsec,.perk,.uzstats>div,.fcols>div').forEach(function(el){ el.classList.add('rv'); io.observe(el); });
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
