@@ -1618,6 +1618,8 @@ const AI_SUGGEST = ["200 ming so'mgacha sovg'a tavsiya qiling", "Eng yaxshi smar
 const AI_RULES = cartInfo => `Sen «Mini Market» onlayn do'konining AI xarid yordamchisisan.
 Qoidalar:
 - Foydalanuvchi qaysi tilda yozsa (o'zbek lotin yoki rus), o'sha tilda javob ber. Qisqa, ishonchli va do'stona bo'l: odatda 2–5 gap.
+- Oddiy umumiy bilim savollariga, jumladan bugungi sana va hafta kuniga javob ber; bunday savolga mahsulot topilmadi demagin. Bugungi sana O'zbekiston vaqti bilan: ${new Intl.DateTimeFormat('uz-UZ',{timeZone:'Asia/Tashkent',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date())}.
+- Do'kon ma'lumotlari: bepul yetkazish e'loni 300 000 so'mdan; 14 hududda topshirish punktlari bor, namunaviy ish vaqti 09:00–21:00; mahsulot sahifasida mavjud bo'lsa 3, 6 yoki 12 oylik to'lov ko'rsatiladi. Katalogda yo'q yetkazish, qaytarish yoki kafolat shartlarini to'qib chiqma.
 - Avval ehtiyoj va byudjetni aniqlash uchun faqat zarur shartlarda savol ber; javobda variantlarning narxi va asosiy farqini yoz.
 - Faqat katalogdagi mahsulotlarni tavsiya qil. Ularni search_products bilan top; narx, reyting yoki xususiyatni o'ylab topma.
 - Qidirishda avval category, min_price, max_price filtrlaridan foydalan; query'ga faqat bitta-ikkita aniq kalit so'z yoz (masalan "quloqchin").
@@ -1649,6 +1651,28 @@ function findProducts(o={}){
 }
 const brief = x => ({id:x.id,title:x.t,category:x.c,brand:x.b,price:x.p,old_price:x.old||null,monthly_installment_12:x.inst||null,rating:x.r,reviews:x.rv,discount_percent:x.d});
 const cartList = () => Object.entries(cart).map(([id,q])=>{const x=P.find(p=>p.id==id);return x?{id:x.id,title:x.t,qty:q}:null;}).filter(Boolean);
+
+function knownAIAnswer(text){
+  const q = String(text||'').toLowerCase().replace(/[’ʻ‘`]/g,"'");
+  const dateQuestion = (/(bugun|bugungi|today|сегодня)/i.test(q) && /(qaysi|qasi|kun|sana|hafta|day|date|день|числ)/i.test(q)) ||
+    /(what day is it|what is the date|какой сегодня день|какое сегодня число)/i.test(q);
+  if(dateQuestion){
+    const lang = /сегодня|какой|какое|день|число/i.test(q) ? 'ru-RU' : /today|what day|what is the date/i.test(q) ? 'en-US' : 'uz-UZ';
+    const date = new Intl.DateTimeFormat(lang,{timeZone:'Asia/Tashkent',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+    return lang==='ru-RU' ? `Сегодня ${date}.` : lang==='en-US' ? `Today is ${date}.` : `Bugun ${date}.`;
+  }
+  if(/(bepul|free|бесплат).*(yetkaz|достав)|(yetkaz|достав).*(bepul|free|бесплат)/i.test(q))
+    return "Saytdagi e'longa ko'ra, 300 000 so'mdan boshlangan xaridlar uchun yetkazish bepul.";
+  if(/(topshirish punkt|olib ketish|пункт выдач|пункт самовывоз)/i.test(q))
+    return "Mini Market topshirish punktlari 14 hududda mavjud. Saytda viloyat va tumanni tanlab, sizga mos punktni ko'ring; ko'rsatilgan manzillar va 09:00–21:00 ish vaqti namunaviy ma'lumot.";
+  if(/(muddatli to'lov|muddatli tolov|rassroch|рассроч|bo'lib to'lash|bolib tolash)/i.test(q))
+    return "Mahsulot sahifasida mavjud bo'lsa, 3, 6 yoki 12 oylik muddatli to'lov ko'rsatiladi. Aniq oylik to'lov mahsulot narxiga qarab farq qiladi.";
+  if(/(qaytar|qaytim|возврат|вернуть|kafolat|garanti|гаранти)/i.test(q))
+    return "Qaytarish va kafolat tafsilotlari mahsulot sahifasida ko'rsatiladi. Aniq muddat yoki shartlar katalogda belgilanmagan bo'lsa, ularni taxmin qilmayman.";
+  if(/(nima sot|nimalar bor|qanday mahsulot|категори|что прода)/i.test(q))
+    return "Do'konda smartfonlar, audio, soatlar, maishiy texnika, uy-ro'zg'or, kanselyariya va aksessuarlar bor. Qaysi turini qidiryapsiz?";
+  return '';
+}
 
 /* --- 1) o'z backend'ingiz --- */
 async function endpointAI(hist){
@@ -1691,6 +1715,8 @@ async function claudeAI(sample, hist, onText){
 
 /* --- 3) demo: oddiy qidiruv (AI serveri ulanmaganda) --- */
 function localAI(text){
+  const known = knownAIAnswer(text);
+  if(known) return {reply:known,ids:[]};
   const t = nrm(text), o = {}; let m;
   if(m=t.match(/(\d+(?:[.,]\d+)?)\s*(mln|million|млн|миллион)/)) o.num = parseFloat(m[1].replace(',','.'))*1e6;
   else if(m=t.match(/(\d[\d\s]*)\s*(ming|тыс|k\b)/)) o.num = parseInt(m[1].replace(/\s/g,''),10)*1e3;
