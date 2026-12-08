@@ -34,6 +34,7 @@ Dizayn: oq sarlavha, yashil aksent, yumshoq kartalar va birinchi kirishda chiqad
 - Savat paneli, sevimlilar (har bir foydalanuvchiga alohida saqlanadi)
 - To'liq moslashuvchan: telefonda pastki menyu, filtrlar pastdan chiqadi
 - AI yordamchi (Market AI): byudjet va ehtiyoj bo'yicha mahsulot tavsiya qiladi, savatga qo'shadi
+- AI yordamchi javobni katalog bilan tekshiradi, mos kelmaydigan model id'larini filtrlaydi va Gemini/Anthropic kalitlari ishlamasa provayderlar orasida zaxira ulanishni sinaydi
 
 **Mahsulot sahifasi** (kartochkaga bosilganda ochiladi, manzil `#/p/<id>`, orqaga tugmasi ishlaydi)
 - Galereya, rang (rasmli yoki rangli) va xotira tanlash, reyting, buyurtmalar soni, kafolat belgisi
