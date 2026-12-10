@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<script>try{ if(localStorage.getItem('mb_welcomed')) document.documentElement.classList.add('wl-seen'); }catch(e){}</script>
+<script>try{ if(localStorage.getItem('mb_welcomed')) document.documentElement.classList.add('wl-seen'); localStorage.removeItem('mb_theme'); }catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mini Market — Katalog</title>
@@ -33,6 +33,15 @@ svg{display:block}
 .topbar .l,.topbar .r{display:flex;gap:22px;align-items:center}
 .topbar .pin{display:flex;gap:6px;align-items:center}
 .topbar .pin .ic{width:15px;height:15px}
+#siteLang{
+  min-width:124px;height:30px;border:1px solid rgba(255,255,255,.22);border-radius:8px;
+  background:rgba(255,255,255,.08);color:inherit;font-size:12px;font-weight:800;
+  padding:0 26px 0 10px;cursor:pointer;outline:none;
+}
+#siteLangMobile{
+  display:none;width:54px;height:36px;border:1.5px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-size:11px;font-weight:800;padding:0 4px;
+}
 
 /* ---------- header ---------- */
 header.main{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);transition:box-shadow .2s}
@@ -266,6 +275,222 @@ footer{background:#0F1C16;color:#9FB0A7;padding:44px 0 30px;font-size:14px}
 .sec{height:46px;padding:0 18px;border-radius:13px;background:var(--bg);font-weight:700;font-size:14px;transition:.15s}
 .sec:hover{background:#E3E9E6}
 .err{color:var(--red);font-size:13px;margin:-4px 0 12px;font-weight:600;display:none}
+/* ---------- login modal reference ---------- */
+#auth .mcard{
+  width:min(552px,calc(100vw - 24px));
+  max-height:calc(100vh - 32px);
+  border-radius:26px;
+  padding:38px 32px 24px;
+  background:#fff;
+  border:0;
+  box-shadow:0 22px 70px rgba(17,24,39,.28);
+  overflow-y:auto;
+}
+#auth .mclose{
+  width:38px;height:38px;
+  right:17px;top:17px;
+  border-radius:50%;
+  background:#F4F6F8;
+  color:#1F2937;
+  box-shadow:none;
+}
+#auth .mlogo{
+  width:54px;height:54px;
+  margin:0 auto 12px;
+  border-radius:50%;
+  background:#EAF0FF;
+  color:#2864F0;
+  border:0;
+  box-shadow:none;
+  transform:none;
+}
+#auth .mlogo .ic{width:30px;height:30px;stroke-width:2.2}
+#auth h3{font-size:29px;line-height:1.15;letter-spacing:-1px;color:#202A3A;margin:0}
+#auth .sub{max-width:470px;margin:8px auto 16px;font-size:17px;line-height:1.5;color:#718096}
+#auth #authBody{width:100%}
+#auth .gbtn{
+  height:58px;
+  border:0;
+  border-radius:11px;
+  background:#252D38;
+  color:#fff;
+  font-size:17px;
+  box-shadow:none;
+}
+#auth .gbtn:hover{background:#1D2430;border:0}
+#auth .gbtn svg{width:21px;height:21px}
+#auth .auth-separator{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:18px 0;
+  color:#6F7B8D;
+  font-size:15px;
+  white-space:nowrap;
+}
+#auth .auth-separator::before,#auth .auth-separator::after{
+  content:"";
+  height:1px;
+  background:#E2E6EC;
+  flex:1;
+}
+#auth .auth-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:0;
+  border-bottom:1px solid #E5E9EF;
+  margin:0 0 18px;
+  background:#fff;
+  box-shadow:none;
+  border-radius:0;
+  overflow:visible;
+  height:52px;
+}
+#auth .auth-tabs button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:52px;
+  color:#69758A;
+  font-size:16px;
+  font-weight:700;
+  border-bottom:3px solid transparent;
+  background:#fff;
+  border-radius:0;
+  box-shadow:none;
+}
+#auth .auth-tabs button.on{
+  color:#2864F0;
+  border-bottom-color:#2864F0;
+  background:#fff;
+  border-radius:0;
+  box-shadow:none;
+  transform:none;
+}
+#auth .auth-tabs svg{width:20px;height:20px}
+#auth .fld{
+  margin:0 0 12px;
+  position:relative;
+}
+#auth .fld>span{
+  color:#39465A;
+  font-size:16px;
+  margin-bottom:7px;
+}
+#auth .fld input,
+#auth .phone{
+  height:58px;
+  border:2px solid #DDE3EA;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:none;
+  font-size:16px;
+}
+#auth .fld input{padding:0 17px}
+#auth .fld input::placeholder{color:#99A1AF}
+#auth .fld input:focus,
+#auth .phone:focus-within{
+  border-color:#AAB8CA;
+  box-shadow:none;
+}
+#auth .password-wrap{position:relative}
+#auth .password-wrap input{width:100%;padding-right:54px}
+#auth .password-toggle{
+  position:absolute;
+  right:13px;
+  top:50%;
+  transform:translateY(-50%);
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  color:#98A5B7;
+}
+#auth .password-toggle svg{width:20px;height:20px}
+#auth .auth-options{
+  display:flex;
+  justify-content:flex-end;
+  margin:-2px 0 8px;
+}
+#auth .auth-options button{
+  color:#2864F0;
+  font-size:14px;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+#auth .auth-lang{
+  position:absolute;
+  left:18px;
+  top:18px;
+  height:36px;
+  min-width:92px;
+  border:1px solid #E2E6EC;
+  border-radius:10px;
+  background:#F8FAFC;
+  color:#39465A;
+  font-size:13px;
+  font-weight:800;
+  text-align:center;
+  outline:none;
+  cursor:pointer;
+}
+#auth .auth-mode{
+  display:flex;
+  width:max-content;
+  max-width:100%;
+  margin:0 auto 16px;
+  padding:4px;
+  border-radius:12px;
+  background:#F1F4F8;
+}
+#auth .auth-mode button{
+  height:38px;
+  padding:0 16px;
+  border-radius:9px;
+  color:#69758A;
+  font-size:14px;
+  font-weight:800;
+}
+#auth .auth-mode button.on{
+  background:#fff;
+  color:#2864F0;
+  box-shadow:0 2px 8px rgba(31,41,55,.09);
+}
+#auth .prim,
+#auth #demoGoPrimary{
+  height:58px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(90deg,#2864F0 0%,#A74AF4 100%);
+  color:#fff;
+  font-size:18px;
+  font-weight:800;
+  box-shadow:none;
+  margin-top:12px;
+}
+#auth .prim:hover,
+#auth #demoGoPrimary:hover{
+  background:linear-gradient(90deg,#2459D8 0%,#9639DF 100%);
+  transform:none;
+  box-shadow:none;
+}
+#auth .note{display:none}
+#auth .err{margin:8px 0 0}
+@media(max-width:620px){
+  #auth .mcard{
+    width:calc(100vw - 24px);
+    max-height:calc(100vh - 24px);
+    padding:34px 18px 20px;
+  }
+  #auth .mlogo{margin-bottom:10px}
+  #auth h3{font-size:22px}
+  #auth .sub{font-size:14px;margin:6px auto 12px}
+  #auth .gbtn,#auth .fld input,#auth .phone,#auth .prim{height:52px}
+  #auth .auth-separator{margin:14px 0;font-size:13px}
+  #auth .auth-tabs,#auth .auth-tabs button{height:46px}
+  #auth .auth-tabs button{font-size:14px}
+  #auth .fld>span{font-size:14px}
+}
 .err.on{display:block}
 .umenu{position:fixed;top:84px;right:max(20px,calc((100vw - 1320px)/2 + 20px));width:300px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(10,20,15,.28);z-index:120;padding:18px;display:none;animation:fade .15s}
 .umenu.on{display:block}
@@ -373,6 +598,7 @@ footer{background:#0F1C16;color:#9FB0A7;padding:44px 0 30px;font-size:14px}
   .perks{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:900px){
+  #siteLangMobile{display:block}
   .topbar{display:none}
   .hrow{grid-template-columns:auto 1fr auto;height:auto;padding:12px 0;gap:10px 12px}
   .catbtn{display:none}
@@ -1193,7 +1419,7 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
 
 <div class="topbar"><div class="wrap">
   <div class="l"><button class="pin" id="pinbtn" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="pinTxt">Punkt tanlang</span></button><a href="#" id="pklink">Topshirish punktlari</a></div>
-  <div class="r"><a href="#" id="admlink" style="display:none;color:#FFB4A8;font-weight:700">Admin panel</a><a href="#">Buyurtmani kuzatish</a><a href="#">Sotuvchi bo'lish</a><button>O'zbekcha ▾</button></div>
+  <div class="r"><a href="#" id="admlink" style="display:none;color:#FFB4A8;font-weight:700">Admin panel</a><a href="#">Buyurtmani kuzatish</a><a href="#">Sotuvchi bo'lish</a><select id="siteLang" aria-label="Sayt tili" onchange="setSiteLanguage&&setSiteLanguage(this.value)"><option value="uz">O'zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></div>
 </div></div>
 
 <header class="main" id="hdr">
@@ -1203,6 +1429,7 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
     <button class="catbtn" id="catbtn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>Katalog</button>
     <form class="search" id="sform"><input id="q" type="search" placeholder="Mahsulot, brend yoki toifa qidiring" autocomplete="off"><button type="submit" aria-label="Qidirish"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4-4"/></svg></button></form>
     <div class="hact">
+      <select id="siteLangMobile" aria-label="Sayt tili" onchange="setSiteLanguage&&setSiteLanguage(this.value)"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
       <button class="hbtn" id="hfav"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.500-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10z"/></svg><span class="lb">Sevimlilar</span><i class="cnt" id="favcnt"></i></button>
       <button class="hbtn" id="hcart"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2.200l2 11h10.500l2-8H6.500"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="17" cy="19.500" r="1.300"/></svg><span class="lb">Savat</span><i class="cnt g" id="cartcnt"></i></button>
       <button class="hbtn" id="hacc"></button>
@@ -1314,7 +1541,7 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
 </aside>
 <div class="modal" id="auth"><div class="mcard">
   <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="mlogo"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div>
+  <div class="mlogo"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c.7-4 3.2-6 7-6s6.3 2 7 6"/></svg></div>
   <h3 id="authT">Kirish</h3><p class="sub" id="authS"></p>
   <div id="authBody"></div>
 </div></div>
@@ -1390,6 +1617,131 @@ const prep = x => { x.old = x.d ? Math.round(x.p/(1-x.d/100)/1000)*1000 : 0; x.i
 
 /* ============ HELPERS ============ */
 const $ = s => document.querySelector(s);
+/* ---------- 3 ta til: O'zbekcha / Русский / English ---------- */
+(function(){
+  const dict = {
+    uz:{
+      "Punkt tanlang":"Punkt tanlang","Topshirish punktlari":"Topshirish punktlari","Admin panel":"Admin panel","Buyurtmani kuzatish":"Buyurtmani kuzatish","Sotuvchi bo'lish":"Sotuvchi bo'lish",
+      "Bosh sahifa":"Bosh sahifa","Katalog":"Katalog","Sevimlilar":"Sevimlilar","Savat":"Savat","Kirish":"Kirish","Profil":"Profil","Yopish":"Yopish",
+      "Mahsulot, brend yoki toifa qidiring":"Mahsulot, brend yoki toifa qidiring","Qidirish":"Qidirish","Mahsulotlar":"Mahsulotlar","Kategoriyalar":"Kategoriyalar","Kategoriyalar":"Kategoriyalar",
+      "AI Yordamchi bilan":"AI Yordamchi bilan","Eng yaxshi mahsulotlarni":"Eng yaxshi mahsulotlarni","AI yordamida":"AI yordamida","toping":"toping",
+      "Bizning AI yordamchimiz sizga kerakli mahsulotni topishda yordam beradi. Savol bering va tavsiyalar oling!":"Bizning AI yordamchimiz sizga kerakli mahsulotni topishda yordam beradi. Savol bering va tavsiyalar oling!",
+      "Xarid qilish":"Xarid qilish","AI bilan suhchat":"AI bilan suhbat","AI bilan suhbat":"AI bilan suhbat","AI Yordam":"AI Yordam","Kategoriyalar":"Kategoriyalar",
+      "Eng yaxshi narxlar":"Eng yaxshi narxlar","Xavfsiz to'lov":"Xavfsiz to'lov","Tez yetkazib berish":"Tez yetkazib berish","Topshirish punktini tanlang":"Topshirish punktini tanlang",
+      "Filtrlar":"Filtrlar","Narx, so'm":"Narx, so'm","dan":"dan","gacha":"gacha","Brend":"Brend","Qo'shimcha":"Qo'shimcha","Reyting 4.5 va undan yuqori":"Reyting 4.5 va undan yuqori","Muddatli to'lov mavjud":"Muddatli to'lov mavjud","Faqat chegirmadagilar":"Faqat chegirmadagilar",
+      "Filtrlarni tozalash":"Filtrlarni tozalash","Natijalarni ko'rsatish":"Natijalarni ko'rsatish","Barcha mahsulotlar":"Barcha mahsulotlar","Filtr":"Filtr",
+      "Tavsiya etilgan":"Tavsiya etilgan","Ommabop":"Ommabop","Avval arzonlari":"Avval arzonlari","Avval qimmatlari":"Avval qimmatlari","Reyting bo'yicha":"Reyting bo'yicha","Chegirma bo'yicha":"Chegirma bo'yicha",
+      "Hech narsa topilmadi":"Hech narsa topilmadi","Filtrlarni o'zgartirib ko'ring yoki qidiruv so'zini qisqartiring.":"Filtrlarni o'zgartirib ko'ring yoki qidiruv so'zini qisqartiring.",
+      "Tez yetkazish":"Tez yetkazish","Ertasi kuni eshigingizgacha":"Ertasi kuni eshigingizgacha","Kafolat":"Kafolat","Asl mahsulotlar, 14 kun ichida qaytarish":"Asl mahsulotlar, 14 kun ichida qaytarish","Muddatli to'lov":"Muddatli to'lov","12 oygacha, ortiqcha to'lovsiz":"12 oygacha, ortiqcha to'lovsiz","24/7 yordam":"24/7 yordam","Savollarga tezkor javob":"Savollarga tezkor javob",
+      "Xaridorlarga":"Xaridorlarga","Buyurtma qanday beriladi":"Buyurtma qanday beriladi","Yetkazib berish":"Yetkazib berish","Qaytarish shartlari":"Qaytarish shartlari","Hamkorlar":"Hamkorlar","Sotuvchi bo'lish":"Sotuvchi bo'lish","Topshirish punkti ochish":"Topshirish punkti ochish","Reklama":"Reklama","Aloqa":"Aloqa",
+      "Minglab mahsulotlar bir joyda. Qulay narxlar, tez yetkazish va ishonchli xizmat.":"Minglab mahsulotlar bir joyda. Qulay narxlar, tez yetkazish va ishonchli xizmat.",
+      "Barcha huquqlar himoyalangan.":"Barcha huquqlar himoyalangan.","Narxlar demo maqsadida ko'rsatilgan.":"Narxlar demo maqsadida ko'rsatilgan.",
+      "Barchasi":"Barchasi","Smartfonlar":"Smartfonlar","Quloqchinlar":"Quloqchinlar","Soatlar":"Soatlar","Noutbuklar":"Noutbuklar","Planshetlar":"Planshetlar","Televizorlar":"Televizorlar","Maishiy texnika":"Maishiy texnika","Aksessuarlar":"Aksessuarlar",
+      "Savatga":"Savatga","Savatga qo'shish":"Savatga qo'shish","Savatni ochish":"Savatni ochish","O'chirish":"O'chirish","Tahrirlash":"Tahrirlash","Kamaytirish":"Kamaytirish","Ko'paytirish":"Ko'paytirish","Sevimlilarga":"Sevimlilarga",
+      "Savatingiz hozircha bo'sh":"Savatingiz hozircha bo'sh","Jami":"Jami","Yetkazish":"Yetkazish","Bepul":"Bepul","Buyurtma berish":"Buyurtma berish","ta mahsulot":"ta mahsulot",
+      "Mahsulot topilmadi":"Mahsulot topilmadi","Katalogga qaytish":"Katalogga qaytish","1 klikda xarid qilish":"1 klikda xarid qilish","Mahsulot tavsifi":"Mahsulot tavsifi","Xususiyatlari":"Xususiyatlari","Hamma sharhlarni ko'rish":"Hamma sharhlarni ko'rish","O'xshash mahsulotlar":"O'xshash mahsulotlar","Birga sotib olishadi":"Birga sotib olishadi",
+      "Bepul yetkazish — 300 000 so'mdan":"Bepul yetkazish — 300 000 so'mdan","0% muddatli to'lov — 12 oygacha":"0% muddatli to'lov — 12 oygacha","14 hududda topshirish punktlari":"14 hududda topshirish punktlari","Market AI — savolingizga javob beradi":"Market AI — savolingizga javob beradi"
+    },
+    ru:{
+      "Punkt tanlang":"Выберите пункт","Topshirish punktlari":"Пункты выдачи","Admin panel":"Панель админа","Buyurtmani kuzatish":"Отследить заказ","Sotuvchi bo'lish":"Стать продавцом",
+      "Bosh sahifa":"Главная","Katalog":"Каталог","Sevimlilar":"Избранное","Savat":"Корзина","Kirish":"Войти","Profil":"Профиль","Yopish":"Закрыть",
+      "Mahsulot, brend yoki toifa qidiring":"Искать товар, бренд или категорию","Qidirish":"Поиск","Mahsulotlar":"Товары","Kategoriyalar":"Категории",
+      "AI Yordamchi bilan":"С AI-помощником","Eng yaxshi mahsulotlarni":"Найдите лучшие товары","AI yordamida":"с помощью AI","toping":" ",
+      "Bizning AI yordamchimiz sizga kerakli mahsulotni topishda yordam beradi. Savol bering va tavsiyalar oling!":"Наш AI-помощник поможет найти нужный товар. Задайте вопрос и получите рекомендации!",
+      "Xarid qilish":"Купить","AI bilan suhchat":"Чат с AI","AI bilan suhbat":"Чат с AI","AI Yordam":"AI-помощь","Eng yaxshi narxlar":"Лучшие цены","Xavfsiz to'lov":"Безопасная оплата","Tez yetkazib berish":"Быстрая доставка","Topshirish punktini tanlang":"Выберите пункт выдачи",
+      "Filtrlar":"Фильтры","Narx, so'm":"Цена, сум","dan":"от","gacha":"до","Brend":"Бренд","Qo'shimcha":"Дополнительно","Reyting 4.5 va undan yuqori":"Рейтинг 4.5 и выше","Muddatli to'lov mavjud":"Есть рассрочка","Faqat chegirmadagilar":"Только со скидкой",
+      "Filtrlarni tozalash":"Сбросить фильтры","Natijalarni ko'rsatish":"Показать результаты","Barcha mahsulotlar":"Все товары","Filtr":"Фильтр",
+      "Tavsiya etilgan":"Рекомендуемые","Ommabop":"Популярные","Avval arzonlari":"Сначала дешёвые","Avval qimmatlari":"Сначала дорогие","Reyting bo'yicha":"По рейтингу","Chegirma bo'yicha":"По скидке",
+      "Hech narsa topilmadi":"Ничего не найдено","Filtrlarni o'zgartirib ko'ring yoki qidiruv so'zini qisqartiring.":"Измените фильтры или сократите поисковый запрос.",
+      "Tez yetkazish":"Быстрая доставка","Ertasi kuni eshigingizgacha":"До двери на следующий день","Kafolat":"Гарантия","Asl mahsulotlar, 14 kun ichida qaytarish":"Оригинальные товары, возврат в течение 14 дней","Muddatli to'lov":"Рассрочка","12 oygacha, ortiqcha to'lovsiz":"До 12 месяцев без переплаты","24/7 yordam":"Поддержка 24/7","Savollarga tezkor javob":"Быстрые ответы",
+      "Xaridorlarga":"Покупателям","Buyurtma qanday beriladi":"Как оформить заказ","Yetkazib berish":"Доставка","Qaytarish shartlari":"Условия возврата","Hamkorlar":"Партнёрам","Topshirish punkti ochish":"Открыть пункт выдачи","Reklama":"Реклама","Aloqa":"Контакты",
+      "Minglab mahsulotlar bir joyda. Qulay narxlar, tez yetkazish va ishonchli xizmat.":"Тысячи товаров в одном месте. Удобные цены, быстрая доставка и надёжный сервис.",
+      "Barcha huquqlar himoyalangan.":"Все права защищены.","Narxlar demo maqsadida ko'rsatilgan.":"Цены указаны в демонстрационных целях.",
+      "Barchasi":"Все","Smartfonlar":"Смартфоны","Quloqchinlar":"Наушники","Soatlar":"Часы","Noutbuklar":"Ноутбуки","Planshetlar":"Планшеты","Televizorlar":"Телевизоры","Maishiy texnika":"Бытовая техника","Aksessuarlar":"Аксессуары",
+      "Savatga":"В корзину","Savatga qo'shish":"Добавить в корзину","Savatni ochish":"Открыть корзину","O'chirish":"Удалить","Tahrirlash":"Изменить","Kamaytirish":"Уменьшить","Ko'paytirish":"Увеличить","Sevimlilarga":"В избранное",
+      "Savatingiz hozircha bo'sh":"Ваша корзина пока пуста","Jami":"Итого","Yetkazish":"Доставка","Bepul":"Бесплатно","Buyurtma berish":"Оформить заказ","ta mahsulot":"товаров",
+      "Mahsulot topilmadi":"Товар не найден","Katalogga qaytish":"Вернуться в каталог","1 klikda xarid qilish":"Купить в 1 клик","Mahsulot tavsifi":"Описание товара","Xususiyatlari":"Характеристики","Hamma sharhlarni ko'rish":"Посмотреть все отзывы","O'xshash mahsulotlar":"Похожие товары","Birga sotib olishadi":"Часто покупают вместе",
+      "Bepul yetkazish — 300 000 so'mdan":"Бесплатная доставка от 300 000 сум","0% muddatli to'lov — 12 oygacha":"0% рассрочка до 12 месяцев","14 hududda topshirish punktlari":"Пункты выдачи в 14 регионах","Market AI — savolingizga javob beradi":"Market AI — отвечает на ваши вопросы","Oq":"Белый","Qora":"Чёрный"
+    },
+    en:{
+      "Punkt tanlang":"Select pickup point","Topshirish punktlari":"Pickup points","Admin panel":"Admin panel","Buyurtmani kuzatish":"Track order","Sotuvchi bo'lish":"Become a seller",
+      "Bosh sahifa":"Home","Katalog":"Catalog","Sevimlilar":"Favorites","Savat":"Cart","Kirish":"Sign in","Profil":"Profile","Yopish":"Close",
+      "Mahsulot, brend yoki toifa qidiring":"Search products, brands or categories","Qidirish":"Search","Mahsulotlar":"Products","Kategoriyalar":"Categories",
+      "AI Yordamchi bilan":"With AI assistant","Eng yaxshi mahsulotlarni":"Find the best products","AI yordamida":"with AI","toping":" ",
+      "Bizning AI yordamchimiz sizga kerakli mahsulotni topishda yordam beradi. Savol bering va tavsiyalar oling!":"Our AI assistant helps you find the right product. Ask a question and get recommendations!",
+      "Xarid qilish":"Shop now","AI bilan suhchat":"Chat with AI","AI bilan suhbat":"Chat with AI","AI Yordam":"AI Assistance","Eng yaxshi narxlar":"Best prices","Xavfsiz to'lov":"Secure payment","Tez yetkazib berish":"Fast delivery","Topshirish punktini tanlang":"Select a pickup point",
+      "Filtrlar":"Filters","Narx, so'm":"Price, sum","dan":"from","gacha":"to","Brend":"Brand","Qo'shimcha":"Additional","Reyting 4.5 va undan yuqori":"Rating 4.5 and above","Muddatli to'lov mavjud":"Installments available","Faqat chegirmadagilar":"Discounted only",
+      "Filtrlarni tozalash":"Clear filters","Natijalarni ko'rsatish":"Show results","Barcha mahsulotlar":"All products","Filtr":"Filter",
+      "Tavsiya etilgan":"Recommended","Ommabop":"Popular","Avval arzonlari":"Price: low to high","Avval qimmatlari":"Price: high to low","Reyting bo'yicha":"By rating","Chegirma bo'yicha":"By discount",
+      "Hech narsa topilmadi":"Nothing found","Filtrlarni o'zgartirib ko'ring yoki qidiruv so'zini qisqartiring.":"Change the filters or shorten your search.",
+      "Tez yetkazish":"Fast delivery","Ertasi kuni eshigingizgacha":"To your door the next day","Kafolat":"Warranty","Asl mahsulotlar, 14 kun ichida qaytarish":"Authentic products, 14-day returns","Muddatli to'lov":"Installments","12 oygacha, ortiqcha to'lovsiz":"Up to 12 months, no extra fees","24/7 yordam":"24/7 support","Savollarga tezkor javob":"Quick answers",
+      "Xaridorlarga":"For customers","Buyurtma qanday beriladi":"How to place an order","Yetkazib berish":"Delivery","Qaytarish shartlari":"Return policy","Hamkorlar":"Partners","Topshirish punkti ochish":"Open a pickup point","Reklama":"Advertising","Aloqa":"Contact",
+      "Minglab mahsulotlar bir joyda. Qulay narxlar, tez yetkazish va ishonchli xizmat.":"Thousands of products in one place. Great prices, fast delivery and reliable service.",
+      "Barcha huquqlar himoyalangan.":"All rights reserved.","Narxlar demo maqsadida ko'rsatilgan.":"Prices are shown for demonstration.",
+      "Barchasi":"All","Smartfonlar":"Smartphones","Quloqchinlar":"Headphones","Soatlar":"Watches","Noutbuklar":"Laptops","Planshetlar":"Tablets","Televizorlar":"Televisions","Maishiy texnika":"Home appliances","Aksessuarlar":"Accessories",
+      "Savatga":"Add","Savatga qo'shish":"Add to cart","Savatni ochish":"Open cart","O'chirish":"Delete","Tahrirlash":"Edit","Kamaytirish":"Decrease","Ko'paytirish":"Increase","Sevimlilarga":"Add to favorites",
+      "Savatingiz hozircha bo'sh":"Your cart is empty","Jami":"Total","Yetkazish":"Delivery","Bepul":"Free","Buyurtma berish":"Place order","ta mahsulot":"items",
+      "Mahsulot topilmadi":"Product not found","Katalogga qaytish":"Back to catalog","1 klikda xarid qilish":"Buy in 1 click","Mahsulot tavsifi":"Product description","Xususiyatlari":"Specifications","Hamma sharhlarni ko'rish":"View all reviews","O'xshash mahsulotlar":"Similar products","Birga sotib olishadi":"Frequently bought together",
+      "Bepul yetkazish — 300 000 so'mdan":"Free delivery from 300,000 sums","0% muddatli to'lov — 12 oygacha":"0% installments up to 12 months","14 hududda topshirish punktlari":"Pickup points in 14 regions","Market AI — savolingizga javob beradi":"Market AI — answers your questions","Oq":"White","Qora":"Black"
+    }
+  };
+  const uz = dict.uz;
+  const reverse = {};
+  Object.keys(dict).forEach(lang=>Object.keys(dict[lang]).forEach(key=>{
+    const value = dict[lang][key];
+    if(value) reverse[value] = key;
+  }));
+  let lang = localStorage.getItem('mb_language') || localStorage.getItem('mb_auth_lang') || 'uz';
+  window.mbSiteLang = lang;
+  document.documentElement.lang = lang;
+  function translateText(text){
+    const key = reverse[text] || (uz[text] ? text : null);
+    return key && dict[lang][key] != null ? dict[lang][key] : text;
+  }
+  function translateDom(root){
+    if(!root) return;
+    const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[]; let n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(node=>{
+      const before=node.nodeValue.trim();
+      if(!before) return;
+      const tr=translateText(before);
+      if(tr!==before && tr!== '') node.nodeValue=node.nodeValue.replace(before,tr);
+    });
+    root.querySelectorAll && root.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{
+      if(el.placeholder){ const tr=translateText(el.placeholder); if(tr!==el.placeholder) el.placeholder=tr; }
+      if(el.getAttribute('aria-label')){ const al=el.getAttribute('aria-label'); const tr=translateText(al); if(tr!==al) el.setAttribute('aria-label',tr); }
+    });
+  }
+  function applyLanguage(next){
+    lang = ['uz','ru','en'].includes(next) ? next : 'uz';
+    window.mbSiteLang = lang;
+    localStorage.setItem('mb_language',lang);
+    localStorage.setItem('mb_auth_lang',lang);
+    document.documentElement.lang=lang;
+    const select=$('#siteLang'); if(select) select.value=lang;
+    const mobile=$('#siteLangMobile'); if(mobile) mobile.value=lang;
+    document.title = lang==='ru' ? 'Мини Маркет — Каталог' : lang==='en' ? 'Mini Market — Catalog' : 'Mini Market — Katalog';
+    translateDom(document.body);
+    if(typeof renderGrid==='function') renderGrid();
+    if(typeof renderCart==='function') renderCart();
+    if(typeof renderAcct==='function') renderAcct();
+    if(typeof renderPickupUI==='function') renderPickupUI();
+  }
+  window.setSiteLanguage=applyLanguage;
+  window.translateSiteText=translateText;
+  document.addEventListener('DOMContentLoaded',()=>{
+    const select=$('#siteLang'); if(select){ select.value=lang; select.addEventListener('change',()=>applyLanguage(select.value)); }
+    applyLanguage(lang);
+  });
+  let observerTimer;
+  const observer=new MutationObserver(()=>{
+    clearTimeout(observerTimer);
+    observerTimer=setTimeout(()=>translateDom(document.body),30);
+  });
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const ICON = {
   phone:'<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/>',
@@ -1896,17 +2248,37 @@ function toggleUMenu(){
 function renderAuth(step){
   const b = $('#authBody'), t = $('#authT'), s = $('#authS');
   if(step==='login'){
-    t.textContent = 'Kirish'; s.textContent = "Xarid qilish va buyurtmalarni kuzatish uchun akkauntga kiring";
+    const lang = localStorage.getItem('mb_auth_lang') || 'uz';
+    const tr = {
+      uz:{title:"Tizimga kirish / Ro'yxatdan o'tish",sub:"Kirish yoki yangi hisob yaratish",google:"Google bilan davom etish",or:"yoki email orqali",login:"Kirish",register:"Ro'yxatdan o'tish",email:"Elektron pochta",emailPh:"name@gmail.com",password:"Parol",passPh:"Parol kiriting",forgot:"Parolni unutdingizmi?",submitLogin:"Tizimga kirish",submitRegister:"Hisob yaratish"},
+      ru:{title:"Вход / Регистрация",sub:"Войдите или создайте новый аккаунт",google:"Продолжить с Google",or:"или через email",login:"Войти",register:"Регистрация",email:"Электронная почта",emailPh:"name@gmail.com",password:"Пароль",passPh:"Введите пароль",forgot:"Забыли пароль?",submitLogin:"Войти",submitRegister:"Создать аккаунт"},
+      en:{title:"Sign in / Create account",sub:"Sign in or create a new account",google:"Continue with Google",or:"or with email",login:"Sign in",register:"Create account",email:"Email",emailPh:"name@gmail.com",password:"Password",passPh:"Enter your password",forgot:"Forgot password?",submitLogin:"Sign in",submitRegister:"Create account"}
+    }[lang] || {};
+    t.textContent = tr.title;
+    s.textContent = tr.sub;
+    window.mbAuthMode = window.mbAuthMode || 'login';
+    window.mbAuthLang = lang;
+    const authGoogle = FB_CFG ? 'fbGo' : (GOOGLE_CLIENT_ID ? null : 'demoGo');
+    b.innerHTML = `<select class="auth-lang" id="authLang" aria-label="Til">
+        <option value="uz"${lang==='uz'?' selected':''}>UZ - O‘zbekcha</option>
+        <option value="ru"${lang==='ru'?' selected':''}>RU - Русский</option>
+        <option value="en"${lang==='en'?' selected':''}>EN - English</option>
+      </select>
+      ${authGoogle ? `<button class="gbtn" id="${authGoogle}" type="button">${G_SVG}${tr.google}</button>` : (GOOGLE_CLIENT_ID ? '<div id="gbtn" style="display:grid;place-items:center;min-height:58px"></div>' : '')}
+      <div class="auth-separator">${tr.or}</div>
+      <div class="auth-mode" role="tablist">
+        <button type="button" data-auth-mode="login" class="${window.mbAuthMode==='login'?'on':''}">${tr.login}</button>
+        <button type="button" data-auth-mode="register" class="${window.mbAuthMode==='register'?'on':''}">${tr.register}</button>
+      </div>
+      <label class="fld"><span>${tr.email} *</span><input id="demoEmail" type="email" placeholder="${tr.emailPh}" autocomplete="email"></label>
+      <label class="fld"><span>${tr.password} *</span><div class="password-wrap"><input id="demoPassword" type="password" placeholder="${tr.passPh}" autocomplete="${window.mbAuthMode==='register'?'new-password':'current-password'}"><button class="password-toggle" type="button" aria-label="${tr.password}"><svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.5"/></svg></button></div></label>
+      <div class="auth-options"><button type="button" id="forgotPassword">${tr.forgot}</button></div>
+      <div class="err" id="authErr"></div>
+      <button class="prim" id="authSubmit" type="button">${window.mbAuthMode==='register'?tr.submitRegister:tr.submitLogin}</button>`;
     if(FB_CFG){
-      b.innerHTML = `<button class="gbtn" id="fbGo" type="button">${G_SVG}Google bilan davom etish</button><div class="err" id="authErr" style="margin-top:12px"></div>`;
+      // Firebase Google and email handlers are attached by the shared auth listeners.
     } else if(GOOGLE_CLIENT_ID){
-      b.innerHTML = '<div id="gbtn" style="display:grid;place-items:center;min-height:46px"></div>';
       initGoogle();
-    } else {
-      b.innerHTML = `<div class="note"><b>Demo rejim.</b> Google ulanmagan, email tekshirilmaydi. Haqiqiy Google bilan kirish uchun <code>GOOGLE_CLIENT_ID</code> ni yozing (README'ga qarang).</div>
-        <label class="fld"><span>Gmail manzilingiz</span><input id="demoEmail" type="email" placeholder="ism@gmail.com" autocomplete="email"></label>
-        <div class="err" id="authErr"></div>
-        <button class="gbtn" id="demoGo" type="button">${G_SVG}Google bilan davom etish</button>`;
     }
   } else {
     t.textContent = "Ma'lumotlaringiz"; s.textContent = "Ism, familiya va telefon raqamingizni kiriting. Bu bir marta so'raladi";
@@ -1918,7 +2290,7 @@ function renderAuth(step){
     setTimeout(()=>{ const i = (user.first && user.last) ? $('#pPhone') : $('#pFirst'); if(i) i.focus(); },220);
   }
 }
-const authErr = msg => { const e = $('#authErr'); if(!e) return; e.textContent = msg; e.classList.add('on'); };
+const authErr = msg => { const e = $('#authErr'); if(!e) return; e.textContent = msg; e.classList.toggle('on', !!msg); };
 function initGoogle(){
   const go = () => {
     google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:onGoogle});
@@ -2084,22 +2456,59 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ i
 document.addEventListener('click',e=>{ if(!e.target.closest('#umenu') && !e.target.closest('#hacc') && !e.target.closest('[data-n=me]')) $('#umenu').classList.remove('on'); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on')); $('#umenu').classList.remove('on'); } });
 $('#authBody').addEventListener('click',e=>{
+  if(e.target.closest('[data-auth-mode]')){
+    const mode = e.target.closest('[data-auth-mode]').dataset.authMode;
+    window.mbAuthMode = mode;
+    renderAuth('login');
+    setTimeout(()=>$('#demoEmail')?.focus(),180);
+    return;
+  }
+  if(e.target.closest('.password-toggle')){
+    const pass = $('#demoPassword');
+    if(pass){ pass.type = pass.type === 'password' ? 'text' : 'password'; }
+  }
   if(e.target.closest('#demoGo')){
     const em = $('#demoEmail').value.trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
     signIn({email:em, name:em.split('@')[0]});
   }
+  if(e.target.closest('#authSubmit')){
+    const em = $('#demoEmail').value.trim().toLowerCase();
+    const pw = $('#demoPassword').value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
+    if(pw.length < 6) return authErr("Parol kamida 6 ta belgidan iborat bo'lsin");
+    if(FB_CFG) fbEmailAuth(em,pw,window.mbAuthMode==='register');
+    else signIn({email:em, name:em.split('@')[0]});
+  }
+  if(e.target.closest('#forgotPassword')){
+    const em = $('#demoEmail') ? $('#demoEmail').value.trim().toLowerCase() : '';
+    if(FB_CFG) return fbResetPassword(em);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("Tiklash uchun email manzil kiriting");
+    authErr("Demo rejimda parol tiklash havolasi yuborilmaydi");
+  }
   if(e.target.closest('#fbGo')) fbLogin();
+  if(e.target.closest('#demoGo')){
+    const em = $('#demoEmail') ? $('#demoEmail').value.trim().toLowerCase() : '';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
+    signIn({email:em,name:em.split('@')[0]});
+  }
   if(e.target.closest('#pSave')) saveProfile();
 });
 $('#authBody').addEventListener('input',e=>{
   if(e.target.id==='pPhone') e.target.value = fmtPhone(e.target.value);
   const er = $('#authErr'); if(er) er.classList.remove('on');
 });
+$('#authBody').addEventListener('change',e=>{
+  if(e.target.id==='authLang'){
+    localStorage.setItem('mb_auth_lang',e.target.value);
+    if(typeof setSiteLanguage==='function') setSiteLanguage(e.target.value);
+    renderAuth('login');
+  }
+});
 $('#admBody').addEventListener('input',()=>{ const er = $('#admErr'); if(er) er.classList.remove('on'); });
 $('#authBody').addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
-  const b = $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
+  const b = $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
 });
 $('#admBody').addEventListener('click',e=>{
   if(!isAdmin()) return;
@@ -2175,7 +2584,9 @@ async function fbLogin(){
   const btn = $('#fbGo'); if(btn) btn.disabled = true;
   try{
     await fbInit(); fbInteractive = true;
-    await fb.A.signInWithPopup(fb.auth, new fb.A.GoogleAuthProvider());
+    const provider = new fb.A.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
+    await fb.A.signInWithPopup(fb.auth, provider);
   }catch(e){
     fbInteractive = false; if(btn) btn.disabled = false;
     const c = e && e.code;
@@ -2183,6 +2594,52 @@ async function fbLogin(){
     authErr(c==='auth/unauthorized-domain' ? "Bu domen Firebase'da ruxsat etilmagan (Authentication → Settings → Authorized domains)"
       : c==='auth/popup-blocked' ? "Brauzer oynani blokladi: popup'larga ruxsat bering"
       : 'Kirishda xatolik: ' + (c || (e && e.message) || e));
+  }
+}
+async function fbEmailAuth(email, password, register){
+  const btn = $('#fbGoPrimary'); if(btn) btn.disabled = true;
+  try{
+    await fbInit(); fbInteractive = true;
+    const result = register
+      ? await fb.A.createUserWithEmailAndPassword(fb.auth, email, password)
+      : await fb.A.signInWithEmailAndPassword(fb.auth, email, password);
+    if(register){
+      await fb.A.sendEmailVerification(result.user);
+      toast("Tasdiqlash havolasi emailingizga yuborildi");
+    }
+  }catch(e){
+    fbInteractive = false;
+    const c = e && e.code;
+    const message = c==='auth/email-already-in-use'
+      ? "Bu email oldin ro'yxatdan o'tgan. Kirish tugmasini tanlang yoki Google orqali kiring."
+      : c==='auth/invalid-credential' || c==='auth/wrong-password'
+        ? "Email yoki parol noto'g'ri. Parolni unutgan bo'lsangiz, tiklash havolasidan foydalaning."
+      : c==='auth/user-not-found'
+        ? "Bunday email topilmadi. Avval ro'yxatdan o'ting."
+      : c==='auth/weak-password'
+        ? "Parol kamida 6 ta belgidan iborat bo'lsin."
+        : c==='auth/too-many-requests'
+          ? "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring."
+          : 'Kirishda xatolik: ' + (c || (e && e.message) || e);
+    authErr(message);
+  }finally{
+    if(btn) btn.disabled = false;
+  }
+}
+async function fbResetPassword(email){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authErr("Parolni tiklash uchun email manzil kiriting");
+  try{
+    await fbInit();
+    await fb.A.sendPasswordResetEmail(fb.auth, email);
+    authErr('');
+    toast("Parolni tiklash havolasi emailingizga yuborildi");
+  }catch(e){
+    const c = e && e.code;
+    authErr(c==='auth/user-not-found'
+      ? "Bunday email bilan akkaunt topilmadi."
+      : c==='auth/invalid-email'
+        ? "Email manzil noto'g'ri."
+        : "Xatolik: " + (c || (e && e.message) || e));
   }
 }
 async function fbSaveProfile(first, last, phone){
