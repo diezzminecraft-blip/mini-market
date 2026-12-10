@@ -55,6 +55,8 @@ Dizayn: oq sarlavha, yashil aksent, yumshoq kartalar va birinchi kirishda chiqad
 
 **Kirish**
 - "Kirish" tugmasi: Google bilan kirish oynasi
+- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, Gmail va parol; keyin Gmail tasdiqi, yoqtirgan rang va telefon tasdig'i
+- "Parolni unutdingizmi?" havolasida Gmail, yoqtirgan rang va telefon ma'lumotlari so'raladi
 - Birinchi kirishda **ism** va **telefon raqam** so'raladi (keyingi kirishlarda so'ralmaydi)
 - Mehmon savati kirgandan keyin foydalanuvchi savatiga qo'shiladi
 
