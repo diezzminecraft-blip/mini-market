@@ -80,7 +80,9 @@ python3 -m http.server 5500
 `firebase-config.js` dagi `window.FIREBASE_CONFIG = null` bo'lsa, sayt **mahalliy rejim**da ishlaydi (ma'lumot faqat shu brauzerda). Sozlama yozilsa, quyidagilar yoqiladi: haqiqiy Google bilan kirish (**Firebase Authentication**), hamma ko'radigan mahsulotlar va foydalanuvchi profillari (**Firestore**), admin huquqi esa serverda **qoidalar** bilan himoyalanadi.
 
 1. [Firebase console](https://console.firebase.google.com/) → **Add project** (Analytics shart emas).
-2. **Build → Authentication → Get started → Sign-in method → Google → Enable** (support email tanlang → Save).
+2. **Build → Authentication → Get started → Sign-in method** bo'limida:
+   - **Google → Enable** (support email tanlang → Save).
+   - **Email/Password → Enable** (email va parol orqali kirishni yoqing → Save).
 3. **Build → Firestore Database → Create database** (production mode, yaqin region).
 4. Firestore → **Rules** bo'limiga `firestore.rules` faylining mazmunini qo'ying → **Publish**. Admin emailini (`diezzminecraft@gmail.com`) o'zgartirsangiz, shu faylda ham o'zgartiring.
 5. **Project settings (⚙) → General → Your apps → Web (</>)** → ilovani ro'yxatdan o'tkazing, chiqqan `firebaseConfig` ni `firebase-config.js` ga yozing.

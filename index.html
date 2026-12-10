@@ -2742,7 +2742,8 @@ async function fbLogin(){
     fbInteractive = false; if(btn) btn.disabled = false;
     const c = e && e.code;
     if(c==='auth/popup-closed-by-user' || c==='auth/cancelled-popup-request') return;
-    authErr(c==='auth/unauthorized-domain' ? "Bu domen Firebase'da ruxsat etilmagan (Authentication → Settings → Authorized domains)"
+    authErr(c==='auth/operation-not-allowed' ? "Firebase'da Google provayderi yoqilmagan. Firebase Console → Authentication → Sign-in method → Google → Enable."
+      : c==='auth/unauthorized-domain' ? "Bu domen Firebase'da ruxsat etilmagan (Authentication → Settings → Authorized domains)"
       : c==='auth/popup-blocked' ? "Brauzer oynani blokladi: popup'larga ruxsat bering"
       : 'Kirishda xatolik: ' + (c || (e && e.message) || e));
   }
@@ -2762,7 +2763,9 @@ async function fbEmailAuth(email, password, register){
   }catch(e){
     fbInteractive = false;
     const c = e && e.code;
-    const message = c==='auth/email-already-in-use'
+    const message = c==='auth/operation-not-allowed'
+      ? "Firebase'da Email/Password provayderi yoqilmagan. Firebase Console → Authentication → Sign-in method → Email/Password → Enable."
+      : c==='auth/email-already-in-use'
       ? "Bu email oldin ro'yxatdan o'tgan. Kirish tugmasini tanlang yoki Google orqali kiring."
       : c==='auth/invalid-credential' || c==='auth/wrong-password'
         ? "Email yoki parol noto'g'ri. Parolni unutgan bo'lsangiz, tiklash havolasidan foydalaning."
@@ -2787,7 +2790,9 @@ async function fbResetPassword(email){
     toast("Parolni tiklash havolasi emailingizga yuborildi");
   }catch(e){
     const c = e && e.code;
-    authErr(c==='auth/user-not-found'
+    authErr(c==='auth/operation-not-allowed'
+      ? "Firebase'da Email/Password provayderi yoqilmagan. Firebase Console → Authentication → Sign-in method → Email/Password → Enable."
+      : c==='auth/user-not-found'
       ? "Bunday email bilan akkaunt topilmadi."
       : c==='auth/invalid-email'
         ? "Email manzil noto'g'ri."
