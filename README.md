@@ -54,9 +54,10 @@ Dizayn: oq sarlavha, yashil aksent, yumshoq kartalar va birinchi kirishda chiqad
 - Punkt nomlari va ish vaqti (09:00–21:00) namuna ma'lumot: haqiqiy manzillar kerak bo'lsa `regions.js` ni kengaytiring
 
 **Kirish**
-- "Kirish" tugmasi: Google bilan kirish oynasi
-- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, Gmail va parol; keyin Gmail tasdiqi, yoqtirgan rang va telefon tasdig'i
-- "Parolni unutdingizmi?" havolasida Gmail, yoqtirgan rang va telefon ma'lumotlari so'raladi
+- Yangi yoki ro'yxatdan o'tmagan foydalanuvchiga sayt ochilganda ro'yxatdan o'tish oynasi birinchi bo'lib chiqadi; hisob tasdiqlanib, profil to'ldirilmaguncha katalog ochilmaydi. Mavjud foydalanuvchi shu oynada **Kirish** bo'limiga o'tishi mumkin.
+- "Kirish" tugmasi: Google bilan kirish oynasi. Google orqali ilk kirishda shu Firebase akkauntiga parol o'rnatiladi; keyingi safar email va parol bilan kirish mumkin.
+- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, Gmail va parol; keyin Gmail tasdiqi, yoqtirgan rangni o'zi yozish va telefon tasdig'i
+- "Parolni unutdingizmi?" havolasida Gmail, yoqtirgan rangni o'zi yozish va telefon ma'lumotlari so'raladi
 - Birinchi kirishda **ism** va **telefon raqam** so'raladi (keyingi kirishlarda so'ralmaydi)
 - Mehmon savati kirgandan keyin foydalanuvchi savatiga qo'shiladi
 

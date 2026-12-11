@@ -249,6 +249,8 @@ footer{background:#0F1C16;color:#9FB0A7;padding:44px 0 30px;font-size:14px}
 
 /* ---------- auth / admin ---------- */
 .modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:16px;background:rgba(10,20,15,.58);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s}
+#auth.required{z-index:10000}
+#auth.required .mclose{display:none}
 .modal.on{opacity:1;pointer-events:auto}
 .mcard{position:relative;width:min(420px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;padding:34px 30px 28px;box-shadow:0 40px 80px rgba(0,0,0,.35);transform:translateY(16px) scale(.97);transition:.25s}
 .modal.on .mcard{transform:none}
@@ -535,6 +537,215 @@ footer{background:#0F1C16;color:#9FB0A7;padding:44px 0 30px;font-size:14px}
   #auth .auth-tabs,#auth .auth-tabs button{height:46px}
   #auth .auth-tabs button{font-size:14px}
   #auth .fld>span{font-size:14px}
+}
+/* ---------- refreshed sign-in and registration ---------- */
+#auth.modal{
+  padding:18px;
+  background:rgba(9,24,17,.68);
+  backdrop-filter:blur(8px);
+}
+#auth .mcard{
+  width:min(488px,calc(100vw - 28px));
+  max-height:calc(100vh - 36px);
+  padding:42px 34px 30px;
+  border:1px solid rgba(14,159,110,.12);
+  border-radius:28px;
+  background:linear-gradient(180deg,#fff 0%,#FCFEFD 100%);
+  box-shadow:0 32px 90px rgba(5,35,23,.32),0 4px 14px rgba(19,32,26,.08);
+  scrollbar-width:thin;
+  scrollbar-color:#C8E6D7 transparent;
+}
+#auth .mcard::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:5px;
+  background:linear-gradient(90deg,#0A7A55,#16B981,#B5E8CE);
+}
+#auth .mclose{
+  width:38px;height:38px;
+  right:16px;top:16px;
+  border-radius:12px;
+  background:#F1F6F3;
+  color:#53645A;
+  transition:background .15s,color .15s,transform .15s;
+}
+#auth .mclose:hover{background:#E4F3EA;color:var(--g2);transform:rotate(5deg)}
+#auth .mlogo{
+  width:58px;height:58px;
+  margin:0 auto 15px;
+  border-radius:19px;
+  background:linear-gradient(145deg,#E7F8EF,#D4F1E1);
+  color:var(--g2);
+  box-shadow:inset 0 0 0 1px rgba(14,159,110,.08);
+  transform:rotate(-5deg);
+}
+#auth .mlogo .ic{width:28px;height:28px;stroke-width:2}
+#auth h3{
+  color:var(--ink);
+  font-size:26px;
+  line-height:1.2;
+  letter-spacing:-.8px;
+}
+#auth .sub{
+  max-width:390px;
+  margin:8px auto 22px;
+  color:var(--mut);
+  font-size:14px;
+  line-height:1.55;
+}
+#auth .auth-lang{
+  left:18px;top:17px;
+  height:34px;min-width:88px;
+  padding:0 8px;
+  border:1px solid #E1EBE5;
+  border-radius:10px;
+  background:#F8FBF9;
+  color:#52645A;
+  font-size:12px;
+}
+#auth .gbtn{
+  height:52px;
+  border:1.5px solid #DDE8E1;
+  border-radius:14px;
+  background:#fff;
+  color:#26382E;
+  font-size:14px;
+  box-shadow:0 2px 6px rgba(19,32,26,.03);
+}
+#auth .gbtn:hover{
+  border-color:#A9D7BC;
+  background:#F8FCF9;
+  box-shadow:0 4px 12px rgba(14,159,110,.08);
+}
+#auth .auth-separator{
+  gap:12px;
+  margin:18px 0;
+  color:#87948C;
+  font-size:12px;
+}
+#auth .auth-separator::before,#auth .auth-separator::after{background:#E7EDE9}
+#auth .auth-mode{
+  width:100%;
+  margin:0 0 20px;
+  padding:4px;
+  border:1px solid #E7EEEA;
+  border-radius:13px;
+  background:#F4F8F5;
+}
+#auth .auth-mode button{
+  flex:1;
+  height:40px;
+  border-radius:9px;
+  color:#718078;
+  font-size:13px;
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+#auth .auth-mode button.on{
+  background:#fff;
+  color:var(--g2);
+  box-shadow:0 2px 7px rgba(19,32,26,.09);
+}
+#auth .fld{margin:0 0 14px}
+#auth .fld>span{
+  margin-bottom:7px;
+  color:#34443B;
+  font-size:13px;
+  font-weight:700;
+}
+#auth .fld input,#auth .fld select,#auth .phone{
+  height:50px;
+  border:1.5px solid #DCE7E0;
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+  font-size:14px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+#auth .fld input{padding:0 14px}
+#auth .fld input::placeholder{color:#A0ADA5}
+#auth .fld input:focus,#auth .fld select:focus,#auth .phone:focus-within{
+  border-color:#36A878;
+  background:#FCFFFD;
+  box-shadow:0 0 0 3px rgba(14,159,110,.11);
+}
+#auth .phone{overflow:hidden}
+#auth .phone b{
+  padding:0 12px;
+  background:#F2F7F4;
+  color:#53645A;
+  font-size:14px;
+}
+#auth .phone input{height:100%;border:0;box-shadow:none;background:transparent}
+#auth .password-wrap input{padding-right:52px}
+#auth .password-toggle{color:#87968D}
+#auth .password-toggle:hover{color:var(--g2)}
+#auth .auth-options{margin:0 0 8px}
+#auth .auth-options button{
+  color:var(--g2);
+  font-size:13px;
+  text-decoration:none;
+}
+#auth .auth-options button:hover{text-decoration:underline;text-underline-offset:3px}
+#auth .prim,#auth #demoGoPrimary{
+  height:52px;
+  margin-top:6px;
+  border-radius:13px;
+  background:linear-gradient(110deg,#0E9F6E,#087A53);
+  color:#fff;
+  font-size:15px;
+  box-shadow:0 8px 18px rgba(14,159,110,.2);
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+#auth .prim:hover,#auth #demoGoPrimary:hover{
+  background:linear-gradient(110deg,#0C9064,#076B49);
+  transform:translateY(-1px);
+  box-shadow:0 10px 22px rgba(14,159,110,.27);
+}
+#auth .auth-steps{gap:8px;margin:0 0 16px}
+#auth .auth-steps span{
+  height:34px;
+  border:1px solid #E6EEEA;
+  border-radius:10px;
+  background:#F6F9F7;
+  color:#76847B;
+  font-size:12px;
+}
+#auth .auth-steps span.on{
+  border-color:#CDE9D8;
+  background:#EAF7EF;
+  color:var(--g2);
+}
+#auth .security-options button{
+  border:1.5px solid #DCE7E0;
+  color:#43534A;
+}
+#auth .security-options button.on{
+  border-color:#8AC9A7;
+  background:#EAF7EF;
+  color:var(--g2);
+}
+#auth .err{font-size:12.5px}
+@media(max-width:620px){
+  #auth.modal{padding:12px}
+  #auth .mcard{
+    width:calc(100vw - 24px);
+    max-height:calc(100vh - 24px);
+    padding:48px 20px 22px;
+    border-radius:23px;
+  }
+  #auth .auth-lang{left:14px;top:13px}
+  #auth .mclose{right:13px;top:13px}
+  #auth .mlogo{width:52px;height:52px;margin-bottom:12px;border-radius:17px}
+  #auth h3{font-size:23px}
+  #auth .sub{font-size:13px;margin:7px auto 18px}
+  #auth .gbtn,#auth .fld input,#auth .fld select,#auth .phone,#auth .prim{height:48px}
+  #auth .auth-mode{margin-bottom:16px}
+  #auth .auth-mode button{height:38px;font-size:12px}
+  #auth .auth-separator{margin:15px 0}
+  #auth .fld>span{font-size:12.5px}
+  #auth .security-options{gap:5px}
+  #auth .security-options button{height:40px;font-size:11px}
 }
 .err.on{display:block}
 .umenu{position:fixed;top:84px;right:max(20px,calc((100vw - 1320px)/2 + 20px));width:300px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(10,20,15,.28);z-index:120;padding:18px;display:none;animation:fade .15s}
@@ -2253,11 +2464,14 @@ const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=
 const saveSession = u => store.set('mb_session',u);
 const isAdmin = () => !!user && ADMIN_EMAILS.some(e=>e.toLowerCase()===user.email.toLowerCase());
 const profiles = () => store.get('mb_profiles',{});
+const savedProfile = user && user.email ? profiles()[user.email.toLowerCase()] : null;
+let authRequired = FB_CFG ? true : !(savedProfile && savedProfile.phone && savedProfile.last && savedProfile.favoriteColor);
+window.mbAuthMode = authRequired ? 'register' : 'login';
 const digits = s => String(s||'').replace(/\D/g,'');
 const fmtPhone = s => { const d = digits(s).slice(0,9); return [d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' '); };
 const avatar = u => u.picture ? `<img src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">` : esc((u.name||u.email||'?').trim().charAt(0).toUpperCase());
-const openModal = id => $('#'+id).classList.add('on');
-const closeModal = id => $('#'+id).classList.remove('on');
+const openModal = id => { const modal=$('#'+id); modal.classList.toggle('required',id==='auth'&&authRequired); modal.classList.add('on'); };
+const closeModal = id => { if(id==='auth'&&authRequired) return; $('#'+id).classList.remove('on'); };
 function armed(btn,cb){
   if(btn.dataset.armed){ clearTimeout(btn._t); cb(); return; }
   btn.dataset.armed = '1'; const html = btn.innerHTML; btn.textContent = 'Aniqmi?';
@@ -2336,9 +2550,7 @@ function renderAuth(step){
       : "Demo rejimda Gmailga xabar yuborish mumkin emas. Quyidagi 6 raqamli kodni kiriting.";
     b.innerHTML = `<div class="auth-steps"><span>1. Shaxsiy ma'lumot</span><span class="on">2. Xavfsizlik</span></div>
       ${!FB_CFG ? `<label class="fld"><span>Tasdiqlash kodi *</span><input id="verifyCode" inputmode="numeric" maxlength="6" placeholder="6 raqamli kod" autocomplete="one-time-code"></label>` : ''}
-      <label class="fld"><span>Yoqtirgan rangingiz *</span>
-        <select id="securityColor"><option value="">Rangni tanlang</option><option value="qizil">Qizil</option><option value="yashil">Yashil</option><option value="ko‘k">Ko‘k</option><option value="qora">Qora</option><option value="oq">Oq</option><option value="sariq">Sariq</option><option value="pushti">Pushti</option></select>
-      </label>
+      <label class="fld"><span>Yoqtirgan rangingiz *</span><input id="securityColor" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
       <label class="fld"><span>Xavfsizlik uchun telefon raqami *</span><div class="phone"><b>+998</b><input id="verifyPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
       ${FB_CFG ? '<button class="sec" id="resendVerification" type="button" style="width:100%;margin:4px 0 10px">Havolani qayta yuborish</button>' : ''}
       <div class="err" id="authErr"></div>
@@ -2348,20 +2560,27 @@ function renderAuth(step){
     t.textContent = "Parolni tiklash";
     s.textContent = "Gmail, yoqtirgan rang va telefon raqamingizni kiriting.";
     b.innerHTML = `<label class="fld"><span>Elektron pochta *</span><input id="recoveryEmail" type="email" placeholder="name@gmail.com" autocomplete="email"></label>
-      <label class="fld"><span>Yoqtirgan rangingiz *</span>
-        <select id="recoveryColor"><option value="">Rangni tanlang</option><option value="qizil">Qizil</option><option value="yashil">Yashil</option><option value="ko‘k">Ko‘k</option><option value="qora">Qora</option><option value="oq">Oq</option><option value="sariq">Sariq</option><option value="pushti">Pushti</option></select>
-      </label>
+      <label class="fld"><span>Yoqtirgan rangingiz *</span><input id="recoveryColor" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
       <label class="fld"><span>Telefon raqam *</span><div class="phone"><b>+998</b><input id="recoveryPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>
       <div class="err" id="authErr"></div>
       <button class="prim" id="recoverySubmit" type="button">Tiklash havolasini yuborish</button>
       <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:10px">Kirishga qaytish</button>`;
     setTimeout(()=>$('#recoveryEmail')?.focus(),220);
+  } else if(step==='setPassword'){
+    t.textContent = "Parol o'rnating";
+    s.textContent = "Google akkauntingizga parol ulang. Keyingi safar email va parol bilan kirasiz.";
+    b.innerHTML = `<label class="fld"><span>Elektron pochta</span><input value="${esc(user.email||'')}" type="email" readonly autocomplete="email"></label>
+      <label class="fld"><span>Yangi parol *</span><input id="googleNewPassword" type="password" placeholder="Kamida 6 ta belgi" autocomplete="new-password"></label>
+      <label class="fld"><span>Parolni takrorlang *</span><input id="googleConfirmPassword" type="password" placeholder="Parolni qayta kiriting" autocomplete="new-password"></label>
+      <div class="err" id="authErr"></div>
+      <button class="prim" id="setPasswordSubmit" type="button">Parolni saqlash va davom etish</button>`;
+    setTimeout(()=>$('#googleNewPassword')?.focus(),220);
   } else {
     t.textContent = "Ma'lumotlaringiz"; s.textContent = "Ism, familiya va telefon raqamingizni kiriting. Bu bir marta so'raladi";
     b.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Ism</span><input id="pFirst" placeholder="Ismingiz" value="${esc(user.first||'')}" maxlength="30" autocomplete="given-name"></label>
       <label class="fld"><span>Familiya</span><input id="pLast" placeholder="Familiyangiz" value="${esc(user.last||'')}" maxlength="30" autocomplete="family-name"></label></div>
       <label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input id="pPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(user.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
-      <label class="fld"><span>Yoqtirgan rangingiz</span><select id="pColor"><option value="">Rangni tanlang</option><option value="qizil"${user.favoriteColor==='qizil'?' selected':''}>Qizil</option><option value="yashil"${user.favoriteColor==='yashil'?' selected':''}>Yashil</option><option value="ko‘k"${user.favoriteColor==='ko‘k'?' selected':''}>Ko‘k</option><option value="qora"${user.favoriteColor==='qora'?' selected':''}>Qora</option><option value="oq"${user.favoriteColor==='oq'?' selected':''}>Oq</option><option value="sariq"${user.favoriteColor==='sariq'?' selected':''}>Sariq</option><option value="pushti"${user.favoriteColor==='pushti'?' selected':''}>Pushti</option></select></label>
+      <label class="fld"><span>Yoqtirgan rangingiz</span><input id="pColor" value="${esc(user.favoriteColor||'')}" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
       <div class="err" id="authErr"></div>
       <button class="prim" id="pSave" type="button">Saqlash va davom etish</button>`;
     setTimeout(()=>{ const i = (user.first && user.last) ? $('#pPhone') : $('#pFirst'); if(i) i.focus(); },220);
@@ -2397,14 +2616,16 @@ function signIn(u, silent){
   Object.entries(guest).forEach(([id,q])=>{ cart[id] = (cart[id]||0) + q; });
   store.set(ukey('mb_cart'),cart); store.set('mb_cart:guest',{});
   favs = new Set(store.get(ukey('mb_favs'),[]));
-  if(window.mbPendingRegistration){
+  if(window.mbNeedsPasswordSetup){
+    authRequired=true; renderAuth('setPassword'); openModal('auth');
+  } else if(window.mbPendingRegistration){
     renderAuth('verify'); openModal('auth');
   } else if(!user.phone || !user.last){ renderAuth('profile'); openModal('auth'); } else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
 }
-function afterAuth(msg){ closeModal('auth'); renderAcct(); renderAll(); if(msg) toast(msg); }
+function afterAuth(msg){ authRequired=false; closeModal('auth'); renderAcct(); renderAll(); if(msg) toast(msg); }
 const PHONE_TAKEN = "Bu telefon raqam boshqa akkauntga ulangan. Boshqa raqam kiriting.";
 async function saveProfile(){
-  const first = $('#pFirst').value.trim(), last = $('#pLast').value.trim(), ph = digits($('#pPhone').value), color=$('#pColor')?$('#pColor').value:'', name = first + ' ' + last;
+  const first = $('#pFirst').value.trim(), last = $('#pLast').value.trim(), ph = digits($('#pPhone').value), color=$('#pColor')?$('#pColor').value.trim().toLowerCase():'', name = first + ' ' + last;
   if(first.length < 2) return authErr('Ismingizni kiriting');
   if(last.length < 2) return authErr('Familiyangizni kiriting');
   if(ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
@@ -2422,10 +2643,11 @@ async function saveProfile(){
 }
 function signOut(){
   if(FB_CFG && fb.auth) fb.A.signOut(fb.auth).catch(()=>{});
-  user = null; saveSession(null);
+  user = null; window.mbNeedsPasswordSetup=false; saveSession(null);
+  authRequired = true; window.mbAuthMode = 'login'; renderAuth('login');
   cart = store.get(ukey('mb_cart'),{}); favs = new Set(store.get(ukey('mb_favs'),[]));
   $('#umenu').classList.remove('on'); closeModal('admin');
-  renderAcct(); renderAll(); toast('Akkauntdan chiqdingiz');
+  renderAcct(); renderAll(); openModal('auth'); toast('Akkauntdan chiqdingiz');
 }
 
 /* --- admin panel --- */
@@ -2532,9 +2754,9 @@ $('#umenu').addEventListener('click',e=>{
   if(a==='edit'){ renderAuth('profile'); openModal('auth'); }
   if(a==='out') signOut();
 });
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m || e.target.closest('.mclose')) m.classList.remove('on'); }));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(m.id==='auth'&&authRequired) return; if(e.target===m || e.target.closest('.mclose')) m.classList.remove('on'); }));
 document.addEventListener('click',e=>{ if(!e.target.closest('#umenu') && !e.target.closest('#hacc') && !e.target.closest('[data-n=me]')) $('#umenu').classList.remove('on'); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on')); $('#umenu').classList.remove('on'); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.modal').forEach(m=>{ if(m.id!=='auth'||!authRequired) m.classList.remove('on'); }); $('#umenu').classList.remove('on'); } });
 $('#authBody').addEventListener('click',e=>{
   if(e.target.closest('[data-auth-mode]')){
     const mode = e.target.closest('[data-auth-mode]').dataset.authMode;
@@ -2578,6 +2800,7 @@ $('#authBody').addEventListener('click',e=>{
     renderAuth('recovery');
     return;
   }
+  if(e.target.closest('#setPasswordSubmit')){ saveGooglePassword(); return; }
   if(e.target.closest('#fbGo')) fbLogin();
   if(e.target.closest('#demoGo')){
     const em = $('#demoEmail') ? $('#demoEmail').value.trim().toLowerCase() : '';
@@ -2587,7 +2810,7 @@ $('#authBody').addEventListener('click',e=>{
   if(e.target.closest('#verifySubmit')){
     const pending = window.mbPendingRegistration;
     if(!pending) return authErr("Ro'yxatdan o'tishni qayta boshlang");
-    const color = $('#securityColor') ? $('#securityColor').value : '';
+    const color = $('#securityColor') ? $('#securityColor').value.trim().toLowerCase() : '';
     const ph = digits($('#verifyPhone') ? $('#verifyPhone').value : '');
     if(!color) return authErr("Yoqtirgan rangingizni tanlang");
     if(ph !== pending.phone) return authErr("Telefon raqam ro'yxatdan o'tishdagi raqam bilan bir xil bo'lsin");
@@ -2627,7 +2850,7 @@ $('#authBody').addEventListener('click',e=>{
   }
   if(e.target.closest('#recoverySubmit')){
     const em = $('#recoveryEmail').value.trim().toLowerCase();
-    const color = $('#recoveryColor').value;
+    const color = $('#recoveryColor').value.trim().toLowerCase();
     const ph = digits($('#recoveryPhone').value);
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
     if(!color) return authErr("Yoqtirgan rangingizni tanlang");
@@ -2657,7 +2880,7 @@ $('#authBody').addEventListener('change',e=>{
 $('#admBody').addEventListener('input',()=>{ const er = $('#admErr'); if(er) er.classList.remove('on'); });
 $('#authBody').addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
-  const b = $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
+  const b = $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
 });
 $('#admBody').addEventListener('click',e=>{
   if(!isAdmin()) return;
@@ -2715,12 +2938,15 @@ async function fbOnAuth(fu){
   try{ const s = await fb.F.getDoc(fb.F.doc(fb.db,'users',fu.uid)); if(s.exists()) prof = s.data(); }catch(e){ console.warn(e); }
   if(prof) fbRestoreState(fu.email, prof);
   const info = {email:fu.email, name:(prof && prof.name) || fu.displayName || '', picture:fu.photoURL || '', phone:prof && prof.phone, first:prof && prof.first, last:prof && prof.last, favoriteColor:prof && prof.favoriteColor};
+  const needsPasswordSetup = fu.providerData.some(p=>p.providerId==='google.com') && !fu.providerData.some(p=>p.providerId==='password');
   if(user && user.email.toLowerCase() === (fu.email||'').toLowerCase()){
     user.name = info.name || user.name; user.phone = info.phone || user.phone; user.first = info.first || user.first; user.last = info.last || user.last; user.favoriteColor=info.favoriteColor||user.favoriteColor;
     saveSession(user); cart = {...store.get(ukey('mb_cart'),{})}; favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll();
     if(window.mbPendingRegistration){ renderAuth('verify'); openModal('auth'); }
+    else if(needsPasswordSetup){ window.mbNeedsPasswordSetup=true; authRequired=true; renderAuth('setPassword'); openModal('auth'); }
     return;
   }
+  window.mbNeedsPasswordSetup = needsPasswordSetup;
   const silent = !fbInteractive; fbInteractive = false;
   signIn(info, silent);
 }
@@ -2777,6 +3003,33 @@ async function fbEmailAuth(email, password, register){
           ? "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring."
           : 'Kirishda xatolik: ' + (c || (e && e.message) || e);
     authErr(message);
+  }finally{
+    if(btn) btn.disabled = false;
+  }
+}
+async function saveGooglePassword(){
+  const password = $('#googleNewPassword').value;
+  const confirmation = $('#googleConfirmPassword').value;
+  if(password.length < 6) return authErr("Parol kamida 6 ta belgidan iborat bo'lsin");
+  if(password !== confirmation) return authErr("Kiritilgan parollar bir xil emas");
+  const btn = $('#setPasswordSubmit');
+  if(btn) btn.disabled = true;
+  try{
+    await fbInit();
+    const currentUser = fb.auth.currentUser;
+    if(!currentUser || !currentUser.email) return authErr("Google akkauntga qayta kiring");
+    const credential = fb.A.EmailAuthProvider.credential(currentUser.email, password);
+    await fb.A.linkWithCredential(currentUser, credential);
+    window.mbNeedsPasswordSetup = false;
+    if(!user.phone || !user.last){ renderAuth('profile'); openModal('auth'); }
+    else afterAuth("Parol o'rnatildi. Endi email va parol bilan kirishingiz mumkin.");
+  }catch(e){
+    const c = e && e.code;
+    authErr(c==='auth/weak-password'
+      ? "Parol kamida 6 ta belgidan iborat bo'lsin."
+      : c==='auth/email-already-in-use' || c==='auth/credential-already-in-use'
+        ? "Bu email boshqa akkauntga ulangan. Mavjud akkauntga email va parol bilan kiring."
+        : "Parolni saqlab bo'lmadi: " + fbErrMsg(e));
   }finally{
     if(btn) btn.disabled = false;
   }
@@ -2935,6 +3188,7 @@ async function setOrderStatus(id, status){
 }
 
 renderAcct();
+if(authRequired){ renderAuth('login'); openModal('auth'); }
 if(FB_CFG) fbInit();
 
 /* ============ TOPSHIRISH PUNKTLARI (viloyat → tuman) ============ */
