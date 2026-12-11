@@ -5,7 +5,8 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email == 'diezzminecraft@gmail.com';
+        && request.auth.token.email == 'diezzminecraft@gmail.com'
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
     // Mahsulotlar: hamma ko'radi, faqat admin o'zgartiradi

@@ -2517,7 +2517,8 @@ const catInfo = n => allCats().find(c=>c.name===n) || EXTRA_STYLE;
 const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#EEF2F0"/><path d="M60 80h80l-6 70H66z" fill="none" stroke="#9AAAA1" stroke-width="6" stroke-linejoin="round"/><path d="M85 80v-10a15 15 0 0 1 30 0v10" fill="none" stroke="#9AAAA1" stroke-width="6" stroke-linecap="round"/></svg>');
 
 const saveSession = u => store.set('mb_session',u);
-const isAdmin = () => !!user && ADMIN_EMAILS.some(e=>e.toLowerCase()===user.email.toLowerCase());
+const isAdminEmail = email => ADMIN_EMAILS.some(e=>e.toLowerCase()===String(email||'').toLowerCase());
+const isAdmin = () => !!user && isAdminEmail(user.email) && (!FB_CFG || user.authProvider==='google.com');
 const profiles = () => store.get('mb_profiles',{});
 const savedProfile = user && user.email ? profiles()[user.email.toLowerCase()] : null;
 let authRequired = FB_CFG ? true : !(savedProfile && savedProfile.phone && savedProfile.last && savedProfile.favoriteColor);
@@ -2563,9 +2564,9 @@ function renderAuth(step){
   const b = $('#authBody'), t = $('#authT'), s = $('#authS');
   const lang = localStorage.getItem('mb_auth_lang') || 'uz';
   const tr = ({
-    uz:{title:"Tizimga kirish / Ro'yxatdan o'tish",sub:"Kirish yoki yangi hisob yaratish",google:"Google bilan davom etish",or:"yoki email orqali",login:"Kirish",register:"Ro'yxatdan o'tish",email:"Elektron pochta",emailPh:"name@gmail.com",password:"Parol",passPh:"6 ta raqam",passLogin:"Parol kiriting",confirmPass:"Parolni takrorlang",first:"Ism",last:"Familiya",phone:"Telefon raqam",stepPersonal:"1. Shaxsiy ma'lumot",stepSecurity:"2. Xavfsizlik",verifyTitle:"Gmailni tasdiqlang",verifySub:"Gmailga yuborilgan 6 xonali kodni kiriting.",emailConfirmed:"Email tasdiqlandi. Xavfsizlik ma'lumotlarini tekshiring.",verifyCode:"Tasdiqlash kodi",resendCode:"Kodni qayta yuborish",color:"Yoqtirgan rangingiz",securityPhone:"Xavfsizlik uchun telefon raqami",verifyButton:"Tasdiqlash va davom etish",forgot:"Parolni unutdingizmi?",submitLogin:"Tizimga kirish",submitRegister:"Gmailga kod yuborish"},
-    ru:{title:"Вход / Регистрация",sub:"Войдите или создайте новый аккаунт",google:"Продолжить с Google",or:"или через email",login:"Войти",register:"Регистрация",email:"Электронная почта",emailPh:"name@gmail.com",password:"Пароль",passPh:"6 цифр",passLogin:"Введите пароль",confirmPass:"Повторите пароль",first:"Имя",last:"Фамилия",phone:"Номер телефона",stepPersonal:"1. Личные данные",stepSecurity:"2. Безопасность",verifyTitle:"Подтвердите Gmail",verifySub:"Введите 6-значный код, отправленный на Gmail.",emailConfirmed:"Email подтверждён. Проверьте данные безопасности.",verifyCode:"Код подтверждения",resendCode:"Отправить код повторно",color:"Любимый цвет",securityPhone:"Номер телефона для проверки",verifyButton:"Подтвердить и продолжить",forgot:"Забыли пароль?",submitLogin:"Войти",submitRegister:"Отправить код на Gmail"},
-    en:{title:"Sign in / Create account",sub:"Sign in or create a new account",google:"Continue with Google",or:"or with email",login:"Sign in",register:"Create account",email:"Email",emailPh:"name@gmail.com",password:"Password",passPh:"6 digits",passLogin:"Enter your password",confirmPass:"Confirm password",first:"First name",last:"Last name",phone:"Phone number",stepPersonal:"1. Personal details",stepSecurity:"2. Security",verifyTitle:"Verify your email",verifySub:"Enter the 6-digit code sent to your email.",emailConfirmed:"Email verified. Check your security details.",verifyCode:"Verification code",resendCode:"Resend code",color:"Favorite color",securityPhone:"Phone number for verification",verifyButton:"Verify and continue",forgot:"Forgot password?",submitLogin:"Sign in",submitRegister:"Send Gmail code"}
+    uz:{title:"Tizimga kirish / Ro'yxatdan o'tish",sub:"Kirish yoki yangi hisob yaratish",google:"Google bilan davom etish",or:"yoki email orqali",login:"Kirish",register:"Ro'yxatdan o'tish",email:"Elektron pochta",emailPh:"name@gmail.com",password:"Parol",passPh:"6 ta raqam",passLogin:"Parol kiriting",confirmPass:"Parolni takrorlang",first:"Ism",last:"Familiya",phone:"Telefon raqam",stepPersonal:"1. Shaxsiy ma'lumot",stepSecurity:"2. Xavfsizlik",verifyTitle:"Xavfsizlik ma'lumotlari",verifySub:"Yoqtirgan rangingizni tanlang va telefon raqamingizni tasdiqlang.",color:"Yoqtirgan rangingiz",securityPhone:"Xavfsizlik uchun telefon raqami",verifyButton:"Davom etish",forgot:"Parolni unutdingizmi?",submitLogin:"Tizimga kirish",submitRegister:"Davom etish"},
+    ru:{title:"Вход / Регистрация",sub:"Войдите или создайте новый аккаунт",google:"Продолжить с Google",or:"или через email",login:"Войти",register:"Регистрация",email:"Электронная почта",emailPh:"name@gmail.com",password:"Пароль",passPh:"6 цифр",passLogin:"Введите пароль",confirmPass:"Повторите пароль",first:"Имя",last:"Фамилия",phone:"Номер телефона",stepPersonal:"1. Личные данные",stepSecurity:"2. Безопасность",verifyTitle:"Данные безопасности",verifySub:"Укажите любимый цвет и подтвердите номер телефона.",color:"Любимый цвет",securityPhone:"Номер телефона для проверки",verifyButton:"Продолжить",forgot:"Забыли пароль?",submitLogin:"Войти",submitRegister:"Продолжить"},
+    en:{title:"Sign in / Create account",sub:"Sign in or create a new account",google:"Continue with Google",or:"or with email",login:"Sign in",register:"Create account",email:"Email",emailPh:"name@gmail.com",password:"Password",passPh:"6 digits",passLogin:"Enter your password",confirmPass:"Confirm password",first:"First name",last:"Last name",phone:"Phone number",stepPersonal:"1. Personal details",stepSecurity:"2. Security",verifyTitle:"Security information",verifySub:"Choose your favorite color and confirm your phone number.",color:"Favorite color",securityPhone:"Phone number for verification",verifyButton:"Continue",forgot:"Forgot password?",submitLogin:"Sign in",submitRegister:"Continue"}
   })[lang] || {};
   if(step==='login'){
     t.textContent = tr.title;
@@ -2601,16 +2602,13 @@ function renderAuth(step){
   } else if(step==='verify'){
     const pending = window.mbPendingRegistration || {};
     t.textContent = tr.verifyTitle;
-    s.textContent = pending.emailOtpVerified
-      ? tr.emailConfirmed
-      : FB_CFG ? tr.verifySub : "Demo rejim: quyidagi 6 raqamli kodni kiriting.";
+    s.textContent = tr.verifySub;
     b.innerHTML = `<div class="auth-steps"><span>${tr.stepPersonal}</span><span class="on">${tr.stepSecurity}</span></div>
-      ${pending.emailOtpVerified ? '' : `<label class="fld"><span>${tr.verifyCode} *</span><input id="verifyCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"></label>${FB_CFG ? `<button class="sec" id="resendOtp" type="button" style="width:100%;margin:0 0 12px">${tr.resendCode}</button>` : ''}`}
       <label class="fld"><span>${tr.color} *</span><input id="securityColor" placeholder="${tr.color}" maxlength="40" autocomplete="off"></label>
       <label class="fld"><span>${tr.securityPhone} *</span><div class="phone"><b>+998</b><input id="verifyPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
       <div class="err" id="authErr"></div>
       <button class="prim" id="verifySubmit" type="button">${tr.verifyButton}</button>`;
-    setTimeout(()=>{ ($('#verifyCode') || $('#securityColor'))?.focus(); },220);
+    setTimeout(()=>$('#securityColor')?.focus(),220);
   } else if(step==='recovery'){
     t.textContent = "Parolni tiklash";
     if(window.mbPasswordResetSent){
@@ -2653,7 +2651,7 @@ function renderAuth(step){
   }
 }
 const authErr = msg => { const e = $('#authErr'); if(!e) return; e.textContent = window.translateSiteText ? window.translateSiteText(msg) : msg; e.classList.toggle('on', !!msg); };
-async function requestEmailOtp(action, email, code, password){
+async function requestPasswordResetOtp(action, email, code, password){
   let response;
   try{
     response = await fetch('/api/auth-otp', {
@@ -2675,7 +2673,7 @@ async function requestEmailOtp(action, email, code, password){
           ? "Tasdiqlash kodi yuborilmadi. Email xizmati sozlamalarini tekshiring."
           : result.error==='invalid_or_expired_code' || result.error==='invalid_code'
             ? "Kod noto'g'ri yoki muddati o'tgan."
-            : action.startsWith('reset-') ? "Parolni tiklash amalga oshmadi." : "Email tasdiqlash amalga oshmadi.");
+            : "Parolni tiklash amalga oshmadi.");
   }
   return result;
 }
@@ -2694,12 +2692,12 @@ function onGoogle(r){
     const b = r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
     const p = JSON.parse(decodeURIComponent(escape(atob(b + '='.repeat((4 - b.length % 4) % 4)))));
     if(!p.email || p.email_verified===false) throw new Error('email');
-    signIn({email:p.email, name:p.name, picture:p.picture});
+    signIn({email:p.email, name:p.name, picture:p.picture, authProvider:'google.com'});
   }catch(e){ toast('Google orqali kirishda xatolik'); }
 }
 function signIn(u, silent){
   const guest = cart;
-  user = {email:u.email, name:u.name || u.email.split('@')[0], picture:u.picture || ''};
+  user = {email:u.email, name:u.name || u.email.split('@')[0], picture:u.picture || '', authProvider:u.authProvider || ''};
   if(FB_CFG){ if(u.phone) user.phone = u.phone; if(u.first) user.first = u.first; if(u.last) user.last = u.last; if(u.favoriteColor) user.favoriteColor=u.favoriteColor; }
   else { const pr = profiles()[user.email.toLowerCase()]; if(pr){ user.name = pr.name; user.phone = pr.phone; user.first = pr.first; user.last = pr.last; user.favoriteColor=pr.favoriteColor||''; } }
   { const nm = (user.name||'').trim().split(/\s+/); if(!user.first) user.first = nm[0]||''; if(!user.last) user.last = nm.slice(1).join(' '); }
@@ -2873,6 +2871,7 @@ $('#authBody').addEventListener('click',e=>{
     const pw = $('#demoPassword').value;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
     if(window.mbAuthMode==='register'){
+      if(FB_CFG && isAdminEmail(em)) return authErr("Admin akkauntiga faqat Google orqali kiring.");
       const confirmation = $('#demoPasswordConfirm').value;
       if(!/^\d{6}$/.test(pw)) return authErr("Parol aynan 6 ta raqamdan iborat bo'lsin");
       if(pw !== confirmation) return authErr("Kiritilgan parollar bir xil emas");
@@ -2881,21 +2880,11 @@ $('#authBody').addEventListener('click',e=>{
       if(last.length < 2) return authErr('Familiyangizni kiriting');
       if(ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
       window.mbPendingRegistration = {first,last,phone:ph,email:em,password:pw};
-      if(FB_CFG){
-        const submit = $('#authSubmit'); if(submit) submit.disabled = true;
-        requestEmailOtp('send',em).then(()=>{
-          toast("Gmailga 6 xonali tasdiqlash kodi yuborildi.");
-          renderAuth('verify');
-        }).catch(err=>authErr(err.message)).finally(()=>{ if(submit) submit.disabled = false; });
-        return;
-      }
-      window.mbPendingRegistration.code = String(Math.floor(100000+Math.random()*900000));
-      toast("Demo tasdiqlash kodi: " + window.mbPendingRegistration.code);
       renderAuth('verify');
-      setTimeout(()=>$('#verifyCode')?.focus(),220);
       return;
     }
     if(pw.length < 6) return authErr("Parol kamida 6 ta belgidan iborat bo'lsin");
+    if(FB_CFG && isAdminEmail(em)) return authErr("Admin akkauntiga faqat Google orqali kiring.");
     if(FB_CFG) fbEmailAuth(em,pw);
     else signIn({email:em, name:em.split('@')[0]});
   }
@@ -2919,8 +2908,6 @@ $('#authBody').addEventListener('click',e=>{
     if(!color) return authErr("Yoqtirgan rangingizni tanlang");
     if(ph !== pending.phone) return authErr("Telefon raqam ro'yxatdan o'tishdagi raqam bilan bir xil bo'lsin");
     if(!FB_CFG){
-      const code = $('#verifyCode') ? $('#verifyCode').value.trim() : '';
-      if(code !== pending.code) return authErr("Tasdiqlash kodi noto'g'ri");
       const all = profiles(), me = pending.email;
       if(Object.entries(all).some(([em,p])=>em!==me && p.phone===ph)) return authErr(PHONE_TAKEN);
       all[me] = {name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:ph,email:me,favoriteColor:color,at:Date.now()};
@@ -2932,13 +2919,6 @@ $('#authBody').addEventListener('click',e=>{
     }
     (async()=>{
       try{
-        if(!pending.emailOtpVerified){
-          const code = $('#verifyCode') ? $('#verifyCode').value.trim() : '';
-          if(!/^\d{6}$/.test(code)) return authErr("Gmaildan kelgan 6 xonali kodni kiriting");
-          await requestEmailOtp('verify',pending.email,code);
-          pending.emailOtpVerified = true;
-          renderAuth('verify');
-        }
         await fbInit();
         await fb.A.createUserWithEmailAndPassword(fb.auth,pending.email,pending.password);
         await fbSaveProfile(pending.first,pending.last,ph,color);
@@ -2960,14 +2940,6 @@ $('#authBody').addEventListener('click',e=>{
       }
     })();
   }
-  if(e.target.closest('#resendOtp')){
-    (async()=>{
-      const pending = window.mbPendingRegistration;
-      if(!pending) return authErr("Ro'yxatdan o'tishni qayta boshlang");
-      try{ await requestEmailOtp('send',pending.email); toast("Yangi tasdiqlash kodi yuborildi"); }
-      catch(e){ authErr(e.message); }
-    })();
-  }
   if(e.target.closest('#backToLogin')){
     delete window.mbPasswordResetSent;
     window.mbAuthMode='login';
@@ -2981,7 +2953,7 @@ $('#authBody').addEventListener('click',e=>{
     }
     const btn = $('#recoverySubmit');
     btn.disabled = true;
-    requestEmailOtp('reset-send',em).then(()=>{
+    requestPasswordResetOtp('reset-send',em).then(()=>{
       window.mbPasswordResetSent = em;
       renderAuth('recovery');
       toast("Agar email akkauntga ulangan bo'lsa, tiklash kodi yuborildi. Spam papkasini ham tekshiring.");
@@ -2992,7 +2964,7 @@ $('#authBody').addEventListener('click',e=>{
     if(!email) return authErr("Parol tiklashni qayta boshlang");
     const btn = $('#recoveryResend');
     btn.disabled = true;
-    requestEmailOtp('reset-send',email).then(()=>{
+    requestPasswordResetOtp('reset-send',email).then(()=>{
       toast("Agar email akkauntga ulangan bo'lsa, tiklash kodi yuborildi. Spam papkasini ham tekshiring.");
     }).catch(error=>authErr(error.message)).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
   }
@@ -3007,7 +2979,7 @@ $('#authBody').addEventListener('click',e=>{
     if(password !== confirmation) return authErr("Kiritilgan parollar bir xil emas");
     const btn = $('#recoveryConfirm');
     btn.disabled = true;
-    requestEmailOtp('reset-confirm',email,code,password).then(()=>{
+    requestPasswordResetOtp('reset-confirm',email,code,password).then(()=>{
       delete window.mbPasswordResetSent;
       window.mbAuthMode='login';
       renderAuth('login');
@@ -3030,7 +3002,7 @@ $('#authBody').addEventListener('change',e=>{
 $('#admBody').addEventListener('input',()=>{ const er = $('#admErr'); if(er) er.classList.remove('on'); });
 $('#authBody').addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
-  const b = $('#recoveryConfirm') || $('#recoverySubmit') || $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
+  const b = $('#recoveryConfirm') || $('#recoverySubmit') || $('#verifySubmit') || $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
 });
 $('#admBody').addEventListener('click',e=>{
   if(!isAdmin()) return;
@@ -3084,12 +3056,15 @@ async function fbOnAuth(fu){
     if(user){ user = null; saveSession(null); cart = store.get(ukey('mb_cart'),{}); favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll(); }
     return;
   }
+  const tokenResult = await fu.getIdTokenResult();
+  const authProvider = tokenResult.claims.firebase && tokenResult.claims.firebase.sign_in_provider || '';
   let prof = null;
   try{ const s = await fb.F.getDoc(fb.F.doc(fb.db,'users',fu.uid)); if(s.exists()) prof = s.data(); }catch(e){ console.warn(e); }
   if(prof) fbRestoreState(fu.email, prof);
-  const info = {email:fu.email, name:(prof && prof.name) || fu.displayName || '', picture:fu.photoURL || '', phone:prof && prof.phone, first:prof && prof.first, last:prof && prof.last, favoriteColor:prof && prof.favoriteColor};
+  const info = {email:fu.email, name:(prof && prof.name) || fu.displayName || '', picture:fu.photoURL || '', phone:prof && prof.phone, first:prof && prof.first, last:prof && prof.last, favoriteColor:prof && prof.favoriteColor, authProvider};
   const needsPasswordSetup = fu.providerData.some(p=>p.providerId==='google.com') && !fu.providerData.some(p=>p.providerId==='password');
   if(user && user.email.toLowerCase() === (fu.email||'').toLowerCase()){
+    user.authProvider = authProvider;
     user.name = info.name || user.name; user.phone = info.phone || user.phone; user.first = info.first || user.first; user.last = info.last || user.last; user.favoriteColor=info.favoriteColor||user.favoriteColor;
     saveSession(user); cart = {...store.get(ukey('mb_cart'),{})}; favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll();
     if(window.mbPendingRegistration){ renderAuth('verify'); openModal('auth'); }
@@ -3099,6 +3074,7 @@ async function fbOnAuth(fu){
   window.mbNeedsPasswordSetup = needsPasswordSetup;
   const silent = !fbInteractive; fbInteractive = false;
   signIn(info, silent);
+  if(isAdminEmail(fu.email) && authProvider!=='google.com') toast("Admin akkauntiga faqat Google orqali kiring.");
 }
 function fbOnProducts(snap){
   fbEmpty = snap.empty;

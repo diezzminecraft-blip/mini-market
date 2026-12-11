@@ -11,10 +11,8 @@ const json = (body, status = 200) =>
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const hash = value => createHash('sha256').update(value).digest('hex');
-const otpDigest = (secret, email, code, expiresAt, purpose) =>
-  createHmac('sha256', secret)
-    .update(purpose === 'password-reset' ? `${purpose}:${email}:${code}:${expiresAt}` : `${email}:${code}:${expiresAt}`)
-    .digest();
+const otpDigest = (secret, email, code, expiresAt) =>
+  createHmac('sha256', secret).update(`password-reset:${email}:${code}:${expiresAt}`).digest();
 
 function firebaseAuth() {
   const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT;
@@ -58,33 +56,26 @@ export default async request => {
 
   const store = getStore('registration-otp');
   const emailHash = hash(email);
-  const purpose = body.action === 'reset-send' || body.action === 'reset-confirm'
-    ? 'password-reset'
-    : 'registration';
-  const ratePrefix = purpose === 'password-reset' ? 'password-reset:' : '';
-  const otpKey = purpose === 'password-reset' ? `otp:password-reset:${emailHash}` : `otp:${emailHash}`;
-  if (body.action === 'send' || body.action === 'reset-send') {
+  if (body.action === 'reset-send') {
     const ip = request.headers.get('x-nf-client-connection-ip') || 'unknown';
-    const allowed = await rateLimit(store, `rate:${ratePrefix}email:${emailHash}`, 5, 60 * 60 * 1000)
-      && await rateLimit(store, `rate:${ratePrefix}ip:${hash(ip)}`, 20, 60 * 60 * 1000);
+    const allowed = await rateLimit(store, `rate:password-reset:email:${emailHash}`, 5, 60 * 60 * 1000)
+      && await rateLimit(store, `rate:password-reset:ip:${hash(ip)}`, 20, 60 * 60 * 1000);
     if (!allowed) return json({ error: 'rate_limited' }, 429);
 
-    const rateKey = `send:${ratePrefix}${emailHash}`;
+    const rateKey = `send:password-reset:${emailHash}`;
     const recentSend = await store.get(rateKey, { type: 'json' });
     if (recentSend && Date.now() - recentSend.sentAt < 60_000) {
       return json({ error: 'rate_limited' }, 429);
     }
 
-    if (purpose === 'password-reset') {
-      try {
-        await firebaseAuth().getUserByEmail(email);
-      } catch (error) {
-        if (error.code === 'auth/user-not-found') return json({ sent: true });
-        if (error.message === 'firebase_service_account_not_configured') {
-          return json({ error: 'firebase_admin_not_configured' }, 503);
-        }
-        throw error;
+    try {
+      await firebaseAuth().getUserByEmail(email);
+    } catch (error) {
+      if (error.code === 'auth/user-not-found') return json({ sent: true });
+      if (error.message === 'firebase_service_account_not_configured') {
+        return json({ error: 'firebase_admin_not_configured' }, 503);
       }
+      throw error;
     }
 
     const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
@@ -95,44 +86,20 @@ export default async request => {
       body: JSON.stringify({
         from,
         to: [email],
-        subject: purpose === 'password-reset' ? 'Mini Market — parolni tiklash kodi' : 'Mini Market — tasdiqlash kodi',
-        text: `${purpose === 'password-reset' ? 'Parolni tiklash' : "Ro'yxatdan o'tishni tasdiqlash"} kodi: ${code}. Kod 10 daqiqa amal qiladi.`,
-        html: `<p>${purpose === 'password-reset' ? 'Parolni tiklash' : "Ro'yxatdan o'tishni tasdiqlash"} kodi:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>Kod 10 daqiqa amal qiladi. Agar bu so'rov sizdan bo'lmasa, xatni e'tiborsiz qoldiring.</p>`,
+        subject: 'Mini Market — parolni tiklash kodi',
+        text: `Parolni tiklash kodi: ${code}. Kod 10 daqiqa amal qiladi.`,
+        html: `<p>Parolni tiklash kodi:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>Kod 10 daqiqa amal qiladi. Agar bu so'rov sizdan bo'lmasa, xatni e'tiborsiz qoldiring.</p>`,
       }),
     });
     if (!response.ok) return json({ error: 'email_send_failed' }, 502);
 
-    await store.setJSON(otpKey, {
+    await store.setJSON(`otp:password-reset:${emailHash}`, {
       expiresAt,
-      digest: otpDigest(secret, email, code, expiresAt, purpose).toString('hex'),
+      digest: otpDigest(secret, email, code, expiresAt).toString('hex'),
       attempts: 0,
     });
     await store.setJSON(rateKey, { sentAt: Date.now() });
     return json({ sent: true });
-  }
-
-  if (body.action === 'verify') {
-    const code = typeof body.code === 'string' ? body.code : '';
-    if (!/^\d{6}$/.test(code)) return json({ error: 'invalid_code' }, 400);
-    const key = otpKey;
-    const challenge = await store.get(key, { type: 'json' });
-    if (!challenge || challenge.expiresAt <= Date.now()) {
-      if (challenge) await store.delete(key);
-      return json({ error: 'invalid_or_expired_code' }, 400);
-    }
-
-    challenge.attempts += 1;
-    const submitted = otpDigest(secret, email, code, challenge.expiresAt, purpose);
-    const expected = Buffer.from(challenge.digest, 'hex');
-    const valid = expected.length === submitted.length && timingSafeEqual(expected, submitted);
-    if (!valid) {
-      if (challenge.attempts >= 5) await store.delete(key);
-      else await store.setJSON(key, challenge);
-      return json({ error: 'invalid_or_expired_code' }, 400);
-    }
-
-    await store.delete(key);
-    return json({ verified: true });
   }
 
   if (body.action === 'reset-confirm') {
@@ -142,7 +109,7 @@ export default async request => {
       return json({ error: 'invalid_request' }, 400);
     }
 
-    const key = otpKey;
+    const key = `otp:password-reset:${emailHash}`;
     const challenge = await store.get(key, { type: 'json' });
     if (!challenge || challenge.expiresAt <= Date.now()) {
       if (challenge) await store.delete(key);
@@ -150,7 +117,7 @@ export default async request => {
     }
 
     challenge.attempts += 1;
-    const submitted = otpDigest(secret, email, code, challenge.expiresAt, purpose);
+    const submitted = otpDigest(secret, email, code, challenge.expiresAt);
     const expected = Buffer.from(challenge.digest, 'hex');
     const valid = expected.length === submitted.length && timingSafeEqual(expected, submitted);
     if (!valid) {

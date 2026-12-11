@@ -54,16 +54,16 @@ Dizayn: oq sarlavha, yashil aksent, yumshoq kartalar va birinchi kirishda chiqad
 - Punkt nomlari va ish vaqti (09:00–21:00) namuna ma'lumot: haqiqiy manzillar kerak bo'lsa `regions.js` ni kengaytiring
 
 **Kirish**
-- Yangi yoki ro'yxatdan o'tmagan foydalanuvchiga sayt ochilganda ro'yxatdan o'tish oynasi birinchi bo'lib chiqadi; hisob tasdiqlanib, profil to'ldirilmaguncha katalog ochilmaydi. Mavjud foydalanuvchi shu oynada **Kirish** bo'limiga o'tishi mumkin.
+- Yangi yoki ro'yxatdan o'tmagan foydalanuvchiga sayt ochilganda ro'yxatdan o'tish oynasi birinchi bo'lib chiqadi; ro'yxatdan o'tish tugab, profil to'ldirilmaguncha katalog ochilmaydi. Mavjud foydalanuvchi shu oynada **Kirish** bo'limiga o'tishi mumkin.
 - "Kirish" tugmasi: Google bilan kirish oynasi. Google orqali ilk kirishda shu Firebase akkauntiga parol o'rnatiladi; keyingi safar email va parol bilan kirish mumkin.
-- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, email va 6 raqamli parolni ikki marta kiritish; keyin emaildan kelgan 6 xonali kod, yoqtirgan rang va telefon tasdig'i
+- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, email va 6 raqamli parolni ikki marta kiritish; keyin yoqtirgan rang va telefon raqamini tasdiqlash. Ro'yxatdan o'tishda emailga kod yuborilmaydi.
 - "Parolni unutdingizmi?" orqali emailga yuborilgan 6 xonali kod bilan parolni tiklash mumkin (kod 10 daqiqa amal qiladi)
 - Birinchi kirishda **ism** va **telefon raqam** so'raladi (keyingi kirishlarda so'ralmaydi)
 - Mehmon savati kirgandan keyin foydalanuvchi savatiga qo'shiladi
 
 **Rollar**
-- `diezzminecraft@gmail.com` — **admin**
-- Boshqa har qanday email (masalan `olmasovfayulloh1@gmail.com`, `fayzulloh12@gmail.com`) — oddiy **xaridor**
+- `diezzminecraft@gmail.com` — **admin**, faqat Google orqali kiradi
+- Boshqa har qanday email (masalan `olmasovfayulloh1@gmail.com`, `fayzulloh12@gmail.com`) — oddiy **xaridor**; Google yoki email/parol bilan kirishi mumkin
 - Admin: yangi mahsulot qo'shadi (rasm yuklash bilan), tahrirlaydi, o'chiradi, yangi toifa yaratadi, standart mahsulotlarni tiklaydi. Kartochkalarda "Tahrirlash" va o'chirish tugmalari ko'rinadi.
 - Adminlar ro'yxati `index.html` ichidagi `ADMIN_EMAILS` massivida.
 
@@ -85,7 +85,7 @@ python3 -m http.server 5500
    - **Google → Enable** (support email tanlang → Save).
    - **Email/Password → Enable** (email va parol orqali kirishni yoqing → Save).
 3. **Build → Firestore Database → Create database** (production mode, yaqin region).
-4. Firestore → **Rules** bo'limiga `firestore.rules` faylining mazmunini qo'ying → **Publish**. Admin emailini (`diezzminecraft@gmail.com`) o'zgartirsangiz, shu faylda ham o'zgartiring.
+4. Firestore → **Rules** bo'limiga `firestore.rules` faylining mazmunini qo'ying → **Publish**. Admin emailini (`diezzminecraft@gmail.com`) o'zgartirsangiz, shu faylda ham o'zgartiring. Firestore qoidalari admin huquqini faqat Google provayderi bilan tasdiqlaydi.
 5. **Project settings (⚙) → General → Your apps → Web (</>)** → ilovani ro'yxatdan o'tkazing, chiqqan `firebaseConfig` ni `firebase-config.js` ga yozing.
 6. **Authentication → Settings → Authorized domains** ga sayt domenini qo'shing (`localhost` odatda bor; Netlify'dan keyin `sizning-sayt.netlify.app`).
 7. Saytga admin email bilan kiring va mahsulot qo'shing. Birinchi yozuvda standart mahsulotlar (21 ta) bazaga ko'chiriladi.
@@ -95,9 +95,9 @@ Mahsulot rasmlari Firestore'da base64 sifatida saqlanadi (640px gacha kichraytir
 
 > `firebaseConfig` (apiKey ham) maxfiy emas, brauzerga baribir ketadi. Himoya `firestore.rules` orqali ta'minlanadi.
 
-## Ro'yxatdan o'tish kodi (Resend)
+## Parolni tiklash kodi (Resend)
 
-Haqiqiy email kodi Netlify Function va Resend orqali yuboriladi. Mahalliy/demo rejimida kod demo xabarnomasida ko'rsatiladi; haqiqiy Firebase akkauntlari uchun quyidagi sozlama talab qilinadi.
+Parolni unutganda yuboriladigan haqiqiy email kodi Netlify Function va Resend orqali yuboriladi. Ro'yxatdan o'tishda email kodi yuborilmaydi. Quyidagi sozlama faqat parol tiklash kodi uchun talab qilinadi.
 
 1. [Resend](https://resend.com/) akkaunti yarating. **Domains** bo'limida o'zingiz boshqaradigan domenni qo'shing va Resend ko'rsatgan DNS yozuvlarini domen provayderingizda tasdiqlang. Sinov paytida Resend'ning test yuboruvchisi faqat ruxsat etilgan qabul qiluvchilarga ishlashi mumkin.
 2. Resend'da API key yarating. Netlify → **Site configuration → Environment variables** bo'limiga quyidagi qiymatlarni kiriting:
@@ -107,7 +107,7 @@ Haqiqiy email kodi Netlify Function va Resend orqali yuboriladi. Mahalliy/demo r
    - `FIREBASE_SERVICE_ACCOUNT` — Firebase Console → **Project settings → Service accounts → Generate new private key** orqali olingan service-account JSON faylining to'liq mazmuni. Bu maxfiy kalitni faqat Netlify environment variable sifatida saqlang; repoga yoki chatga joylamang.
 3. O'zgaruvchilarni saqlang va Netlify'da **Trigger deploy → Deploy site** qiling.
 
-Ro'yxatdan o'tish va parol tiklash kodlari 10 daqiqa amal qiladi, bir kod uchun ko'pi bilan 5 marta tekshiriladi va kod yuborish cheklanadi. Parol tiklashda email mavjudligini oshkor qilmaslik uchun sahifa hamma manzilga bir xil xabar ko'rsatadi. Spam papkasini ham tekshiring. Spamga tushishni kod orqali chetlab o'tib bo'lmaydi; domen provayderidagi SPF, DKIM va DMARC yozuvlarini Resend tavsiyasiga muvofiq sozlang. Maxfiy qiymatlarni GitHub'ga, `firebase-config.js` yoki chatga joylamang.
+Parol tiklash kodi 10 daqiqa amal qiladi, ko'pi bilan 5 marta tekshiriladi va kod yuborish cheklanadi. Email mavjudligini oshkor qilmaslik uchun sahifa hamma manzilga bir xil xabar ko'rsatadi. Spam papkasini ham tekshiring. Spamga tushishni kod orqali chetlab o'tib bo'lmaydi; domen provayderidagi SPF, DKIM va DMARC yozuvlarini Resend tavsiyasiga muvofiq sozlang. Maxfiy qiymatlarni GitHub'ga, `firebase-config.js` yoki chatga joylamang.
 
 ## Xariddagi to'lov tanlovi
 
