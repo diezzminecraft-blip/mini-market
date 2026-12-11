@@ -1,0 +1,108 @@
+import { getStore } from '@netlify/blobs';
+import { createHash, createHmac, randomInt, timingSafeEqual } from 'node:crypto';
+
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const hash = value => createHash('sha256').update(value).digest('hex');
+const otpDigest = (secret, email, code, expiresAt) =>
+  createHmac('sha256', secret).update(`${email}:${code}:${expiresAt}`).digest();
+
+async function rateLimit(store, key, limit, windowMs) {
+  const now = Date.now();
+  const current = await store.get(key, { type: 'json' });
+  const state = current && now - current.startedAt < windowMs
+    ? current
+    : { startedAt: now, count: 0 };
+  if (state.count >= limit) return false;
+  state.count += 1;
+  await store.setJSON(key, state);
+  return true;
+}
+
+export default async request => {
+  if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  const secret = process.env.OTP_SECRET;
+  if (!apiKey || !from || !secret || secret.length < 32) {
+    return json({ error: 'email_service_not_configured' }, 503);
+  }
+
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'invalid_request' }, 400); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'invalid_request' }, 400);
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  if (!emailPattern.test(email) || email.length > 254) return json({ error: 'invalid_request' }, 400);
+
+  const store = getStore('registration-otp');
+  const emailHash = hash(email);
+  if (body.action === 'send') {
+    const ip = request.headers.get('x-nf-client-connection-ip') || 'unknown';
+    const allowed = await rateLimit(store, `rate:email:${emailHash}`, 5, 60 * 60 * 1000)
+      && await rateLimit(store, `rate:ip:${hash(ip)}`, 20, 60 * 60 * 1000);
+    if (!allowed) return json({ error: 'rate_limited' }, 429);
+
+    const rateKey = `send:${emailHash}`;
+    const recentSend = await store.get(rateKey, { type: 'json' });
+    if (recentSend && Date.now() - recentSend.sentAt < 60_000) {
+      return json({ error: 'rate_limited' }, 429);
+    }
+
+    const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
+    const expiresAt = Date.now() + 10 * 60 * 1000;
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from,
+        to: [email],
+        subject: 'Mini Market — tasdiqlash kodi',
+        text: `Ro'yxatdan o'tishni tasdiqlash kodi: ${code}. Kod 10 daqiqa amal qiladi.`,
+        html: `<p>Ro'yxatdan o'tishni tasdiqlash kodi:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>Kod 10 daqiqa amal qiladi. Agar bu so'rov sizdan bo'lmasa, xatni e'tiborsiz qoldiring.</p>`,
+      }),
+    });
+    if (!response.ok) return json({ error: 'email_send_failed' }, 502);
+
+    await store.setJSON(`otp:${emailHash}`, {
+      expiresAt,
+      digest: otpDigest(secret, email, code, expiresAt).toString('hex'),
+      attempts: 0,
+    });
+    await store.setJSON(rateKey, { sentAt: Date.now() });
+    return json({ sent: true });
+  }
+
+  if (body.action === 'verify') {
+    const code = typeof body.code === 'string' ? body.code : '';
+    if (!/^\d{6}$/.test(code)) return json({ error: 'invalid_code' }, 400);
+    const key = `otp:${emailHash}`;
+    const challenge = await store.get(key, { type: 'json' });
+    if (!challenge || challenge.expiresAt <= Date.now()) {
+      if (challenge) await store.delete(key);
+      return json({ error: 'invalid_or_expired_code' }, 400);
+    }
+
+    challenge.attempts += 1;
+    const submitted = otpDigest(secret, email, code, challenge.expiresAt);
+    const expected = Buffer.from(challenge.digest, 'hex');
+    const valid = expected.length === submitted.length && timingSafeEqual(expected, submitted);
+    if (!valid) {
+      if (challenge.attempts >= 5) await store.delete(key);
+      else await store.setJSON(key, challenge);
+      return json({ error: 'invalid_or_expired_code' }, 400);
+    }
+
+    await store.delete(key);
+    return json({ verified: true });
+  }
+
+  return json({ error: 'invalid_request' }, 400);
+};
+
+export const config = { path: '/api/auth-otp' };

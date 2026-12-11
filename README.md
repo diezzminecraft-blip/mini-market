@@ -56,7 +56,7 @@ Dizayn: oq sarlavha, yashil aksent, yumshoq kartalar va birinchi kirishda chiqad
 **Kirish**
 - Yangi yoki ro'yxatdan o'tmagan foydalanuvchiga sayt ochilganda ro'yxatdan o'tish oynasi birinchi bo'lib chiqadi; hisob tasdiqlanib, profil to'ldirilmaguncha katalog ochilmaydi. Mavjud foydalanuvchi shu oynada **Kirish** bo'limiga o'tishi mumkin.
 - "Kirish" tugmasi: Google bilan kirish oynasi. Google orqali ilk kirishda shu Firebase akkauntiga parol o'rnatiladi; keyingi safar email va parol bilan kirish mumkin.
-- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, Gmail va parol; keyin Gmail tasdiqi, yoqtirgan rangni o'zi yozish va telefon tasdig'i
+- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, email va 6 raqamli parolni ikki marta kiritish; keyin emaildan kelgan 6 xonali kod, yoqtirgan rang va telefon tasdig'i
 - "Parolni unutdingizmi?" havolasida Gmail, yoqtirgan rangni o'zi yozish va telefon ma'lumotlari so'raladi
 - Birinchi kirishda **ism** va **telefon raqam** so'raladi (keyingi kirishlarda so'ralmaydi)
 - Mehmon savati kirgandan keyin foydalanuvchi savatiga qo'shiladi
@@ -94,6 +94,23 @@ python3 -m http.server 5500
 Mahsulot rasmlari Firestore'da base64 sifatida saqlanadi (640px gacha kichraytiriladi), shuning uchun Firebase Storage va to'lov kartasi shart emas.
 
 > `firebaseConfig` (apiKey ham) maxfiy emas, brauzerga baribir ketadi. Himoya `firestore.rules` orqali ta'minlanadi.
+
+## Ro'yxatdan o'tish kodi (Resend)
+
+Haqiqiy email kodi Netlify Function va Resend orqali yuboriladi. Mahalliy/demo rejimida kod demo xabarnomasida ko'rsatiladi; haqiqiy Firebase akkauntlari uchun quyidagi sozlama talab qilinadi.
+
+1. [Resend](https://resend.com/) akkaunti yarating. **Domains** bo'limida o'zingiz boshqaradigan domenni qo'shing va Resend ko'rsatgan DNS yozuvlarini domen provayderingizda tasdiqlang. Sinov paytida Resend'ning test yuboruvchisi faqat ruxsat etilgan qabul qiluvchilarga ishlashi mumkin.
+2. Resend'da API key yarating. Netlify → **Site configuration → Environment variables** bo'limiga quyidagi qiymatlarni kiriting:
+   - `RESEND_API_KEY` — Resend API key
+   - `EMAIL_FROM` — tasdiqlangan yuboruvchi, masalan `Mini Market <no-reply@send.sizning-domeningiz.uz>`
+   - `OTP_SECRET` — kamida 32 belgili tasodifiy maxfiy qiymat. Masalan, `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` buyrug'i bilan yarating.
+3. O'zgaruvchilarni saqlang va Netlify'da **Trigger deploy → Deploy site** qiling.
+
+Kod 10 daqiqa amal qiladi, bir urinish uchun ko'pi bilan 5 marta tekshiriladi va kod yuborish cheklanadi. Maxfiy qiymatlarni GitHub'ga, `firebase-config.js` yoki chatga joylamang.
+
+## Xariddagi to'lov tanlovi
+
+Buyurtma berishda telefon raqami yoki bank kartasi orqali to'lash usulini tanlash mumkin. Hozircha bu faqat tanlov: pul yechilmaydi va transfer bajarilmaydi. Tanlangan usul buyurtma bilan birga admin panelida ko'rinadi. Click/Payme integratsiyasi keyin merchant hisob va server sozlamalari tayyor bo'lganda alohida ulanadi.
 
 ## Netlify'ga joylash
 
@@ -148,7 +165,8 @@ regions.js          # viloyat va tumanlar (topshirish punktlari)
 firebase-config.js  # Firebase sozlamasi (null = mahalliy rejim)
 firestore.rules     # Firestore xavfsizlik qoidalari
 netlify.toml        # Netlify sozlamasi
-netlify/functions/  # AI funksiyasi (assistant.mjs)
+netlify/functions/  # AI (assistant.mjs) va email OTP (auth-otp.mjs) funksiyalari
+package.json        # Netlify Functions uchun server dependency'lari
 images/             # mahsulot rasmlari
 screenshots/    # README uchun skrinshotlar
 ```
@@ -168,6 +186,7 @@ Narxlar, reyting va sharhlar namuna uchun yozilgan. "Mini Market" nomi va logoti
 - **Ism va familiya** alohida so'raladi (birinchi kirishda bir marta).
 - **Bir telefon = bir akkaunt:** Firebase yoqilganda raqam `phones/{raqam}` hujjati bilan akkauntga biriktiriladi va `firestore.rules` serverda tekshiradi. Mahalliy rejimda faqat shu brauzer ichida tekshiriladi.
 - **Buyurtmalar:** "Buyurtma berish" endi buyurtmani saqlaydi (Firebase'da `orders`).
+- **To'lov usuli:** buyurtma telefon yoki karta orqali to'lash tanlovini saqlaydi; hozircha haqiqiy pul o'tkazilmaydi.
 - **Admin panel:** Mahsulotlar, Buyurtmalar (holatini o'zgartirish: Yangi → Tasdiqlandi → Yo'lda → Yetkazildi / Bekor), Foydalanuvchilar (ism, email, telefon) va statistika.
 - **Muhim:** yangi `firestore.rules` ni Firebase Console → Firestore → Rules ga qo'yib **Publish** qiling, aks holda telefon va buyurtma yozuvlari ishlamaydi.
 

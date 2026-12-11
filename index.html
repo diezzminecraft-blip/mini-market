@@ -266,6 +266,8 @@ footer{background:#0F1C16;color:#9FB0A7;padding:44px 0 30px;font-size:14px}
 .fld{display:block;margin-bottom:14px}
 .fld>span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
 .fld input,.fld select{width:100%;height:48px;border:1.5px solid var(--line);border-radius:13px;padding:0 14px;font-size:15px;outline:0;background:#fff;transition:.15s}
+.fld input[type=radio]{width:18px;height:18px;margin:0;padding:0;accent-color:var(--g)}
+#payment .fld{display:flex;align-items:center;gap:12px;font-weight:700}
 .fld input:focus,.fld select:focus{border-color:var(--g)}
 .phone{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:13px;overflow:hidden;height:48px;transition:.15s}
 .phone:focus-within{border-color:var(--g)}
@@ -1809,6 +1811,15 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
   <div class="pkgrid"><div class="pkregs" id="pkRegs"></div><div class="pkdist" id="pkDist"></div></div>
   <div class="pkfoot" id="pkFoot"></div>
 </div></div>
+<div class="modal" id="payment"><div class="mcard">
+  <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3>To'lov usulini tanlang</h3>
+  <p class="sub">Telefon yoki bank kartasi orqali to'lashni tanlang. Hozircha bu demo: pul yechilmaydi, buyurtma admin paneliga saqlanadi.</p>
+  <label class="fld"><input type="radio" name="paymentMethod" value="phone" checked> Telefon raqami orqali</label>
+  <label class="fld"><input type="radio" name="paymentMethod" value="card"> Bank kartasi orqali</label>
+  <div class="err" id="paymentErr"></div>
+  <button class="prim" id="paymentSubmit" type="button">Davom etish</button>
+</div></div>
 <div class="modal" id="admin"><div class="mcard wide">
   <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="admBody"></div>
@@ -1896,7 +1907,12 @@ const $ = s => document.querySelector(s);
       "Savatga":"Savatga","Savatga qo'shish":"Savatga qo'shish","Savatni ochish":"Savatni ochish","O'chirish":"O'chirish","Tahrirlash":"Tahrirlash","Kamaytirish":"Kamaytirish","Ko'paytirish":"Ko'paytirish","Sevimlilarga":"Sevimlilarga",
       "Savatingiz hozircha bo'sh":"Savatingiz hozircha bo'sh","Jami":"Jami","Yetkazish":"Yetkazish","Bepul":"Bepul","Buyurtma berish":"Buyurtma berish","ta mahsulot":"ta mahsulot",
       "Mahsulot topilmadi":"Mahsulot topilmadi","Katalogga qaytish":"Katalogga qaytish","1 klikda xarid qilish":"1 klikda xarid qilish","Mahsulot tavsifi":"Mahsulot tavsifi","Xususiyatlari":"Xususiyatlari","Hamma sharhlarni ko'rish":"Hamma sharhlarni ko'rish","O'xshash mahsulotlar":"O'xshash mahsulotlar","Birga sotib olishadi":"Birga sotib olishadi",
-      "Bepul yetkazish — 300 000 so'mdan":"Bepul yetkazish — 300 000 so'mdan","0% muddatli to'lov — 12 oygacha":"0% muddatli to'lov — 12 oygacha","14 hududda topshirish punktlari":"14 hududda topshirish punktlari","Market AI — savolingizga javob beradi":"Market AI — savolingizga javob beradi"
+      "Bepul yetkazish — 300 000 so'mdan":"Bepul yetkazish — 300 000 so'mdan","0% muddatli to'lov — 12 oygacha":"0% muddatli to'lov — 12 oygacha","14 hududda topshirish punktlari":"14 hududda topshirish punktlari","Market AI — savolingizga javob beradi":"Market AI — savolingizga javob beradi",
+      "Salom":"Salom","Ism":"Ism","Familiya":"Familiya","Telefon raqam":"Telefon raqam","Tasdiqlash kodi":"Tasdiqlash kodi","Yoqtirgan rangingiz":"Yoqtirgan rangingiz","Xavfsizlik uchun telefon raqami":"Xavfsizlik uchun telefon raqami","Parolni takrorlang":"Parolni takrorlang","6 ta raqamli kod":"6 ta raqamli kod",
+      "Buyurtmalar":"Buyurtmalar","Foydalanuvchilar":"Foydalanuvchilar","Admin":"Admin","Xaridor":"Xaridor","Yangi namunalar":"Yangi namunalar","Standartga qaytarish":"Standartga qaytarish","+ Yangi mahsulot":"+ Yangi mahsulot","Mahsulotlar yo'q. \"Yangi mahsulot\" tugmasi bilan qo'shing.":"Mahsulotlar yo'q. \"Yangi mahsulot\" tugmasi bilan qo'shing.","xarid qildi:":"xarid qildi:",
+      "Mahsulotni tahrirlash":"Mahsulotni tahrirlash","Rasm tanlash":"Rasm tanlash","JPG yoki PNG. Avtomatik kichraytiriladi.":"JPG yoki PNG. Avtomatik kichraytiriladi.","Nomi *":"Nomi *","Toifa *":"Toifa *","Yangi toifa…":"+ Yangi toifa…","Yangi toifa nomi *":"Yangi toifa nomi *","Brend":"Brend","Narx, so'm *":"Narx, so'm *","Chegirma, %":"Chegirma, %","Belgi":"Belgi","Yo'q":"Yo'q","Xit":"Xit","Bekor qilish":"Bekor qilish","Saqlash":"Saqlash","Hozircha buyurtma yo'q":"Hozircha buyurtma yo'q","Yuklanmoqda…":"Yuklanmoqda…","Yangi":"Yangi","Tasdiqlandi":"Tasdiqlandi","Yo'lda":"Yo'lda","Yetkazildi":"Yetkazildi","Bekor qilindi":"Bekor qilindi","Jami, so'm":"Jami, so'm","Telefon:":"Telefon:","Topshirish punkti:":"Topshirish punkti:","akkaunti":"akkaunti","sotib oldi":"sotib oldi","To'lov usuli:":"To'lov usuli:","Telefon raqami orqali":"Telefon raqami orqali","Bank kartasi orqali":"Bank kartasi orqali",
+      "To'lov usulini tanlang":"To'lov usulini tanlang","Telefon yoki bank kartasi orqali to'lashni tanlang. Hozircha bu demo: pul yechilmaydi, buyurtma admin paneliga saqlanadi.":"Telefon yoki bank kartasi orqali to'lashni tanlang. Hozircha bu demo: pul yechilmaydi, buyurtma admin paneliga saqlanadi.","Davom etish":"Davom etish","Gmailga 6 xonali tasdiqlash kodi yuborildi.":"Gmailga 6 xonali tasdiqlash kodi yuborildi.",
+      "Parol aynan 6 ta raqamdan iborat bo'lsin":"Parol aynan 6 ta raqamdan iborat bo'lsin","Kiritilgan parollar bir xil emas":"Kiritilgan parollar bir xil emas","Ismingizni kiriting":"Ismingizni kiriting","Familiyangizni kiriting":"Familiyangizni kiriting","To'g'ri email manzil kiriting":"To'g'ri email manzil kiriting","Gmaildan kelgan 6 xonali kodni kiriting":"Gmaildan kelgan 6 xonali kodni kiriting","Demo rejim: quyidagi 6 raqamli kodni kiriting.":"Demo rejim: quyidagi 6 raqamli kodni kiriting."
     },
     ru:{
       "Punkt tanlang":"Выберите пункт","Topshirish punktlari":"Пункты выдачи","Admin panel":"Панель админа","Buyurtmani kuzatish":"Отследить заказ","Sotuvchi bo'lish":"Стать продавцом",
@@ -1917,7 +1933,12 @@ const $ = s => document.querySelector(s);
       "Savatga":"В корзину","Savatga qo'shish":"Добавить в корзину","Savatni ochish":"Открыть корзину","O'chirish":"Удалить","Tahrirlash":"Изменить","Kamaytirish":"Уменьшить","Ko'paytirish":"Увеличить","Sevimlilarga":"В избранное",
       "Savatingiz hozircha bo'sh":"Ваша корзина пока пуста","Jami":"Итого","Yetkazish":"Доставка","Bepul":"Бесплатно","Buyurtma berish":"Оформить заказ","ta mahsulot":"товаров",
       "Mahsulot topilmadi":"Товар не найден","Katalogga qaytish":"Вернуться в каталог","1 klikda xarid qilish":"Купить в 1 клик","Mahsulot tavsifi":"Описание товара","Xususiyatlari":"Характеристики","Hamma sharhlarni ko'rish":"Посмотреть все отзывы","O'xshash mahsulotlar":"Похожие товары","Birga sotib olishadi":"Часто покупают вместе",
-      "Bepul yetkazish — 300 000 so'mdan":"Бесплатная доставка от 300 000 сум","0% muddatli to'lov — 12 oygacha":"0% рассрочка до 12 месяцев","14 hududda topshirish punktlari":"Пункты выдачи в 14 регионах","Market AI — savolingizga javob beradi":"Market AI — отвечает на ваши вопросы","Oq":"Белый","Qora":"Чёрный"
+      "Bepul yetkazish — 300 000 so'mdan":"Бесплатная доставка от 300 000 сум","0% muddatli to'lov — 12 oygacha":"0% рассрочка до 12 месяцев","14 hududda topshirish punktlari":"Пункты выдачи в 14 регионах","Market AI — savolingizga javob beradi":"Market AI — отвечает на ваши вопросы","Oq":"Белый","Qora":"Чёрный",
+      "Salom":"Привет","Ism":"Имя","Familiya":"Фамилия","Telefon raqam":"Номер телефона","Tasdiqlash kodi":"Код подтверждения","Yoqtirgan rangingiz":"Любимый цвет","Xavfsizlik uchun telefon raqami":"Номер телефона для проверки","Parolni takrorlang":"Повторите пароль","6 ta raqamli kod":"6-значный код",
+      "Buyurtmalar":"Заказы","Foydalanuvchilar":"Пользователи","Admin":"Администратор","Xaridor":"Покупатель","Yangi namunalar":"Новые образцы","Standartga qaytarish":"Сбросить к стандартным","+ Yangi mahsulot":"+ Новый товар","Mahsulotlar yo'q. \"Yangi mahsulot\" tugmasi bilan qo'shing.":"Товаров нет. Добавьте их кнопкой «Новый товар».",
+      "Mahsulotni tahrirlash":"Редактировать товар","Rasm tanlash":"Выбрать изображение","JPG yoki PNG. Avtomatik kichraytiriladi.":"JPG или PNG. Изображение будет уменьшено автоматически.","Nomi *":"Название *","Toifa *":"Категория *","Yangi toifa…":"+ Новая категория…","Yangi toifa nomi *":"Название новой категории *","Brend":"Бренд","Narx, so'm *":"Цена, сум *","Chegirma, %":"Скидка, %","Belgi":"Метка","Yo'q":"Нет","Xit":"Хит","Bekor qilish":"Отмена","Saqlash":"Сохранить","Hozircha buyurtma yo'q":"Пока нет заказов","Yuklanmoqda…":"Загрузка…","Yangi":"Новый","Tasdiqlandi":"Подтверждён","Yo'lda":"В пути","Yetkazildi":"Доставлен","Bekor qilindi":"Отменён","Jami, so'm":"Итого, сум","Telefon:":"Телефон:","Topshirish punkti:":"Пункт выдачи:","xarid qildi:":"оформил заказ:","To'lov usuli:":"Способ оплаты:","Telefon raqami orqali":"Перевод по номеру телефона","Bank kartasi orqali":"Банковская карта",
+      "To'lov usulini tanlang":"Выберите способ оплаты","Telefon yoki bank kartasi orqali to'lashni tanlang. Hozircha bu demo: pul yechilmaydi, buyurtma admin paneliga saqlanadi.":"Выберите оплату по номеру телефона или банковской картой. Пока это демо: деньги не списываются, заказ сохраняется в панели администратора.","Davom etish":"Продолжить","Gmailga 6 xonali tasdiqlash kodi yuborildi.":"На Gmail отправлен 6-значный код подтверждения.",
+      "Parol aynan 6 ta raqamdan iborat bo'lsin":"Пароль должен содержать ровно 6 цифр","Kiritilgan parollar bir xil emas":"Пароли не совпадают","Ismingizni kiriting":"Введите имя","Familiyangizni kiriting":"Введите фамилию","To'g'ri email manzil kiriting":"Введите корректный адрес email","Gmaildan kelgan 6 xonali kodni kiriting":"Введите 6-значный код из письма","Demo rejim: quyidagi 6 raqamli kodni kiriting.":"Демо-режим: введите 6-значный код ниже."
     },
     en:{
       "Punkt tanlang":"Select pickup point","Topshirish punktlari":"Pickup points","Admin panel":"Admin panel","Buyurtmani kuzatish":"Track order","Sotuvchi bo'lish":"Become a seller",
@@ -1938,7 +1959,12 @@ const $ = s => document.querySelector(s);
       "Savatga":"Add","Savatga qo'shish":"Add to cart","Savatni ochish":"Open cart","O'chirish":"Delete","Tahrirlash":"Edit","Kamaytirish":"Decrease","Ko'paytirish":"Increase","Sevimlilarga":"Add to favorites",
       "Savatingiz hozircha bo'sh":"Your cart is empty","Jami":"Total","Yetkazish":"Delivery","Bepul":"Free","Buyurtma berish":"Place order","ta mahsulot":"items",
       "Mahsulot topilmadi":"Product not found","Katalogga qaytish":"Back to catalog","1 klikda xarid qilish":"Buy in 1 click","Mahsulot tavsifi":"Product description","Xususiyatlari":"Specifications","Hamma sharhlarni ko'rish":"View all reviews","O'xshash mahsulotlar":"Similar products","Birga sotib olishadi":"Frequently bought together",
-      "Bepul yetkazish — 300 000 so'mdan":"Free delivery from 300,000 sums","0% muddatli to'lov — 12 oygacha":"0% installments up to 12 months","14 hududda topshirish punktlari":"Pickup points in 14 regions","Market AI — savolingizga javob beradi":"Market AI — answers your questions","Oq":"White","Qora":"Black"
+      "Bepul yetkazish — 300 000 so'mdan":"Free delivery from 300,000 sums","0% muddatli to'lov — 12 oygacha":"0% installments up to 12 months","14 hududda topshirish punktlari":"Pickup points in 14 regions","Market AI — savolingizga javob beradi":"Market AI — answers your questions","Oq":"White","Qora":"Black",
+      "Salom":"Hello","Ism":"First name","Familiya":"Last name","Telefon raqam":"Phone number","Tasdiqlash kodi":"Verification code","Yoqtirgan rangingiz":"Favorite color","Xavfsizlik uchun telefon raqami":"Phone number for verification","Parolni takrorlang":"Confirm password","6 ta raqamli kod":"6-digit code",
+      "Buyurtmalar":"Orders","Foydalanuvchilar":"Users","Admin":"Admin","Xaridor":"Customer","Yangi namunalar":"New samples","Standartga qaytarish":"Reset to defaults","+ Yangi mahsulot":"+ New product","Mahsulotlar yo'q. \"Yangi mahsulot\" tugmasi bilan qo'shing.":"No products yet. Add one with the “New product” button.","xarid qildi:":"placed an order for:",
+      "Mahsulotni tahrirlash":"Edit product","Rasm tanlash":"Choose image","JPG yoki PNG. Avtomatik kichraytiriladi.":"JPG or PNG. Image will be resized automatically.","Nomi *":"Name *","Toifa *":"Category *","Yangi toifa…":"+ New category…","Yangi toifa nomi *":"New category name *","Narx, so'm *":"Price, sum *","Chegirma, %":"Discount, %","Belgi":"Label","Yo'q":"None","Xit":"Popular","Bekor qilish":"Cancel","Saqlash":"Save","Hozircha buyurtma yo'q":"No orders yet","Yuklanmoqda…":"Loading…","Yangi":"New","Tasdiqlandi":"Confirmed","Yo'lda":"In transit","Yetkazildi":"Delivered","Bekor qilindi":"Cancelled","Jami, so'm":"Total, sum","Telefon:":"Phone:","Topshirish punkti:":"Pickup point:","xarid qildi:":"placed an order for:","To'lov usuli:":"Payment method:","Telefon raqami orqali":"By phone number","Bank kartasi orqali":"Bank card",
+      "To'lov usulini tanlang":"Choose a payment method","Telefon yoki bank kartasi orqali to'lashni tanlang. Hozircha bu demo: pul yechilmaydi, buyurtma admin paneliga saqlanadi.":"Choose phone-number or bank-card payment. This is currently a demo: no money is charged, and the order is saved in the admin panel.","Davom etish":"Continue","Gmailga 6 xonali tasdiqlash kodi yuborildi.":"A 6-digit verification code was sent to your email.",
+      "Parol aynan 6 ta raqamdan iborat bo'lsin":"Password must contain exactly 6 digits","Kiritilgan parollar bir xil emas":"The passwords do not match","Ismingizni kiriting":"Enter your first name","Familiyangizni kiriting":"Enter your last name","To'g'ri email manzil kiriting":"Enter a valid email address","Gmaildan kelgan 6 xonali kodni kiriting":"Enter the 6-digit code from your email","Demo rejim: quyidagi 6 raqamli kodni kiriting.":"Demo mode: enter the 6-digit code below."
     }
   };
   const uz = dict.uz;
@@ -1984,6 +2010,11 @@ const $ = s => document.querySelector(s);
     if(typeof renderCart==='function') renderCart();
     if(typeof renderAcct==='function') renderAcct();
     if(typeof renderPickupUI==='function') renderPickupUI();
+    if($('#admin') && $('#admin').classList.contains('on')){
+      if(admView==='orders' && typeof admOrders==='function') admOrders();
+      else if(admView==='users' && typeof admUsers==='function') admUsers();
+      else if(admView==='list' && typeof admList==='function') admList();
+    }
   }
   window.setSiteLanguage=applyLanguage;
   window.translateSiteText=translateText;
@@ -2198,8 +2229,16 @@ $('#dfoot').addEventListener('click',e=>{
   if(e.target.closest('#pkOpen')){ openPickup(); return; }
   if(e.target.id==='checkout'){
     if(!pkInfo()){ toast('Avval topshirish punktini tanlang'); openPickup(); return; }
-    placeOrder();
+    if(!user){ toast('Buyurtma berish uchun avval kiring'); renderAuth('login'); openModal('auth'); return; }
+    if(!user.phone || !user.last){ renderAuth('profile'); openModal('auth'); return; }
+    openModal('payment');
   }
+});
+$('#paymentSubmit').addEventListener('click',()=>{
+  const method = document.querySelector('input[name="paymentMethod"]:checked');
+  if(!method){ const err=$('#paymentErr'); err.textContent=window.translateSiteText ? window.translateSiteText('To\'lov usulini tanlang') : 'To\'lov usulini tanlang'; err.classList.add('on'); return; }
+  const submit = $('#paymentSubmit'); submit.disabled = true;
+  placeOrder(method.value).finally(()=>{ submit.disabled = false; });
 });
 $('#bnav').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const n=b.dataset.n; if(n==='home'||n==='fav') leaveDetail();
   $('#bnav').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -2352,7 +2391,15 @@ function localAI(text){
   let list = findProducts({...o,limit:4});
   const hasFilter = o.min_price || o.max_price || o.only_sale || o.only_installment || o.sort;
   if(!list.length && o.query && hasFilter){ delete o.query; list = findProducts({...o,limit:4}); }
-  if(greet && !o.category && !o.num && !hasFilter) return {reply:"Salom! Qanday mahsulot qidiryapsiz? Toifa yoki byudjetingizni yozing, masalan: **\"300 ming so'mgacha quloqchin\"**.",ids:[]};
+  if(greet && !o.category && !o.num && !hasFilter){
+    const lang = window.mbSiteLang || 'uz';
+    const reply = lang==='ru'
+      ? 'Здравствуйте! Какой товар ищете? Напишите категорию или бюджет, например: **«наушники до 300 тысяч сум»**.'
+      : lang==='en'
+        ? 'Hello! What are you looking for? Tell me a category or budget, for example: **“headphones under 300,000 sum”**.'
+        : 'Salom! Qanday mahsulot qidiryapsiz? Toifa yoki byudjetingizni yozing, masalan: **"300 ming so\'mgacha quloqchin"**.';
+    return {reply,ids:[]};
+  }
   if(!list.length) return {reply:"Afsuski, bunday mahsulot topilmadi. Boshqa so'z bilan yoki boshqa narx oralig'ida urinib ko'ring. Toifalar: "+allCats().map(c=>c.name).join(', ')+'.',ids:[]};
   const top = list[0];
   return {reply:`${list.length} ta mos variant topdim. Eng yaxshisi — **${top.t}**, ${money(top.p)} so'm${top.inst?` (yoki oyiga ${money(top.inst)} so'mdan, 12 oy)`:''}. Quyida qolganlari ham bor:`, ids:list.map(x=>x.id)};
@@ -2378,7 +2425,13 @@ function aiOpen(o){
   $('#aipanel').classList.toggle('open',o); $('#aifab').classList.toggle('hide',o);
   if(o){
     if(!aiStarted){ aiStarted = true;
-      addMsg('bot',"Salom! Men <b>Market AI</b> — xarid yordamchingizman. Nima kerakligini va byudjetingizni ayting, mos mahsulotlarni topib beraman.");
+      const lang = window.mbSiteLang || 'uz';
+      const greeting = lang==='ru'
+        ? 'Здравствуйте! Я <b>Market AI</b> — ваш помощник по покупкам. Расскажите, что ищете и какой у вас бюджет.'
+        : lang==='en'
+          ? 'Hello! I’m <b>Market AI</b>, your shopping assistant. Tell me what you need and your budget.'
+          : 'Salom! Men <b>Market AI</b> — xarid yordamchingizman. Nima kerakligini va byudjetingizni ayting, mos mahsulotlarni topib beraman.';
+      addMsg('bot',greeting);
       const s = document.createElement('div'); s.className='aisug'; s.id='aisug';
       s.innerHTML = AI_SUGGEST.map(q=>`<button type="button">${q}</button>`).join(''); aiMsgs.appendChild(s);
     }
@@ -2400,7 +2453,9 @@ async function aiSend(text){
   addMsg('me', esc(text)); aiHist.push({role:'user',content:text});
   const typing = addTyping(); let bubble = null, res;
   try{
-    if(!aiSample && AI_ENDPOINT && aiLive){
+    if(/^(salom|assalom|привет|hi|hello)[!.? ]*$/i.test(text)){
+      await new Promise(r=>setTimeout(r,250)); res = localAI(text);
+    } else if(!aiSample && AI_ENDPOINT && aiLive){
       try{ res = await endpointAI(aiHist); }
       catch(e){
         console.warn('AI endpoint xatosi:', e && e.status, e && e.message);
@@ -2506,13 +2561,13 @@ function toggleUMenu(){
 /* --- kirish oynasi --- */
 function renderAuth(step){
   const b = $('#authBody'), t = $('#authT'), s = $('#authS');
+  const lang = localStorage.getItem('mb_auth_lang') || 'uz';
+  const tr = ({
+    uz:{title:"Tizimga kirish / Ro'yxatdan o'tish",sub:"Kirish yoki yangi hisob yaratish",google:"Google bilan davom etish",or:"yoki email orqali",login:"Kirish",register:"Ro'yxatdan o'tish",email:"Elektron pochta",emailPh:"name@gmail.com",password:"Parol",passPh:"6 ta raqam",passLogin:"Parol kiriting",confirmPass:"Parolni takrorlang",first:"Ism",last:"Familiya",phone:"Telefon raqam",stepPersonal:"1. Shaxsiy ma'lumot",stepSecurity:"2. Xavfsizlik",verifyTitle:"Gmailni tasdiqlang",verifySub:"Gmailga yuborilgan 6 xonali kodni kiriting.",emailConfirmed:"Email tasdiqlandi. Xavfsizlik ma'lumotlarini tekshiring.",verifyCode:"Tasdiqlash kodi",resendCode:"Kodni qayta yuborish",color:"Yoqtirgan rangingiz",securityPhone:"Xavfsizlik uchun telefon raqami",verifyButton:"Tasdiqlash va davom etish",forgot:"Parolni unutdingizmi?",submitLogin:"Tizimga kirish",submitRegister:"Gmailga kod yuborish"},
+    ru:{title:"Вход / Регистрация",sub:"Войдите или создайте новый аккаунт",google:"Продолжить с Google",or:"или через email",login:"Войти",register:"Регистрация",email:"Электронная почта",emailPh:"name@gmail.com",password:"Пароль",passPh:"6 цифр",passLogin:"Введите пароль",confirmPass:"Повторите пароль",first:"Имя",last:"Фамилия",phone:"Номер телефона",stepPersonal:"1. Личные данные",stepSecurity:"2. Безопасность",verifyTitle:"Подтвердите Gmail",verifySub:"Введите 6-значный код, отправленный на Gmail.",emailConfirmed:"Email подтверждён. Проверьте данные безопасности.",verifyCode:"Код подтверждения",resendCode:"Отправить код повторно",color:"Любимый цвет",securityPhone:"Номер телефона для проверки",verifyButton:"Подтвердить и продолжить",forgot:"Забыли пароль?",submitLogin:"Войти",submitRegister:"Отправить код на Gmail"},
+    en:{title:"Sign in / Create account",sub:"Sign in or create a new account",google:"Continue with Google",or:"or with email",login:"Sign in",register:"Create account",email:"Email",emailPh:"name@gmail.com",password:"Password",passPh:"6 digits",passLogin:"Enter your password",confirmPass:"Confirm password",first:"First name",last:"Last name",phone:"Phone number",stepPersonal:"1. Personal details",stepSecurity:"2. Security",verifyTitle:"Verify your email",verifySub:"Enter the 6-digit code sent to your email.",emailConfirmed:"Email verified. Check your security details.",verifyCode:"Verification code",resendCode:"Resend code",color:"Favorite color",securityPhone:"Phone number for verification",verifyButton:"Verify and continue",forgot:"Forgot password?",submitLogin:"Sign in",submitRegister:"Send Gmail code"}
+  })[lang] || {};
   if(step==='login'){
-    const lang = localStorage.getItem('mb_auth_lang') || 'uz';
-    const tr = {
-      uz:{title:"Tizimga kirish / Ro'yxatdan o'tish",sub:"Kirish yoki yangi hisob yaratish",google:"Google bilan davom etish",or:"yoki email orqali",login:"Kirish",register:"Ro'yxatdan o'tish",email:"Elektron pochta",emailPh:"name@gmail.com",password:"Parol",passPh:"Parol kiriting",forgot:"Parolni unutdingizmi?",submitLogin:"Tizimga kirish",submitRegister:"Gmailga tasdiqlash yuborish"},
-      ru:{title:"Вход / Регистрация",sub:"Войдите или создайте новый аккаунт",google:"Продолжить с Google",or:"или через email",login:"Войти",register:"Регистрация",email:"Электронная почта",emailPh:"name@gmail.com",password:"Пароль",passPh:"Введите пароль",forgot:"Забыли пароль?",submitLogin:"Войти",submitRegister:"Отправить подтверждение на Gmail"},
-      en:{title:"Sign in / Create account",sub:"Sign in or create a new account",google:"Continue with Google",or:"or with email",login:"Sign in",register:"Create account",email:"Email",emailPh:"name@gmail.com",password:"Password",passPh:"Enter your password",forgot:"Forgot password?",submitLogin:"Sign in",submitRegister:"Send Gmail verification"}
-    }[lang] || {};
     t.textContent = tr.title;
     s.textContent = tr.sub;
     window.mbAuthMode = window.mbAuthMode || 'login';
@@ -2529,11 +2584,12 @@ function renderAuth(step){
         <button type="button" data-auth-mode="login" class="${window.mbAuthMode==='login'?'on':''}">${tr.login}</button>
         <button type="button" data-auth-mode="register" class="${window.mbAuthMode==='register'?'on':''}">${tr.register}</button>
       </div>
-      ${window.mbAuthMode==='register' ? `<div class="auth-steps"><span class="on">1. Shaxsiy ma'lumot</span><span>2. Xavfsizlik</span></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Ism *</span><input id="regFirst" placeholder="Ismingiz" maxlength="30" autocomplete="given-name"></label><label class="fld"><span>Familiya *</span><input id="regLast" placeholder="Familiyangiz" maxlength="30" autocomplete="family-name"></label></div>
-      <label class="fld"><span>Telefon raqam *</span><div class="phone"><b>+998</b><input id="regPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>` : ''}
+      ${window.mbAuthMode==='register' ? `<div class="auth-steps"><span class="on">${tr.stepPersonal}</span><span>${tr.stepSecurity}</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>${tr.first} *</span><input id="regFirst" placeholder="${tr.first}" maxlength="30" autocomplete="given-name"></label><label class="fld"><span>${tr.last} *</span><input id="regLast" placeholder="${tr.last}" maxlength="30" autocomplete="family-name"></label></div>
+      <label class="fld"><span>${tr.phone} *</span><div class="phone"><b>+998</b><input id="regPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>` : ''}
       <label class="fld"><span>${tr.email} *</span><input id="demoEmail" type="email" placeholder="${tr.emailPh}" autocomplete="email"></label>
-      <label class="fld"><span>${tr.password} *</span><div class="password-wrap"><input id="demoPassword" type="password" placeholder="${tr.passPh}" autocomplete="${window.mbAuthMode==='register'?'new-password':'current-password'}"><button class="password-toggle" type="button" aria-label="${tr.password}"><svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/></svg></button></div></label>
+      <label class="fld"><span>${tr.password} *</span><div class="password-wrap"><input id="demoPassword" type="password" placeholder="${window.mbAuthMode==='register'?tr.passPh:tr.passLogin}" ${window.mbAuthMode==='register'?'inputmode="numeric" maxlength="6" pattern="[0-9]{6}"':''} autocomplete="${window.mbAuthMode==='register'?'new-password':'current-password'}"><button class="password-toggle" type="button" aria-label="${tr.password}"><svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/></svg></button></div></label>
+      ${window.mbAuthMode==='register' ? `<label class="fld"><span>${tr.confirmPass} *</span><input id="demoPasswordConfirm" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="${tr.confirmPass}" autocomplete="new-password"></label>` : ''}
       <div class="auth-options"><button type="button" id="forgotPassword">${tr.forgot}</button></div>
       <div class="err" id="authErr"></div>
       <button class="prim" id="authSubmit" type="button">${window.mbAuthMode==='register'?tr.submitRegister:tr.submitLogin}</button>`;
@@ -2544,18 +2600,17 @@ function renderAuth(step){
     }
   } else if(step==='verify'){
     const pending = window.mbPendingRegistration || {};
-    t.textContent = "Gmailni tasdiqlang";
-    s.textContent = FB_CFG
-      ? "Gmailga tasdiqlash havolasi yuborildi. Havolani oching, keyin quyidagi xavfsizlik ma'lumotlarini tasdiqlang."
-      : "Demo rejimda Gmailga xabar yuborish mumkin emas. Quyidagi 6 raqamli kodni kiriting.";
-    b.innerHTML = `<div class="auth-steps"><span>1. Shaxsiy ma'lumot</span><span class="on">2. Xavfsizlik</span></div>
-      ${!FB_CFG ? `<label class="fld"><span>Tasdiqlash kodi *</span><input id="verifyCode" inputmode="numeric" maxlength="6" placeholder="6 raqamli kod" autocomplete="one-time-code"></label>` : ''}
-      <label class="fld"><span>Yoqtirgan rangingiz *</span><input id="securityColor" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
-      <label class="fld"><span>Xavfsizlik uchun telefon raqami *</span><div class="phone"><b>+998</b><input id="verifyPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
-      ${FB_CFG ? '<button class="sec" id="resendVerification" type="button" style="width:100%;margin:4px 0 10px">Havolani qayta yuborish</button>' : ''}
+    t.textContent = tr.verifyTitle;
+    s.textContent = pending.emailOtpVerified
+      ? tr.emailConfirmed
+      : FB_CFG ? tr.verifySub : "Demo rejim: quyidagi 6 raqamli kodni kiriting.";
+    b.innerHTML = `<div class="auth-steps"><span>${tr.stepPersonal}</span><span class="on">${tr.stepSecurity}</span></div>
+      ${pending.emailOtpVerified ? '' : `<label class="fld"><span>${tr.verifyCode} *</span><input id="verifyCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"></label>${FB_CFG ? `<button class="sec" id="resendOtp" type="button" style="width:100%;margin:0 0 12px">${tr.resendCode}</button>` : ''}`}
+      <label class="fld"><span>${tr.color} *</span><input id="securityColor" placeholder="${tr.color}" maxlength="40" autocomplete="off"></label>
+      <label class="fld"><span>${tr.securityPhone} *</span><div class="phone"><b>+998</b><input id="verifyPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
       <div class="err" id="authErr"></div>
-      <button class="prim" id="verifySubmit" type="button">Tasdiqlash va davom etish</button>`;
-    setTimeout(()=>{ (!FB_CFG ? $('#verifyCode') : $('#securityColor'))?.focus(); },220);
+      <button class="prim" id="verifySubmit" type="button">${tr.verifyButton}</button>`;
+    setTimeout(()=>{ ($('#verifyCode') || $('#securityColor'))?.focus(); },220);
   } else if(step==='recovery'){
     t.textContent = "Parolni tiklash";
     s.textContent = "Gmail, yoqtirgan rang va telefon raqamingizni kiriting.";
@@ -2586,7 +2641,31 @@ function renderAuth(step){
     setTimeout(()=>{ const i = (user.first && user.last) ? $('#pPhone') : $('#pFirst'); if(i) i.focus(); },220);
   }
 }
-const authErr = msg => { const e = $('#authErr'); if(!e) return; e.textContent = msg; e.classList.toggle('on', !!msg); };
+const authErr = msg => { const e = $('#authErr'); if(!e) return; e.textContent = window.translateSiteText ? window.translateSiteText(msg) : msg; e.classList.toggle('on', !!msg); };
+async function requestEmailOtp(action, email, code){
+  let response;
+  try{
+    response = await fetch('/api/auth-otp', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action,email,code})
+    });
+  }catch(e){ throw new Error("Email xizmati bilan bog'lanib bo'lmadi. Saytni Netlify orqali oching."); }
+  let result = {};
+  try{ result = await response.json(); }catch(e){}
+  if(!response.ok){
+    throw new Error(result.error==='email_service_not_configured'
+      ? "Email OTP sozlanmagan. Netlify'da RESEND_API_KEY, EMAIL_FROM va OTP_SECRET ni kiriting."
+      : result.error==='rate_limited'
+        ? "Juda ko'p urinish. Biroz kutib qayta urinib ko'ring."
+        : result.error==='email_send_failed'
+          ? "Tasdiqlash kodi yuborilmadi. Email xizmati sozlamalarini tekshiring."
+          : result.error==='invalid_or_expired_code' || result.error==='invalid_code'
+            ? "Kod noto'g'ri yoki muddati o'tgan."
+            : "Email tasdiqlash amalga oshmadi.");
+  }
+  return result;
+}
 function initGoogle(){
   const go = () => {
     google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:onGoogle});
@@ -2659,8 +2738,9 @@ function afterProducts(){
 }
 function admList(){
   admEditId = null; admView = 'list';
+  const seedLabel = window.translateSiteText ? window.translateSiteText('Yangi namunalar') : 'Yangi namunalar';
   $('#admBody').innerHTML = `${admTabs('list')}<div class="admhead"><h3>Mahsulotlar <small>${P.length} ta · ${FB_CFG ? 'Firebase (hamma ko\'radi)' : 'mahalliy (faqat shu brauzer)'}</small></h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${missingDefaults().length ? `<button class="sec" id="admSeed" type="button">Yangi namunalar (+${missingDefaults().length})</button>` : ''}<button class="sec" id="admReset" type="button">Standartga qaytarish</button><button class="prim" style="width:auto;padding:0 20px;height:46px" id="admNew" type="button">+ Yangi mahsulot</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${missingDefaults().length ? `<button class="sec" id="admSeed" type="button">${seedLabel} (+${missingDefaults().length})</button>` : ''}<button class="sec" id="admReset" type="button">Standartga qaytarish</button><button class="prim" style="width:auto;padding:0 20px;height:46px" id="admNew" type="button">+ Yangi mahsulot</button></div></div>
     <div class="admtbl">${P.map(x=>`<div class="admrow" data-id="${x.id}"><div class="th${x.cover?' cover':''}"><img src="${imgSrc(x)}" alt=""></div><div><h5>${esc(x.t)}</h5><small>${esc(x.c)} · ${esc(x.b)}</small></div><div class="pr">${money(x.p)} so'm${x.d?`<br><small style="color:var(--red)">-${x.d}%</small>`:''}</div><div class="mini-act"><button data-a="edit" type="button">Tahrirlash</button><button class="del" data-a="del" type="button">O'chirish</button></div></div>`).join('') || '<p class="sub">Mahsulotlar yo\'q. "Yangi mahsulot" tugmasi bilan qo\'shing.</p>'}</div>`;
 }
 function admForm(id){
@@ -2779,21 +2859,31 @@ $('#authBody').addEventListener('click',e=>{
     const em = $('#demoEmail').value.trim().toLowerCase();
     const pw = $('#demoPassword').value;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
-    if(pw.length < 6) return authErr("Parol kamida 6 ta belgidan iborat bo'lsin");
     if(window.mbAuthMode==='register'){
+      const confirmation = $('#demoPasswordConfirm').value;
+      if(!/^\d{6}$/.test(pw)) return authErr("Parol aynan 6 ta raqamdan iborat bo'lsin");
+      if(pw !== confirmation) return authErr("Kiritilgan parollar bir xil emas");
       const first = $('#regFirst').value.trim(), last = $('#regLast').value.trim(), ph = digits($('#regPhone').value);
       if(first.length < 2) return authErr('Ismingizni kiriting');
       if(last.length < 2) return authErr('Familiyangizni kiriting');
       if(ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
       window.mbPendingRegistration = {first,last,phone:ph,email:em,password:pw};
-      if(FB_CFG) return fbEmailAuth(em,pw,true);
+      if(FB_CFG){
+        const submit = $('#authSubmit'); if(submit) submit.disabled = true;
+        requestEmailOtp('send',em).then(()=>{
+          toast("Gmailga 6 xonali tasdiqlash kodi yuborildi.");
+          renderAuth('verify');
+        }).catch(err=>authErr(err.message)).finally(()=>{ if(submit) submit.disabled = false; });
+        return;
+      }
       window.mbPendingRegistration.code = String(Math.floor(100000+Math.random()*900000));
       toast("Demo tasdiqlash kodi: " + window.mbPendingRegistration.code);
       renderAuth('verify');
       setTimeout(()=>$('#verifyCode')?.focus(),220);
       return;
     }
-    if(FB_CFG) fbEmailAuth(em,pw,false);
+    if(pw.length < 6) return authErr("Parol kamida 6 ta belgidan iborat bo'lsin");
+    if(FB_CFG) fbEmailAuth(em,pw);
     else signIn({email:em, name:em.split('@')[0]});
   }
   if(e.target.closest('#forgotPassword')){
@@ -2828,20 +2918,40 @@ $('#authBody').addEventListener('click',e=>{
     }
     (async()=>{
       try{
+        if(!pending.emailOtpVerified){
+          const code = $('#verifyCode') ? $('#verifyCode').value.trim() : '';
+          if(!/^\d{6}$/.test(code)) return authErr("Gmaildan kelgan 6 xonali kodni kiriting");
+          await requestEmailOtp('verify',pending.email,code);
+          pending.emailOtpVerified = true;
+          renderAuth('verify');
+        }
         await fbInit();
-        await fb.A.reload(fb.auth.currentUser);
-        if(!fb.auth.currentUser.emailVerified) return authErr("Gmail havolasi hali ochilmadi. Gmailni tekshiring.");
+        await fb.A.createUserWithEmailAndPassword(fb.auth,pending.email,pending.password);
         await fbSaveProfile(pending.first,pending.last,ph,color);
-        Object.assign(user,{name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:ph,favoriteColor:color});
+        if(!user) user = {email:pending.email,name:pending.first+' '+pending.last};
+        Object.assign(user,{email:pending.email,name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:ph,favoriteColor:color});
         saveSession(user); delete window.mbPendingRegistration;
         afterAuth("Akkaunt tasdiqlandi");
-      }catch(e){ authErr(e && (e.code==='phone-taken'||e.code==='permission-denied') ? PHONE_TAKEN : "Saqlab bo'lmadi: "+fbErrMsg(e)); }
+      }catch(e){
+        const c = e && e.code;
+        if(c==='auth/email-already-in-use'){
+          delete window.mbPendingRegistration;
+          window.mbAuthMode='login';
+          renderAuth('login');
+          return authErr("Bu email oldin ro'yxatdan o'tgan. Kirish bo'limidan foydalaning.");
+        }
+        authErr(c==='phone-taken' || c==='permission-denied'
+          ? PHONE_TAKEN
+          : "Saqlab bo'lmadi: "+fbErrMsg(e));
+      }
     })();
   }
-  if(e.target.closest('#resendVerification')){
+  if(e.target.closest('#resendOtp')){
     (async()=>{
-      try{ await fbInit(); await fb.A.sendEmailVerification(fb.auth.currentUser); toast("Tasdiqlash havolasi qayta yuborildi"); }
-      catch(e){ authErr("Havolani qayta yuborib bo'lmadi: "+fbErrMsg(e)); }
+      const pending = window.mbPendingRegistration;
+      if(!pending) return authErr("Ro'yxatdan o'tishni qayta boshlang");
+      try{ await requestEmailOtp('send',pending.email); toast("Yangi tasdiqlash kodi yuborildi"); }
+      catch(e){ authErr(e.message); }
     })();
   }
   if(e.target.closest('#backToLogin')){
@@ -2974,18 +3084,11 @@ async function fbLogin(){
       : 'Kirishda xatolik: ' + (c || (e && e.message) || e));
   }
 }
-async function fbEmailAuth(email, password, register){
+async function fbEmailAuth(email, password){
   const btn = $('#fbGoPrimary'); if(btn) btn.disabled = true;
   try{
     await fbInit(); fbInteractive = true;
-    const result = register
-      ? await fb.A.createUserWithEmailAndPassword(fb.auth, email, password)
-      : await fb.A.signInWithEmailAndPassword(fb.auth, email, password);
-    if(register){
-      await fb.A.sendEmailVerification(result.user);
-      toast("Tasdiqlash havolasi emailingizga yuborildi");
-      renderAuth('verify');
-    }
+    await fb.A.signInWithEmailAndPassword(fb.auth, email, password);
   }catch(e){
     fbInteractive = false;
     const c = e && e.code;
@@ -3103,19 +3206,20 @@ function fbRestoreState(email, prof){
 }
 
 /* --- buyurtma berish --- */
-async function placeOrder(){
+async function placeOrder(paymentMethod){
   if(!user){ toast('Buyurtma berish uchun avval kiring'); renderAuth('login'); openModal('auth'); return; }
   if(!user.phone || !user.last){ renderAuth('profile'); openModal('auth'); return; }
+  if(!['phone','card'].includes(paymentMethod)){ const err=$('#paymentErr'); err.textContent=window.translateSiteText ? window.translateSiteText('To\'lov usulini tanlang') : 'To\'lov usulini tanlang'; err.classList.add('on'); return; }
   const rows = Object.entries(cart).map(([id,q])=>({x:P.find(p=>p.id==id),q})).filter(r=>r.x);
   if(!rows.length) return;
   const sum = rows.reduce((a,r)=>a+r.q*r.x.p,0), ship = sum < 300000 ? 25000 : 0, pi = pkInfo();
-  const o = {id:'o'+Date.now().toString(36), uid:'', email:user.email, name:user.name, phone:user.phone, status:'new', created:Date.now(),
+  const o = {id:'o'+Date.now().toString(36), uid:'', email:user.email, name:user.name, phone:user.phone, status:'new', created:Date.now(), paymentMethod,
     items:rows.map(r=>({id:r.x.id, t:r.x.t, q:r.q, p:r.x.p})), sum, ship, total:sum+ship, pickup:pi ? pkName(pi.d)+', '+pi.r.name : ''};
   try{
     if(FB_CFG){ await fbInit(); const u = fb.auth.currentUser; if(!u) throw new Error('Kirmagansiz'); o.uid = u.uid; await fb.F.setDoc(fb.F.doc(fb.db,'orders',o.id), o); }
     else { const all = store.get('mb_orders',[]); all.unshift(o); store.set('mb_orders',all); }
   }catch(e){ toast(fbErrMsg(e)); return; }
-  cart = {}; store.set(ukey('mb_cart'),cart); renderAll(); closeAll(); toast("Buyurtma qabul qilindi! Tez orada bog'lanamiz");
+  cart = {}; store.set(ukey('mb_cart'),cart); renderAll(); closeModal('payment'); closeAll(); toast("Buyurtma qabul qilindi! Tez orada bog'lanamiz");
 }
 
 /* --- admin: buyurtmalar va foydalanuvchilar --- */
@@ -3167,10 +3271,11 @@ const ordHTML = list => {
     (list.length ? `<div class="admtbl">${list.map(o=>{
       const ph = digits(o.phone);
       return `<div class="ord${o.status==='new' ? ' is-new' : ''}" data-oid="${E(o.id)}">
-        <div class="oh"><span class="st">${E(ST[o.status] || o.status)}</span><small>${new Date(o.created).toLocaleString('uz')}</small></div>
-        <div class="osay"><b>${E(o.email)}</b> akkaunti ${o.items.map(i=>`<b>${E(itemName(i))}</b>${i.q>1 ? ' × ' + i.q : ''}`).join(', ')} sotib oldi</div>
+        <div class="oh"><span class="st">${E(ST[o.status] || o.status)}</span><small>${new Date(o.created).toLocaleString(window.mbSiteLang || 'uz')}</small></div>
+        <div class="osay"><b>${E(o.email)}</b> xarid qildi: ${o.items.map(i=>`<b>${E(itemName(i))}</b>${i.q>1 ? ' × ' + i.q : ''}`).join(', ')}</div>
         <div class="oph">Telefon: <a href="tel:+998${ph}">+998 ${fmtPhone(ph)}</a> · ${E(o.name)}</div>
-        <small>Topshirish punkti: ${E(o.pickup || 'tanlanmagan')}</small>
+        <small><span>Topshirish punkti:</span> ${E(o.pickup || 'tanlanmagan')}</small>
+        <small><span>To'lov usuli:</span> <b>${o.paymentMethod==='card' ? 'Bank kartasi orqali' : o.paymentMethod==='phone' ? 'Telefon raqami orqali' : '—'}</b></small>
         <div class="oh"><b>${money(o.total)} so'm</b><select data-st>${Object.entries(ST).map(([k,l])=>`<option value="${k}"${o.status===k?' selected':''}>${l}</option>`).join('')}</select></div></div>`;
     }).join('')}</div>` : '<p class="sub">Hozircha buyurtma yo\'q</p>');
 };

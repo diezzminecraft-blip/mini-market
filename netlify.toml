@@ -2,8 +2,16 @@
   publish = "."
   command = ""
 
+[build.environment]
+  NODE_VERSION = "22.12.0"
+
 [functions]
   directory = "netlify/functions"
+
+[[headers]]
+  for = "/api/auth-otp"
+  [headers.values]
+    Cache-Control = "no-store"
 
 [[headers]]
   for = "/*"
