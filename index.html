@@ -2520,9 +2520,8 @@ const saveSession = u => store.set('mb_session',u);
 const isAdminEmail = email => ADMIN_EMAILS.some(e=>e.toLowerCase()===String(email||'').toLowerCase());
 const isAdmin = () => !!user && isAdminEmail(user.email) && (!FB_CFG || user.authProvider==='google.com');
 const profiles = () => store.get('mb_profiles',{});
-const savedProfile = user && user.email ? profiles()[user.email.toLowerCase()] : null;
-let authRequired = FB_CFG ? true : !(savedProfile && savedProfile.phone && savedProfile.last && savedProfile.favoriteColor);
-window.mbAuthMode = authRequired ? 'register' : 'login';
+let authRequired = false;
+window.mbAuthMode = 'login';
 const digits = s => String(s||'').replace(/\D/g,'');
 const fmtPhone = s => { const d = digits(s).slice(0,9); return [d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' '); };
 const avatar = u => u.picture ? `<img src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">` : esc((u.name||u.email||'?').trim().charAt(0).toUpperCase());
@@ -2710,7 +2709,7 @@ function signIn(u, silent){
     authRequired=true; renderAuth('setPassword'); openModal('auth');
   } else if(window.mbPendingRegistration){
     renderAuth('verify'); openModal('auth');
-  } else if(!user.phone || !user.last){ renderAuth('profile'); openModal('auth'); } else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
+  } else if(!user.phone || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); } else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
 }
 function afterAuth(msg){ authRequired=false; closeModal('auth'); renderAcct(); renderAll(); if(msg) toast(msg); }
 const PHONE_TAKEN = "Bu telefon raqam boshqa akkauntga ulangan. Boshqa raqam kiriting.";
@@ -2734,10 +2733,10 @@ async function saveProfile(){
 function signOut(){
   if(FB_CFG && fb.auth) fb.A.signOut(fb.auth).catch(()=>{});
   user = null; window.mbNeedsPasswordSetup=false; saveSession(null);
-  authRequired = true; window.mbAuthMode = 'login'; renderAuth('login');
+  authRequired = false; window.mbAuthMode = 'login'; renderAuth('login');
   cart = store.get(ukey('mb_cart'),{}); favs = new Set(store.get(ukey('mb_favs'),[]));
   $('#umenu').classList.remove('on'); closeModal('admin');
-  renderAcct(); renderAll(); openModal('auth'); toast('Akkauntdan chiqdingiz');
+  renderAcct(); renderAll(); closeModal('auth'); toast('Akkauntdan chiqdingiz');
 }
 
 /* --- admin panel --- */
@@ -2852,8 +2851,10 @@ $('#authBody').addEventListener('click',e=>{
   if(e.target.closest('[data-auth-mode]')){
     const mode = e.target.closest('[data-auth-mode]').dataset.authMode;
     window.mbAuthMode = mode;
+    authRequired = mode==='register';
     delete window.mbPendingRegistration;
     renderAuth('login');
+    openModal('auth');
     setTimeout(()=>$('#demoEmail')?.focus(),180);
     return;
   }
@@ -2889,8 +2890,10 @@ $('#authBody').addEventListener('click',e=>{
     else signIn({email:em, name:em.split('@')[0]});
   }
   if(e.target.closest('#forgotPassword')){
+    authRequired = false;
     delete window.mbPasswordResetSent;
     renderAuth('recovery');
+    openModal('auth');
     return;
   }
   if(e.target.closest('#setPasswordSubmit')){ saveGooglePassword(); return; }
@@ -2931,7 +2934,9 @@ $('#authBody').addEventListener('click',e=>{
         if(c==='auth/email-already-in-use'){
           delete window.mbPendingRegistration;
           window.mbAuthMode='login';
+          authRequired=false;
           renderAuth('login');
+          openModal('auth');
           return authErr("Bu email oldin ro'yxatdan o'tgan. Kirish bo'limidan foydalaning.");
         }
         authErr(c==='phone-taken' || c==='permission-denied'
@@ -2941,9 +2946,11 @@ $('#authBody').addEventListener('click',e=>{
     })();
   }
   if(e.target.closest('#backToLogin')){
+    authRequired = false;
     delete window.mbPasswordResetSent;
     window.mbAuthMode='login';
     renderAuth('login');
+    openModal('auth');
   }
   if(e.target.closest('#recoverySubmit')){
     const em = $('#recoveryEmail').value.trim().toLowerCase();
