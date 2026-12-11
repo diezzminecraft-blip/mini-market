@@ -57,7 +57,7 @@ Dizayn: oq sarlavha, yashil aksent, yumshoq kartalar va birinchi kirishda chiqad
 - Yangi yoki ro'yxatdan o'tmagan foydalanuvchiga sayt ochilganda ro'yxatdan o'tish oynasi birinchi bo'lib chiqadi; hisob tasdiqlanib, profil to'ldirilmaguncha katalog ochilmaydi. Mavjud foydalanuvchi shu oynada **Kirish** bo'limiga o'tishi mumkin.
 - "Kirish" tugmasi: Google bilan kirish oynasi. Google orqali ilk kirishda shu Firebase akkauntiga parol o'rnatiladi; keyingi safar email va parol bilan kirish mumkin.
 - Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, email va 6 raqamli parolni ikki marta kiritish; keyin emaildan kelgan 6 xonali kod, yoqtirgan rang va telefon tasdig'i
-- "Parolni unutdingizmi?" havolasida Gmail, yoqtirgan rangni o'zi yozish va telefon ma'lumotlari so'raladi
+- "Parolni unutdingizmi?" orqali emailga yuborilgan 6 xonali kod bilan parolni tiklash mumkin (kod 10 daqiqa amal qiladi)
 - Birinchi kirishda **ism** va **telefon raqam** so'raladi (keyingi kirishlarda so'ralmaydi)
 - Mehmon savati kirgandan keyin foydalanuvchi savatiga qo'shiladi
 
@@ -104,9 +104,10 @@ Haqiqiy email kodi Netlify Function va Resend orqali yuboriladi. Mahalliy/demo r
    - `RESEND_API_KEY` — Resend API key
    - `EMAIL_FROM` — tasdiqlangan yuboruvchi, masalan `Mini Market <no-reply@send.sizning-domeningiz.uz>`
    - `OTP_SECRET` — kamida 32 belgili tasodifiy maxfiy qiymat. Masalan, `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` buyrug'i bilan yarating.
+   - `FIREBASE_SERVICE_ACCOUNT` — Firebase Console → **Project settings → Service accounts → Generate new private key** orqali olingan service-account JSON faylining to'liq mazmuni. Bu maxfiy kalitni faqat Netlify environment variable sifatida saqlang; repoga yoki chatga joylamang.
 3. O'zgaruvchilarni saqlang va Netlify'da **Trigger deploy → Deploy site** qiling.
 
-Kod 10 daqiqa amal qiladi, bir urinish uchun ko'pi bilan 5 marta tekshiriladi va kod yuborish cheklanadi. Maxfiy qiymatlarni GitHub'ga, `firebase-config.js` yoki chatga joylamang.
+Ro'yxatdan o'tish va parol tiklash kodlari 10 daqiqa amal qiladi, bir kod uchun ko'pi bilan 5 marta tekshiriladi va kod yuborish cheklanadi. Parol tiklashda email mavjudligini oshkor qilmaslik uchun sahifa hamma manzilga bir xil xabar ko'rsatadi. Spam papkasini ham tekshiring. Spamga tushishni kod orqali chetlab o'tib bo'lmaydi; domen provayderidagi SPF, DKIM va DMARC yozuvlarini Resend tavsiyasiga muvofiq sozlang. Maxfiy qiymatlarni GitHub'ga, `firebase-config.js` yoki chatga joylamang.
 
 ## Xariddagi to'lov tanlovi
 

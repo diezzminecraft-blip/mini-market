@@ -2613,14 +2613,25 @@ function renderAuth(step){
     setTimeout(()=>{ ($('#verifyCode') || $('#securityColor'))?.focus(); },220);
   } else if(step==='recovery'){
     t.textContent = "Parolni tiklash";
-    s.textContent = "Gmail, yoqtirgan rang va telefon raqamingizni kiriting.";
-    b.innerHTML = `<label class="fld"><span>Elektron pochta *</span><input id="recoveryEmail" type="email" placeholder="name@gmail.com" autocomplete="email"></label>
-      <label class="fld"><span>Yoqtirgan rangingiz *</span><input id="recoveryColor" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
-      <label class="fld"><span>Telefon raqam *</span><div class="phone"><b>+998</b><input id="recoveryPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>
-      <div class="err" id="authErr"></div>
-      <button class="prim" id="recoverySubmit" type="button">Tiklash havolasini yuborish</button>
-      <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:10px">Kirishga qaytish</button>`;
-    setTimeout(()=>$('#recoveryEmail')?.focus(),220);
+    if(window.mbPasswordResetSent){
+      s.textContent = "Emailga kelgan 6 xonali kodni kiriting. Kod 10 daqiqa amal qiladi.";
+      b.innerHTML = `<label class="fld"><span>Elektron pochta</span><input value="${esc(window.mbPasswordResetSent)}" type="email" readonly autocomplete="email"></label>
+        <label class="fld"><span>Tasdiqlash kodi *</span><input id="recoveryCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"></label>
+        <label class="fld"><span>Yangi parol *</span><input id="recoveryPassword" type="password" minlength="6" maxlength="128" placeholder="Kamida 6 ta belgi" autocomplete="new-password"></label>
+        <label class="fld"><span>Yangi parolni takrorlang *</span><input id="recoveryPasswordConfirm" type="password" minlength="6" maxlength="128" placeholder="Parolni qayta kiriting" autocomplete="new-password"></label>
+        <div class="err" id="authErr"></div>
+        <button class="prim" id="recoveryConfirm" type="button">Kodni tasdiqlash va parolni saqlash</button>
+        <button class="sec" id="recoveryResend" type="button" style="width:100%;margin-top:10px">Kodni qayta yuborish</button>
+        <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:10px">Kirishga qaytish</button>`;
+      setTimeout(()=>$('#recoveryCode')?.focus(),220);
+    }else{
+      s.textContent = "Email manzilingizni kiriting. Sizga 6 xonali tiklash kodi yuboramiz.";
+      b.innerHTML = `<label class="fld"><span>Elektron pochta *</span><input id="recoveryEmail" type="email" placeholder="name@gmail.com" autocomplete="email"></label>
+        <div class="err" id="authErr"></div>
+        <button class="prim" id="recoverySubmit" type="button">Tiklash kodini yuborish</button>
+        <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:10px">Kirishga qaytish</button>`;
+      setTimeout(()=>$('#recoveryEmail')?.focus(),220);
+    }
   } else if(step==='setPassword'){
     t.textContent = "Parol o'rnating";
     s.textContent = "Google akkauntingizga parol ulang. Keyingi safar email va parol bilan kirasiz.";
@@ -2642,13 +2653,13 @@ function renderAuth(step){
   }
 }
 const authErr = msg => { const e = $('#authErr'); if(!e) return; e.textContent = window.translateSiteText ? window.translateSiteText(msg) : msg; e.classList.toggle('on', !!msg); };
-async function requestEmailOtp(action, email, code){
+async function requestEmailOtp(action, email, code, password){
   let response;
   try{
     response = await fetch('/api/auth-otp', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action,email,code})
+      body:JSON.stringify({action,email,code,password})
     });
   }catch(e){ throw new Error("Email xizmati bilan bog'lanib bo'lmadi. Saytni Netlify orqali oching."); }
   let result = {};
@@ -2656,13 +2667,15 @@ async function requestEmailOtp(action, email, code){
   if(!response.ok){
     throw new Error(result.error==='email_service_not_configured'
       ? "Email OTP sozlanmagan. Netlify'da RESEND_API_KEY, EMAIL_FROM va OTP_SECRET ni kiriting."
+      : result.error==='firebase_admin_not_configured'
+        ? "Parol tiklash serveri sozlanmagan. Netlify'dagi FIREBASE_SERVICE_ACCOUNT qiymatini tekshiring."
       : result.error==='rate_limited'
         ? "Juda ko'p urinish. Biroz kutib qayta urinib ko'ring."
         : result.error==='email_send_failed'
           ? "Tasdiqlash kodi yuborilmadi. Email xizmati sozlamalarini tekshiring."
           : result.error==='invalid_or_expired_code' || result.error==='invalid_code'
             ? "Kod noto'g'ri yoki muddati o'tgan."
-            : "Email tasdiqlash amalga oshmadi.");
+            : action.startsWith('reset-') ? "Parolni tiklash amalga oshmadi." : "Email tasdiqlash amalga oshmadi.");
   }
   return result;
 }
@@ -2887,6 +2900,7 @@ $('#authBody').addEventListener('click',e=>{
     else signIn({email:em, name:em.split('@')[0]});
   }
   if(e.target.closest('#forgotPassword')){
+    delete window.mbPasswordResetSent;
     renderAuth('recovery');
     return;
   }
@@ -2955,29 +2969,55 @@ $('#authBody').addEventListener('click',e=>{
     })();
   }
   if(e.target.closest('#backToLogin')){
+    delete window.mbPasswordResetSent;
     window.mbAuthMode='login';
     renderAuth('login');
   }
   if(e.target.closest('#recoverySubmit')){
     const em = $('#recoveryEmail').value.trim().toLowerCase();
-    const color = $('#recoveryColor').value.trim().toLowerCase();
-    const ph = digits($('#recoveryPhone').value);
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
-    if(!color) return authErr("Yoqtirgan rangingizni tanlang");
-    if(ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting");
     if(!FB_CFG){
-      const pr = profiles()[em];
-      if(!pr) return authErr("Bu email bilan demo akkaunt topilmadi");
-      if(pr.favoriteColor!==color || pr.phone!==ph) return authErr("Rang yoki telefon raqam akkaunt ma'lumotlariga mos emas");
-      authErr("Demo rejimda parol tiklash xabari yuborilmaydi");
-      return;
+      return authErr("Parolni email kodi bilan tiklash uchun Firebase va Netlify sozlangan bo'lishi kerak.");
     }
-    fbResetPassword(em);
+    const btn = $('#recoverySubmit');
+    btn.disabled = true;
+    requestEmailOtp('reset-send',em).then(()=>{
+      window.mbPasswordResetSent = em;
+      renderAuth('recovery');
+      toast("Agar email akkauntga ulangan bo'lsa, tiklash kodi yuborildi. Spam papkasini ham tekshiring.");
+    }).catch(error=>authErr(error.message)).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
+  }
+  if(e.target.closest('#recoveryResend')){
+    const email = window.mbPasswordResetSent;
+    if(!email) return authErr("Parol tiklashni qayta boshlang");
+    const btn = $('#recoveryResend');
+    btn.disabled = true;
+    requestEmailOtp('reset-send',email).then(()=>{
+      toast("Agar email akkauntga ulangan bo'lsa, tiklash kodi yuborildi. Spam papkasini ham tekshiring.");
+    }).catch(error=>authErr(error.message)).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
+  }
+  if(e.target.closest('#recoveryConfirm')){
+    const email = window.mbPasswordResetSent;
+    const code = $('#recoveryCode').value.trim();
+    const password = $('#recoveryPassword').value;
+    const confirmation = $('#recoveryPasswordConfirm').value;
+    if(!email) return authErr("Parol tiklashni qayta boshlang");
+    if(!/^\d{6}$/.test(code)) return authErr("Emaildan kelgan 6 xonali kodni kiriting");
+    if(password.length < 6 || password.length > 128) return authErr("Parol kamida 6 ta, ko'pi bilan 128 ta belgi bo'lishi kerak");
+    if(password !== confirmation) return authErr("Kiritilgan parollar bir xil emas");
+    const btn = $('#recoveryConfirm');
+    btn.disabled = true;
+    requestEmailOtp('reset-confirm',email,code,password).then(()=>{
+      delete window.mbPasswordResetSent;
+      window.mbAuthMode='login';
+      renderAuth('login');
+      toast("Parol yangilandi. Yangi parolingiz bilan kiring.");
+    }).catch(error=>authErr(error.message)).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
   }
   if(e.target.closest('#pSave')) saveProfile();
 });
 $('#authBody').addEventListener('input',e=>{
-  if(['pPhone','regPhone','verifyPhone','recoveryPhone'].includes(e.target.id)) e.target.value = fmtPhone(e.target.value);
+  if(['pPhone','regPhone','verifyPhone'].includes(e.target.id)) e.target.value = fmtPhone(e.target.value);
   const er = $('#authErr'); if(er) er.classList.remove('on');
 });
 $('#authBody').addEventListener('change',e=>{
@@ -2990,7 +3030,7 @@ $('#authBody').addEventListener('change',e=>{
 $('#admBody').addEventListener('input',()=>{ const er = $('#admErr'); if(er) er.classList.remove('on'); });
 $('#authBody').addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
-  const b = $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
+  const b = $('#recoveryConfirm') || $('#recoverySubmit') || $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
 });
 $('#admBody').addEventListener('click',e=>{
   if(!isAdmin()) return;
@@ -3097,7 +3137,7 @@ async function fbEmailAuth(email, password){
       : c==='auth/email-already-in-use'
       ? "Bu email oldin ro'yxatdan o'tgan. Kirish tugmasini tanlang yoki Google orqali kiring."
       : c==='auth/invalid-credential' || c==='auth/wrong-password'
-        ? "Email yoki parol noto'g'ri. Parolni unutgan bo'lsangiz, tiklash havolasidan foydalaning."
+        ? "Email yoki parol noto'g'ri. Parolni unutgan bo'lsangiz, email kodidan foydalanib tiklang."
       : c==='auth/user-not-found'
         ? "Bunday email topilmadi. Avval ro'yxatdan o'ting."
       : c==='auth/weak-password'
@@ -3135,24 +3175,6 @@ async function saveGooglePassword(){
         : "Parolni saqlab bo'lmadi: " + fbErrMsg(e));
   }finally{
     if(btn) btn.disabled = false;
-  }
-}
-async function fbResetPassword(email){
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authErr("Parolni tiklash uchun email manzil kiriting");
-  try{
-    await fbInit();
-    await fb.A.sendPasswordResetEmail(fb.auth, email);
-    authErr('');
-    toast("Parolni tiklash havolasi emailingizga yuborildi");
-  }catch(e){
-    const c = e && e.code;
-    authErr(c==='auth/operation-not-allowed'
-      ? "Firebase'da Email/Password provayderi yoqilmagan. Firebase Console → Authentication → Sign-in method → Email/Password → Enable."
-      : c==='auth/user-not-found'
-      ? "Bunday email bilan akkaunt topilmadi."
-      : c==='auth/invalid-email'
-        ? "Email manzil noto'g'ri."
-        : "Xatolik: " + (c || (e && e.message) || e));
   }
 }
 async function fbSaveProfile(first, last, phone, favoriteColor){
