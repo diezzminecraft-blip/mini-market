@@ -3062,17 +3062,20 @@ async function fbOnAuth(fu){
   try{ const s = await fb.F.getDoc(fb.F.doc(fb.db,'users',fu.uid)); if(s.exists()) prof = s.data(); }catch(e){ console.warn(e); }
   if(prof) fbRestoreState(fu.email, prof);
   const info = {email:fu.email, name:(prof && prof.name) || fu.displayName || '', picture:fu.photoURL || '', phone:prof && prof.phone, first:prof && prof.first, last:prof && prof.last, favoriteColor:prof && prof.favoriteColor, authProvider};
-  const needsPasswordSetup = fu.providerData.some(p=>p.providerId==='google.com') && !fu.providerData.some(p=>p.providerId==='password');
+  const needsPasswordSetup = !isAdminEmail(fu.email) && fu.providerData.some(p=>p.providerId==='google.com') && !fu.providerData.some(p=>p.providerId==='password');
+  const silent = !fbInteractive;
+  fbInteractive = false;
+  window.mbNeedsPasswordSetup = needsPasswordSetup;
   if(user && user.email.toLowerCase() === (fu.email||'').toLowerCase()){
     user.authProvider = authProvider;
     user.name = info.name || user.name; user.phone = info.phone || user.phone; user.first = info.first || user.first; user.last = info.last || user.last; user.favoriteColor=info.favoriteColor||user.favoriteColor;
     saveSession(user); cart = {...store.get(ukey('mb_cart'),{})}; favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll();
     if(window.mbPendingRegistration){ renderAuth('verify'); openModal('auth'); }
     else if(needsPasswordSetup){ window.mbNeedsPasswordSetup=true; authRequired=true; renderAuth('setPassword'); openModal('auth'); }
+    else if(!user.phone || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); }
+    else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
     return;
   }
-  window.mbNeedsPasswordSetup = needsPasswordSetup;
-  const silent = !fbInteractive; fbInteractive = false;
   signIn(info, silent);
   if(isAdminEmail(fu.email) && authProvider!=='google.com') toast("Admin akkauntiga faqat Google orqali kiring.");
 }
