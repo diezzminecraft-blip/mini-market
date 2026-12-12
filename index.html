@@ -2614,7 +2614,8 @@ function renderAuth(step){
       </div>
       ${window.mbAuthMode==='register' ? `<div class="auth-steps"><span class="on">${tr.stepPersonal}</span><span>${tr.stepSecurity}</span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>${tr.first} *</span><input id="regFirst" placeholder="${tr.first}" maxlength="30" autocomplete="given-name"></label><label class="fld"><span>${tr.last} *</span><input id="regLast" placeholder="${tr.last}" maxlength="30" autocomplete="family-name"></label></div>
-      <label class="fld"><span>${tr.phone} *</span><div class="phone"><b>+998</b><input id="regPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>` : ''}
+      <label class="fld"><span>${tr.phone} (ixtiyoriy)</span><div class="phone"><b>+998</b><input id="regPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>
+      <button class="sec" id="skipRegPhone" type="button" style="width:100%">Telefon raqamni keyinroq kiritish</button>` : ''}
       <label class="fld"><span>${tr.email} *</span><input id="demoEmail" type="email" placeholder="${tr.emailPh}" autocomplete="email"></label>
       <label class="fld"><span>${tr.password} *</span><div class="password-wrap"><input id="demoPassword" type="password" placeholder="${window.mbAuthMode==='register'?tr.passPh:tr.passLogin}" ${window.mbAuthMode==='register'?'inputmode="numeric" maxlength="6" pattern="[0-9]{6}"':''} autocomplete="${window.mbAuthMode==='register'?'new-password':'current-password'}"><button class="password-toggle" type="button" aria-label="${tr.password}"><svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/></svg></button></div></label>
       ${window.mbAuthMode==='register' ? `<label class="fld"><span>${tr.confirmPass} *</span><input id="demoPasswordConfirm" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="${tr.confirmPass}" autocomplete="new-password"></label>` : ''}
@@ -2629,10 +2630,13 @@ function renderAuth(step){
   } else if(step==='verify'){
     const pending = window.mbPendingRegistration || {};
     t.textContent = tr.verifyTitle;
-    s.textContent = tr.verifySub + (FB_CFG ? " Telefon raqamingiz SMS-kod bilan ham tasdiqlanadi." : " Mahalliy rejimda SMS yuborilmaydi.");
+    s.textContent = tr.verifySub + (FB_CFG
+      ? " Telefon raqamingizni SMS bilan tasdiqlang yoki keyinroq kiriting. Buyurtma va SMS orqali parol tiklash uchun raqam kerak bo'ladi."
+      : " Telefon raqamini keyinroq kiritishingiz mumkin.");
     b.innerHTML = `<div class="auth-steps"><span>${tr.stepPersonal}</span><span class="on">${tr.stepSecurity}</span></div>
       <label class="fld"><span>${tr.color} *</span><input id="securityColor" placeholder="${tr.color}" maxlength="40" autocomplete="off"></label>
-      <label class="fld"><span>${tr.securityPhone} *</span><div class="phone"><b>+998</b><input id="verifyPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
+      <label class="fld"><span>${tr.securityPhone} (ixtiyoriy)</span><div class="phone"><b>+998</b><input id="verifyPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
+      <button class="sec" id="skipVerifyPhone" type="button" style="width:100%">Telefon raqamni keyinroq kiritish</button>
       <div class="err" id="authErr"></div>
       <button class="prim" id="verifySubmit" type="button">${tr.verifyButton}</button>`;
     setTimeout(()=>$('#securityColor')?.focus(),220);
@@ -2697,7 +2701,7 @@ function renderAuth(step){
     t.textContent = "Ma'lumotlaringiz"; s.textContent = "Ism, familiya va telefon raqamingizni kiriting. Bu bir marta so'raladi";
     b.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Ism</span><input id="pFirst" placeholder="Ismingiz" value="${esc(pending.first||user.first||'')}" maxlength="30" autocomplete="given-name"></label>
       <label class="fld"><span>Familiya</span><input id="pLast" placeholder="Familiyangiz" value="${esc(pending.last||user.last||'')}" maxlength="30" autocomplete="family-name"></label></div>
-      <label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input id="pPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||user.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
+      <label class="fld"><span>Telefon raqam (ixtiyoriy)</span><div class="phone"><b>+998</b><input id="pPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||user.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
       <label class="fld"><span>Yoqtirgan rangingiz</span><input id="pColor" value="${esc(pending.color||user.favoriteColor||'')}" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
       <div id="authRecaptcha"></div>
       <div class="err" id="authErr"></div>
@@ -2795,7 +2799,7 @@ function signIn(u, silent){
     renderAuth('verify'); openModal('auth');
   } else if(window.mbNeedsPhoneLink){
     authRequired=true; renderAuth('linkPhone'); openModal('auth');
-  } else if(!user.phone || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); } else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
+  } else if(!user.first || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); } else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
 }
 function afterAuth(msg){ authRequired=false; window.mbNeedsPhoneLink=false; closeModal('auth'); renderAcct(); renderAll(); if(msg) toast(msg); }
 const PHONE_TAKEN = "Bu telefon raqam boshqa akkauntga ulangan. Boshqa raqam kiriting.";
@@ -2803,7 +2807,7 @@ async function saveProfile(){
   const first = $('#pFirst').value.trim(), last = $('#pLast').value.trim(), ph = digits($('#pPhone').value), color=$('#pColor')?$('#pColor').value.trim().toLowerCase():'', name = first + ' ' + last;
   if(first.length < 2) return authErr('Ismingizni kiriting');
   if(last.length < 2) return authErr('Familiyangizni kiriting');
-  if(ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
+  if(ph && ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
   if(!color) return authErr("Yoqtirgan rangingizni tanlang");
   if(FB_CFG){
     const btn = $('#pSave');
@@ -2812,7 +2816,7 @@ async function saveProfile(){
       await fbInit();
       const currentUser = fb.auth.currentUser;
       if(!currentUser) throw new Error("Firebase'da faol kirish topilmadi.");
-      if(currentUser.phoneNumber !== '+998' + ph){
+      if(ph && currentUser.phoneNumber !== '+998' + ph){
         const existingPhone = await fb.F.getDoc(fb.F.doc(fb.db,'phones',ph));
         if(existingPhone.exists() && existingPhone.data().uid !== currentUser.uid) return authErr(PHONE_TAKEN);
         window.mbPendingProfile = {first,last,phone:ph,color};
@@ -2827,10 +2831,12 @@ async function saveProfile(){
     catch(e){ return authErr(e && (e.code==='phone-taken' || e.code==='permission-denied') ? PHONE_TAKEN : "Saqlab bo'lmadi: " + fbErrMsg(e)); }
   } else {
     const all = profiles(), me = user.email.toLowerCase();
-    if(Object.entries(all).some(([em,p])=>em!==me && p.phone===ph)) return authErr(PHONE_TAKEN);
+    if(ph && Object.entries(all).some(([em,p])=>em!==me && p.phone===ph)) return authErr(PHONE_TAKEN);
     all[me] = {name, first, last, phone:ph, favoriteColor:color, at:(all[me] && all[me].at) || Date.now()}; store.set('mb_profiles',all);
   }
-  Object.assign(user,{name,first,last,phone:ph,favoriteColor:color}); saveSession(user);
+  Object.assign(user,{name,first,last,favoriteColor:color});
+  if(ph) user.phone=ph; else delete user.phone;
+  saveSession(user);
   afterAuth("Ma'lumotlar saqlandi");
 }
 function signOut(){
@@ -3085,6 +3091,11 @@ $('#authBody').addEventListener('click',e=>{
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
     signIn({email:em, name:em.split('@')[0]});
   }
+  if(e.target.closest('#skipRegPhone')){
+    $('#regPhone').value = '';
+    toast("Telefon raqami keyinroq so'raladi");
+    return;
+  }
   if(e.target.closest('#authSubmit')){
     const em = $('#demoEmail').value.trim().toLowerCase();
     const pw = $('#demoPassword').value;
@@ -3097,7 +3108,7 @@ $('#authBody').addEventListener('click',e=>{
       const first = $('#regFirst').value.trim(), last = $('#regLast').value.trim(), ph = digits($('#regPhone').value);
       if(first.length < 2) return authErr('Ismingizni kiriting');
       if(last.length < 2) return authErr('Familiyangizni kiriting');
-      if(ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
+      if(ph && ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
       window.mbPendingRegistration = {first,last,phone:ph,email:em,password:pw};
       renderAuth('verify');
       return;
@@ -3129,13 +3140,14 @@ $('#authBody').addEventListener('click',e=>{
     const color = $('#securityColor') ? $('#securityColor').value.trim().toLowerCase() : '';
     const ph = digits($('#verifyPhone') ? $('#verifyPhone').value : '');
     if(!color) return authErr("Yoqtirgan rangingizni tanlang");
-    if(ph !== pending.phone) return authErr("Telefon raqam ro'yxatdan o'tishdagi raqam bilan bir xil bo'lsin");
+    if(ph && ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
+    if(pending.phone && ph && ph !== pending.phone) return authErr("Telefon raqam ro'yxatdan o'tishdagi raqam bilan bir xil bo'lsin");
     if(!FB_CFG){
       const all = profiles(), me = pending.email;
-      if(Object.entries(all).some(([em,p])=>em!==me && p.phone===ph)) return authErr(PHONE_TAKEN);
+      if(ph && Object.entries(all).some(([em,p])=>em!==me && p.phone===ph)) return authErr(PHONE_TAKEN);
       all[me] = {name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:ph,email:me,favoriteColor:color,at:Date.now()};
       store.set('mb_profiles',all);
-      signIn({email:me,name:pending.first+' '+pending.last});
+      signIn({email:me,name:pending.first+' '+pending.last,phone:ph});
       delete window.mbPendingRegistration;
       afterAuth("Akkaunt tasdiqlandi");
       return;
@@ -3150,11 +3162,17 @@ $('#authBody').addEventListener('click',e=>{
         }
         await fbSaveProfile(pending.first,pending.last,ph,color);
         if(!user) user = {email:pending.email,name:pending.first+' '+pending.last};
-        Object.assign(user,{email:pending.email,name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:ph,favoriteColor:color});
+        Object.assign(user,{uid:currentUser.uid,email:pending.email,name:pending.first+' '+pending.last,first:pending.first,last:pending.last,favoriteColor:color});
+        if(ph) user.phone=ph; else delete user.phone;
         saveSession(user); delete window.mbPendingRegistration;
-        window.mbNeedsPhoneLink = true;
-        window.mbPhoneLinkSmsSent = false;
-        renderAuth('linkPhone');
+        if(ph){
+          window.mbNeedsPhoneLink = true;
+          window.mbPhoneLinkSmsSent = false;
+          renderAuth('linkPhone');
+        }else{
+          fbAuthFlowInProgress = false;
+          afterAuth("Akkaunt yaratildi. Telefon raqamini keyinroq profilingizda qo'shishingiz mumkin.");
+        }
       }catch(e){
         fbAuthFlowInProgress = false;
         const c = e && e.code;
@@ -3172,6 +3190,11 @@ $('#authBody').addEventListener('click',e=>{
           : "Saqlab bo'lmadi: "+fbErrMsg(e));
       }
     })();
+  }
+  if(e.target.closest('#skipVerifyPhone')){
+    $('#verifyPhone').value = '';
+    toast("Telefon raqami keyinroq so'raladi");
+    return;
   }
   if(e.target.closest('#phoneLinkSend')){
     const phone = digits(user && user.phone);
@@ -3411,7 +3434,7 @@ async function fbOnAuth(fu){
     if(window.mbPendingRegistration){ renderAuth('verify'); openModal('auth'); }
     else if(needsPasswordSetup){ window.mbNeedsPasswordSetup=true; authRequired=true; renderAuth('setPassword'); openModal('auth'); }
     else if(needsPhoneLink){ authRequired=true; renderAuth('linkPhone'); openModal('auth'); }
-    else if(!user.phone || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); }
+    else if(!user.first || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); }
     else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
     return;
   }
@@ -3486,7 +3509,7 @@ async function saveGooglePassword(){
     if(user.phone && currentUser.phoneNumber !== '+998' + user.phone){
       window.mbNeedsPhoneLink = true;
       renderAuth('linkPhone'); openModal('auth');
-    } else if(!user.phone || !user.last){ renderAuth('profile'); openModal('auth'); }
+    } else if(!user.first || !user.last){ renderAuth('profile'); openModal('auth'); }
     else afterAuth("Parol o'rnatildi. Endi email va parol bilan kirishingiz mumkin.");
   }catch(e){
     const c = e && e.code;
@@ -3501,14 +3524,20 @@ async function saveGooglePassword(){
 }
 async function fbSaveProfile(first, last, phone, favoriteColor){
   await fbInit(); const u = fb.auth.currentUser; if(!u) throw new Error('Kirmagansiz');
-  const F = fb.F, uref = F.doc(fb.db,'users',u.uid), pref = F.doc(fb.db,'phones',phone);
+  const F = fb.F, uref = F.doc(fb.db,'users',u.uid);
   await F.runTransaction(fb.db, async tx => {
-    const ps = await tx.get(pref);
-    if(ps.exists() && ps.data().uid !== u.uid){ const er = new Error('phone-taken'); er.code = 'phone-taken'; throw er; }
     const us = await tx.get(uref), old = us.exists() ? us.data() : {};
+    let pref = null;
+    if(phone){
+      pref = F.doc(fb.db,'phones',phone);
+      const ps = await tx.get(pref);
+      if(ps.exists() && ps.data().uid !== u.uid){ const er = new Error('phone-taken'); er.code = 'phone-taken'; throw er; }
+    }
     if(old.phone && old.phone !== phone) tx.delete(F.doc(fb.db,'phones',old.phone));
-    tx.set(pref, {uid:u.uid, updatedAt:Date.now()});
-    tx.set(uref, {name:first+' '+last, first, last, phone, favoriteColor, email:u.email, at:old.at || Date.now(), updatedAt:Date.now()}, {merge:true});
+    const profile = {name:first+' '+last, first, last, favoriteColor, email:u.email, at:old.at || Date.now(), updatedAt:Date.now()};
+    if(phone){ tx.set(pref, {uid:u.uid, updatedAt:Date.now()}); profile.phone = phone; }
+    else if(old.phone) profile.phone = F.deleteField();
+    tx.set(uref, profile, {merge:true});
   });
 }
 async function fbSeed(){

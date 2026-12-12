@@ -56,9 +56,10 @@ Dizayn: oq sarlavha, yashil aksent, yumshoq kartalar va birinchi kirishda chiqad
 **Kirish**
 - Kirish oynasi foydalanuvchi akkaunt tugmasini bosgandagina ochiladi. Yangi hisob yaratish uchun oynadagi **Ro'yxatdan o'tish** bo'limini tanlang; ro'yxatdan o'tmagan mehmon katalogni ko'rishi mumkin.
 - "Kirish" tugmasi: Google bilan kirish oynasi. Google orqali ilk kirishda shu Firebase akkauntiga parol o'rnatiladi; keyingi safar email va parol bilan kirish mumkin.
-- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, telefon, email va 6 raqamli parolni ikki marta kiritish; keyin yoqtirgan rang va telefon raqamini tasdiqlash. Ro'yxatdan o'tishda emailga kod yuborilmaydi.
+- Ro'yxatdan o'tish ikki bosqichli: ism, familiya, email va 6 raqamli parolni kiriting; telefon raqamini shu yerda yoki xavfsizlik bosqichida kiritib SMS bilan tasdiqlash, yoki keyinroqqa qoldirish mumkin.
+- Telefon raqami bo'lmasa ham akkaunt yaratish mumkin. Buyurtma berish va parolni SMS orqali tiklashdan oldin telefon raqamini profilingizda tasdiqlang.
 - "Parolni unutdingizmi?" orqali akkauntga ulangan telefon raqamiga SMS-kod yuborib parolni tiklash mumkin.
-- Birinchi kirishda **ism** va **telefon raqam** so'raladi (keyingi kirishlarda so'ralmaydi)
+- Ism va familiya talab qilinadi; telefon raqami ixtiyoriy, ammo buyurtma va SMS tiklash uchun kerak.
 - Mehmon savati kirgandan keyin foydalanuvchi savatiga qo'shiladi
 - Profil menyusida "Buyurtmalarim": buyurtma holati, admin bekor qilgan buyurtmalar va yetib kelgach qabul qilinganini tasdiqlash
 - "Sotuvchi bo'lish" orqali mahsulot nomi, narxi, chegirmasi, rasmi va izohini joylash; foydalanuvchi faqat o'zi joylagan mahsulotni o'chira oladi

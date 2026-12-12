@@ -63,15 +63,21 @@ service cloud.firestore {
     }
 
     // Foydalanuvchi profili: faqat o'zi (yoki admin) ko'radi, faqat o'zi yozadi.
-    // Telefon raqam phones/{raqam} da shu foydalanuvchiga biriktirilgan bo'lishi shart.
+    // Telefon ixtiyoriy; berilgan bo'lsa, phones/{raqam} da shu foydalanuvchiga biriktiriladi.
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['name', 'first', 'last', 'phone', 'favoriteColor', 'email', 'at', 'updatedAt', 'cart', 'favs', 'pickup'])
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.name is string && request.resource.data.name.size() <= 80
-        && request.resource.data.phone is string && request.resource.data.phone.size() == 9
-        && getAfter(/databases/$(database)/documents/phones/$(request.resource.data.phone)).data.uid == request.auth.uid;
+        && (
+          !('phone' in request.resource.data)
+          || (
+            request.resource.data.phone is string
+            && request.resource.data.phone.size() == 9
+            && getAfter(/databases/$(database)/documents/phones/$(request.resource.data.phone)).data.uid == request.auth.uid
+          )
+        );
       allow delete: if false;
     }
 
