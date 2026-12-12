@@ -184,6 +184,7 @@ aside.filters{background:#fff;border-radius:20px;padding:6px 20px 20px;position:
 .price{margin-top:auto;display:flex;flex-direction:column;gap:1px;margin-bottom:10px}
 .price s{font-size:12.5px;color:#94A29A;min-height:17px}
 .price b{font-size:18px;letter-spacing:-.4px;font-weight:800}
+.product-owner{margin:-5px 0 9px;color:var(--mut);font-size:11px;overflow-wrap:anywhere}
 .add{height:42px;border-radius:12px;background:var(--g3);color:var(--g2);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;width:100%}
 .add:hover{background:var(--g);color:#fff}
 .add .ic{width:18px;height:18px}
@@ -1569,6 +1570,17 @@ html.wl-lock,html.wl-lock body{overflow:hidden}
 .ord .osay{font-size:15px;line-height:1.5}
 .ord .oph{font-size:14px}
 .ord .oph a{font-weight:800;color:var(--g2);text-decoration:underline;text-underline-offset:2px}
+.seller-form textarea{width:100%;min-height:92px;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;font:inherit;font-size:14px;resize:vertical}
+.seller-form textarea:focus{outline:0;border-color:var(--g)}
+.seller-list{display:grid;gap:10px}
+.seller-list-empty,.my-orders-empty{padding:24px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mut)}
+.my-order{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;margin-bottom:10px}
+.my-order .oh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.my-order .items{color:var(--mut);line-height:1.55}
+.product-owner,.pd-owner{font-size:12px;color:var(--mut);margin-top:5px}
+.pd-user-desc{white-space:pre-wrap;line-height:1.65;margin:16px 0 0;color:var(--ink)}
+.confirm-received{height:40px;padding:0 14px;border-radius:11px;background:var(--g);color:#fff;font-weight:700}
+.confirm-received:hover{background:var(--g2)}
 
 /* ---------- DIZAYN v5: kuchaytirilgan ko'rinish (yashil tema saqlangan) ---------- */
 :root{--sh2:0 26px 50px -14px rgba(6,78,59,.28)}
@@ -1677,7 +1689,7 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
 
 <div class="topbar"><div class="wrap">
   <div class="l"><button class="pin" id="pinbtn" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="pinTxt">Punkt tanlang</span></button><a href="#" id="pklink">Topshirish punktlari</a></div>
-  <div class="r"><a href="#" id="admlink" style="display:none;color:#FFB4A8;font-weight:700">Admin panel</a><a href="#">Buyurtmani kuzatish</a><a href="#">Sotuvchi bo'lish</a><select id="siteLang" aria-label="Sayt tili" onchange="setSiteLanguage&&setSiteLanguage(this.value)"><option value="uz">O'zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></div>
+  <div class="r"><a href="#" id="admlink" style="display:none;color:#FFB4A8;font-weight:700">Admin panel</a><a href="#" id="myOrdersLink">Buyurtmalarim</a><a href="#" id="sellerLink">Sotuvchi bo'lish</a><select id="siteLang" aria-label="Sayt tili" onchange="setSiteLanguage&&setSiteLanguage(this.value)"><option value="uz">O'zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></div>
 </div></div>
 
 <header class="main" id="hdr">
@@ -1778,7 +1790,7 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
   <div class="fcols">
     <div><div class="logo"><i><svg class="ic store" viewBox="0 0 36 32"><path d="M6 1h24l4 9.500a4.500 4.500 0 0 1-8 2.700 4.500 4.500 0 0 1-8 0 4.500 4.500 0 0 1-8 0A4.500 4.500 0 0 1 2 10.500z"/><path d="M5 17.500a7 7 0 0 0 4-1.200 6 6 0 0 0 9 0 6 6 0 0 0 9 0 7 7 0 0 0 4 1.200V28a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><rect x="12" y="22" width="12" height="5" rx="1.500" fill="#fff"/></svg></i><span>Mini <em>Market</em></span></div><p>Minglab mahsulotlar bir joyda. Qulay narxlar, tez yetkazish va ishonchli xizmat.</p></div>
     <div><h5>Xaridorlarga</h5><a href="#">Buyurtma qanday beriladi</a><a href="#">Yetkazib berish</a><a href="#">Qaytarish shartlari</a></div>
-    <div><h5>Hamkorlar</h5><a href="#">Sotuvchi bo'lish</a><a href="#">Topshirish punkti ochish</a><a href="#">Reklama</a></div>
+    <div><h5>Hamkorlar</h5><a href="#" id="footerSellerLink">Sotuvchi bo'lish</a><a href="#">Topshirish punkti ochish</a><a href="#">Reklama</a></div>
     <div><h5>Aloqa</h5><a href="tel:+998777258770">+998 77 725 8770</a><a href="mailto:diezzminecraft@gmail.com">diezzminecraft@gmail.com</a><a href="https://t.me/time_bch">@time_bch</a></div>
   </div>
   <div class="copy"><span>© 2026 Mini Market. Barcha huquqlar himoyalangan.</span><span>Narxlar demo maqsadida ko'rsatilgan.</span></div>
@@ -1823,6 +1835,15 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
 <div class="modal" id="admin"><div class="mcard wide">
   <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="admBody"></div>
+</div></div>
+<div class="modal" id="sellerManager"><div class="mcard wide">
+  <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="sellerBody"></div>
+</div></div>
+<div class="modal" id="myOrders"><div class="mcard wide">
+  <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3 style="text-align:left;font-size:22px;margin-bottom:16px;padding-right:46px">Buyurtmalarim</h3>
+  <div id="myOrdersBody"></div>
 </div></div>
 <div class="umenu" id="umenu"></div>
 <button class="aifab" id="aifab" aria-label="AI yordamchi"><svg class="ic rb" viewBox="0 0 26 24"><path d="M13 1.500a1.600 1.600 0 0 1 .9 2.900V6h4.100A3.500 3.500 0 0 1 21.500 9.500V17a3.500 3.500 0 0 1-3.500 3.500H8A3.500 3.500 0 0 1 4.500 17V9.500A3.500 3.500 0 0 1 8 6h4.100V4.400A1.600 1.600 0 0 1 13 1.500z" fill="currentColor" stroke="none"/><rect x="1" y="10.500" width="2.500" height="5.500" rx="1.200" fill="currentColor" stroke="none"/><rect x="22.500" y="10.500" width="2.500" height="5.500" rx="1.200" fill="currentColor" stroke="none"/><circle cx="10" cy="12.500" r="1.500" fill="var(--rbg,#fff)" stroke="none"/><circle cx="16" cy="12.500" r="1.500" fill="var(--rbg,#fff)" stroke="none"/><rect x="9" y="16" width="8" height="1.600" rx=".8" fill="var(--rbg,#fff)" stroke="none"/></svg></button>
@@ -2099,14 +2120,15 @@ function cardHTML(x,i){
     <div class="media${x.cover?' cover':''}" style="--tint:${catInfo(x.c).color}">
       <img src="${imgSrc(x)}" alt="${esc(x.t)}" loading="lazy">
       <div class="tags">${tags}</div>
-      ${isAdmin() ? `<div class="admtools"><button data-act="aedit">${I.edit}Tahrirlash</button><button class="del" data-act="adel" aria-label="O'chirish">${I.trash}</button></div>` : ''}
+      ${isAdmin() || ownsProduct(x) ? `<div class="admtools">${isAdmin() ? `<button data-act="aedit">${I.edit}Tahrirlash</button>` : ''}<button class="del" data-act="adel" aria-label="O'chirish">${I.trash}</button></div>` : ''}
       <button class="fav${favs.has(x.id)?' on':''}" data-act="fav" aria-label="Sevimlilarga">${I.heart}</button>
     </div>
     <div class="body">
       <div class="rate">${x.rv ? `${I.star}${x.r.toFixed(1)}<span>(${money(x.rv)} sharh)</span>` : '<span>Yangi mahsulot</span>'}</div>
-      <h3 class="title"><a href="#/p/${x.id}">${x.t}</a></h3>
+      <h3 class="title"><a href="#/p/${x.id}">${esc(x.t)}</a></h3>
       <div class="inst${x.inst?'':' ph'}">12 oy × ${money(x.inst)} so'm</div>
       <div class="price"><s>${x.old?money(x.old)+" so'm":''}</s><b>${money(x.p)} so'm</b></div>
+      <div class="product-owner">${esc(productOwner(x))}</div>
       ${q ? `<div class="step"><button data-act="dec" aria-label="Kamaytirish">${I.minus}</button><span>${q}</span><button data-act="inc" aria-label="Ko'paytirish">${I.plus}</button></div>`
           : `<button class="add" data-act="add">${I.cart}Savatga</button>`}
     </div>
@@ -2151,7 +2173,7 @@ function renderCart(){
   $('#dbody').innerHTML = rows.length ? rows.map(({x,q})=>`
     <div class="ci-row" data-id="${x.id}">
       <div class="th${x.cover?' cover':''}"><img src="${imgSrc(x)}" alt=""></div>
-      <div><h4>${x.t}</h4>
+      <div><h4>${esc(x.t)}</h4>
         <div class="r2"><div class="mini"><button data-act="dec">${I.minus}</button><span>${q}</span><button data-act="inc">${I.plus}</button></div><b>${money(x.p*q)} so'm</b></div>
         <button class="rm" data-act="rm">O'chirish</button></div>
     </div>`).join('') :
@@ -2187,7 +2209,7 @@ function itemAct(e){
   if(a==='dec') setCart(id,(cart[id]||0)-1);
   if(a==='rm') setCart(id,0);
   if(a==='aedit' && isAdmin()){ admForm(id); openModal('admin'); }
-  if(a==='adel' && isAdmin()) armed(btn,()=>deleteProduct(id));
+  if(a==='adel' && (isAdmin() || ownsProduct(P.find(x=>x.id===id)))) armed(btn,()=>deleteProduct(id));
 }
 
 /* ============ EVENTS ============ */
@@ -2418,7 +2440,7 @@ function addProducts(ids){
   const items = [...new Set(ids)].map(id=>P.find(p=>p.id==id)).filter(Boolean).slice(0,4);
   if(!items.length) return;
   const w = document.createElement('div'); w.className='aprods';
-  w.innerHTML = items.map(x=>`<div class="aprod" data-id="${x.id}"><div class="th${x.cover?' cover':''}"><img src="${imgSrc(x)}" alt=""></div><div><h5>${x.t}</h5><b>${money(x.p)} so'm</b>${x.old?`<s>${money(x.old)}</s>`:''}</div><button data-aadd aria-label="Savatga qo'shish">${I.cart}</button></div>`).join('');
+  w.innerHTML = items.map(x=>`<div class="aprod" data-id="${x.id}"><div class="th${x.cover?' cover':''}"><img src="${imgSrc(x)}" alt=""></div><div><h5>${esc(x.t)}</h5><b>${money(x.p)} so'm</b>${x.old?`<s>${money(x.old)}</s>`:''}</div><button data-aadd aria-label="Savatga qo'shish">${I.cart}</button></div>`).join('');
   aiMsgs.appendChild(w); aiScroll();
 }
 function aiOpen(o){
@@ -2519,6 +2541,10 @@ const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=
 const saveSession = u => store.set('mb_session',u);
 const isAdminEmail = email => ADMIN_EMAILS.some(e=>e.toLowerCase()===String(email||'').toLowerCase());
 const isAdmin = () => !!user && isAdminEmail(user.email) && (!FB_CFG || user.authProvider==='google.com');
+const ownsProduct = x => !!x && !!user && (FB_CFG
+  ? !!user.uid && x.ownerUid === user.uid
+  : String(x.ownerEmail||'').toLowerCase() === user.email.toLowerCase());
+const productOwner = x => x.ownerEmail || 'Admin';
 const profiles = () => store.get('mb_profiles',{});
 let authRequired = false;
 window.mbAuthMode = 'login';
@@ -2552,6 +2578,8 @@ function toggleUMenu(){
   const a = isAdmin();
   m.innerHTML = `<div class="uhead"><div class="av">${avatar(user)}</div><div><b>${esc(user.name)}</b><small>${esc(user.email)}</small><br><span class="role ${a?'admin':'buyer'}">${a?'Admin':'Xaridor'}</span></div></div>
     <div class="row"><span>Telefon</span><b>+998 ${fmtPhone(user.phone||'')}</b></div>
+    <button class="mb" data-u="orders">Buyurtmalarim</button>
+    <button class="mb" data-u="seller">Mahsulotlarim / e'lon berish</button>
     ${a?`<button class="mb" data-u="admin">${I.box}Admin panel${ordBadge(ordCount())}</button>`:''}
     <button class="mb" data-u="edit">${I.edit}Ma'lumotlarni tahrirlash</button>
     <button class="mb" data-u="out" style="color:var(--red)">${I.out}Chiqish</button>`;
@@ -2601,34 +2629,60 @@ function renderAuth(step){
   } else if(step==='verify'){
     const pending = window.mbPendingRegistration || {};
     t.textContent = tr.verifyTitle;
-    s.textContent = tr.verifySub;
+    s.textContent = tr.verifySub + (FB_CFG ? " Telefon raqamingiz SMS-kod bilan ham tasdiqlanadi." : " Mahalliy rejimda SMS yuborilmaydi.");
     b.innerHTML = `<div class="auth-steps"><span>${tr.stepPersonal}</span><span class="on">${tr.stepSecurity}</span></div>
       <label class="fld"><span>${tr.color} *</span><input id="securityColor" placeholder="${tr.color}" maxlength="40" autocomplete="off"></label>
       <label class="fld"><span>${tr.securityPhone} *</span><div class="phone"><b>+998</b><input id="verifyPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
       <div class="err" id="authErr"></div>
       <button class="prim" id="verifySubmit" type="button">${tr.verifyButton}</button>`;
     setTimeout(()=>$('#securityColor')?.focus(),220);
+  } else if(step==='linkPhone'){
+    t.textContent = "Telefon raqamni tasdiqlang";
+    s.textContent = window.mbPhoneLinkSmsSent
+      ? "SMS orqali kelgan 6 xonali kodni kiriting."
+      : "Akkauntingizni himoyalash va SMS orqali parol tiklash uchun telefon raqamingizni tasdiqlang.";
+    b.innerHTML = `<label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input value="${fmtPhone(user.phone||'')}" readonly></div></label>
+      ${window.mbPhoneLinkSmsSent ? '<label class="fld"><span>SMS kodi *</span><input id="phoneLinkCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code"></label>' : ''}
+      <div id="authRecaptcha"></div>
+      <div class="err" id="authErr"></div>
+      ${window.mbPhoneLinkSmsSent
+        ? '<button class="prim" id="phoneLinkConfirm" type="button">Telefonni tasdiqlash</button>'
+        : '<button class="prim" id="phoneLinkSend" type="button">SMS kod yuborish</button>'}
+      <button class="sec" id="phoneLinkSignOut" type="button" style="width:100%;margin-top:10px">Chiqish</button>`;
+    if(window.mbPhoneLinkSmsSent) setTimeout(()=>$('#phoneLinkCode')?.focus(),220);
   } else if(step==='recovery'){
     t.textContent = "Parolni tiklash";
     if(window.mbPasswordResetSent){
-      s.textContent = "Emailga kelgan 6 xonali kodni kiriting. Kod 10 daqiqa amal qiladi.";
-      b.innerHTML = `<label class="fld"><span>Elektron pochta</span><input value="${esc(window.mbPasswordResetSent)}" type="email" readonly autocomplete="email"></label>
-        <label class="fld"><span>Tasdiqlash kodi *</span><input id="recoveryCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"></label>
+      s.textContent = "SMS orqali kelgan 6 xonali kodni kiriting.";
+      b.innerHTML = `<label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input value="${fmtPhone(window.mbPasswordResetSent)}" readonly></div></label>
+        <label class="fld"><span>SMS kodi *</span><input id="recoveryCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"></label>
         <label class="fld"><span>Yangi parol *</span><input id="recoveryPassword" type="password" minlength="6" maxlength="128" placeholder="Kamida 6 ta belgi" autocomplete="new-password"></label>
         <label class="fld"><span>Yangi parolni takrorlang *</span><input id="recoveryPasswordConfirm" type="password" minlength="6" maxlength="128" placeholder="Parolni qayta kiriting" autocomplete="new-password"></label>
+        <div id="authRecaptcha"></div>
         <div class="err" id="authErr"></div>
         <button class="prim" id="recoveryConfirm" type="button">Kodni tasdiqlash va parolni saqlash</button>
-        <button class="sec" id="recoveryResend" type="button" style="width:100%;margin-top:10px">Kodni qayta yuborish</button>
         <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:10px">Kirishga qaytish</button>`;
       setTimeout(()=>$('#recoveryCode')?.focus(),220);
     }else{
-      s.textContent = "Email manzilingizni kiriting. Sizga 6 xonali tiklash kodi yuboramiz.";
-      b.innerHTML = `<label class="fld"><span>Elektron pochta *</span><input id="recoveryEmail" type="email" placeholder="name@gmail.com" autocomplete="email"></label>
+      s.textContent = "Akkauntingizga ulangan O‘zbekiston telefon raqamini kiriting. Sizga SMS-kod yuboramiz.";
+      b.innerHTML = `<label class="fld"><span>Telefon raqam *</span><div class="phone"><b>+998</b><input id="recoveryPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>
+        <div id="authRecaptcha"></div>
         <div class="err" id="authErr"></div>
-        <button class="prim" id="recoverySubmit" type="button">Tiklash kodini yuborish</button>
+        <button class="prim" id="recoverySubmit" type="button">SMS kod yuborish</button>
         <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:10px">Kirishga qaytish</button>`;
-      setTimeout(()=>$('#recoveryEmail')?.focus(),220);
+      setTimeout(()=>$('#recoveryPhone')?.focus(),220);
     }
+  } else if(step==='profilePhoneVerify'){
+    const pending = window.mbPendingProfile || {};
+    t.textContent = "Telefon raqamni tasdiqlang";
+    s.textContent = "SMS orqali kelgan 6 xonali kodni kiriting.";
+    b.innerHTML = `<label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input value="${fmtPhone(pending.phone||'')}" readonly></div></label>
+      <label class="fld"><span>SMS kodi *</span><input id="profilePhoneCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code"></label>
+      <div id="authRecaptcha"></div>
+      <div class="err" id="authErr"></div>
+      <button class="prim" id="profilePhoneConfirm" type="button">Telefonni tasdiqlash</button>
+      <button class="sec" id="profilePhoneBack" type="button" style="width:100%;margin-top:10px">Orqaga</button>`;
+    setTimeout(()=>$('#profilePhoneCode')?.focus(),220);
   } else if(step==='setPassword'){
     t.textContent = "Parol o'rnating";
     s.textContent = "Google akkauntingizga parol ulang. Keyingi safar email va parol bilan kirasiz.";
@@ -2639,42 +2693,71 @@ function renderAuth(step){
       <button class="prim" id="setPasswordSubmit" type="button">Parolni saqlash va davom etish</button>`;
     setTimeout(()=>$('#googleNewPassword')?.focus(),220);
   } else {
+    const pending = window.mbPendingProfile || {};
     t.textContent = "Ma'lumotlaringiz"; s.textContent = "Ism, familiya va telefon raqamingizni kiriting. Bu bir marta so'raladi";
-    b.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Ism</span><input id="pFirst" placeholder="Ismingiz" value="${esc(user.first||'')}" maxlength="30" autocomplete="given-name"></label>
-      <label class="fld"><span>Familiya</span><input id="pLast" placeholder="Familiyangiz" value="${esc(user.last||'')}" maxlength="30" autocomplete="family-name"></label></div>
-      <label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input id="pPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(user.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
-      <label class="fld"><span>Yoqtirgan rangingiz</span><input id="pColor" value="${esc(user.favoriteColor||'')}" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
+    b.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Ism</span><input id="pFirst" placeholder="Ismingiz" value="${esc(pending.first||user.first||'')}" maxlength="30" autocomplete="given-name"></label>
+      <label class="fld"><span>Familiya</span><input id="pLast" placeholder="Familiyangiz" value="${esc(pending.last||user.last||'')}" maxlength="30" autocomplete="family-name"></label></div>
+      <label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input id="pPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||user.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
+      <label class="fld"><span>Yoqtirgan rangingiz</span><input id="pColor" value="${esc(pending.color||user.favoriteColor||'')}" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
+      <div id="authRecaptcha"></div>
       <div class="err" id="authErr"></div>
       <button class="prim" id="pSave" type="button">Saqlash va davom etish</button>`;
     setTimeout(()=>{ const i = (user.first && user.last) ? $('#pPhone') : $('#pFirst'); if(i) i.focus(); },220);
   }
 }
 const authErr = msg => { const e = $('#authErr'); if(!e) return; e.textContent = window.translateSiteText ? window.translateSiteText(msg) : msg; e.classList.toggle('on', !!msg); };
-async function requestPasswordResetOtp(action, email, code, password){
-  let response;
+let fbAuthFlowInProgress = false;
+function clearPhoneRecaptcha(){
+  const verifier = window.mbPhoneRecaptchaVerifier;
+  if(verifier){ verifier.clear(); delete window.mbPhoneRecaptchaVerifier; }
+}
+function phoneAuthError(e){
+  const code = e && e.code;
+  if(!code) return e && e.message ? e.message : "SMS tasdiqlash amalga oshmadi.";
+  if(code==='auth/operation-not-allowed') return "Firebase Console → Authentication → Sign-in method bo'limida Phone provayderini yoqing.";
+  if(code==='auth/unauthorized-domain') return "Sayt domenini Firebase Authentication → Settings → Authorized domains bo'limiga qo'shing.";
+  if(code==='auth/invalid-phone-number') return "Telefon raqam noto'g'ri.";
+  if(code==='auth/invalid-verification-code' || code==='auth/code-expired') return "SMS kodi noto'g'ri yoki muddati o'tgan.";
+  if(code==='auth/too-many-requests' || code==='auth/quota-exceeded') return "SMS urinishlari limiti tugadi. Birozdan keyin qayta urinib ko'ring.";
+  if(code==='auth/captcha-check-failed') return "reCAPTCHA tekshiruvi bajarilmadi. Sahifani yangilab qayta urinib ko'ring.";
+  if(code==='auth/credential-already-in-use' || code==='auth/phone-number-already-exists') return PHONE_TAKEN;
+  if(code==='auth/requires-recent-login') return "Telefon raqamni o'zgartirish uchun qayta kiring va yana urinib ko'ring.";
+  return "SMS tasdiqlash amalga oshmadi: " + (code || (e && e.message) || "noma'lum xatolik");
+}
+async function requestPhoneVerification(phone){
+  await fbInit();
+  clearPhoneRecaptcha();
+  const verifier = new fb.A.RecaptchaVerifier(fb.auth, 'authRecaptcha', {size:'invisible'});
+  window.mbPhoneRecaptchaVerifier = verifier;
   try{
-    response = await fetch('/api/auth-otp', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action,email,code,password})
-    });
-  }catch(e){ throw new Error("Email xizmati bilan bog'lanib bo'lmadi. Saytni Netlify orqali oching."); }
-  let result = {};
-  try{ result = await response.json(); }catch(e){}
-  if(!response.ok){
-    throw new Error(result.error==='email_service_not_configured'
-      ? "Email OTP sozlanmagan. Netlify'da RESEND_API_KEY, EMAIL_FROM va OTP_SECRET ni kiriting."
-      : result.error==='firebase_admin_not_configured'
-        ? "Parol tiklash serveri sozlanmagan. Netlify'dagi FIREBASE_SERVICE_ACCOUNT qiymatini tekshiring."
-      : result.error==='rate_limited'
-        ? "Juda ko'p urinish. Biroz kutib qayta urinib ko'ring."
-        : result.error==='email_send_failed'
-          ? "Tasdiqlash kodi yuborilmadi. Email xizmati sozlamalarini tekshiring."
-          : result.error==='invalid_or_expired_code' || result.error==='invalid_code'
-            ? "Kod noto'g'ri yoki muddati o'tgan."
-            : "Parolni tiklash amalga oshmadi.");
+    const provider = new fb.A.PhoneAuthProvider(fb.auth);
+    return await provider.verifyPhoneNumber('+998' + phone, verifier);
+  }catch(e){
+    clearPhoneRecaptcha();
+    throw e;
   }
-  return result;
+}
+async function requestPhoneSignIn(phone){
+  await fbInit();
+  clearPhoneRecaptcha();
+  const verifier = new fb.A.RecaptchaVerifier(fb.auth, 'authRecaptcha', {size:'invisible'});
+  window.mbPhoneRecaptchaVerifier = verifier;
+  try{
+    return await fb.A.signInWithPhoneNumber(fb.auth, '+998' + phone, verifier);
+  }catch(e){
+    clearPhoneRecaptcha();
+    throw e;
+  }
+}
+async function confirmPhoneLink(phone, code){
+  const currentUser = fb.auth.currentUser;
+  if(!currentUser || !window.mbPhoneLinkVerificationId) throw new Error("SMS tasdiqlashni qayta boshlang.");
+  const credential = fb.A.PhoneAuthProvider.credential(window.mbPhoneLinkVerificationId, code);
+  if(currentUser.phoneNumber && currentUser.phoneNumber !== '+998' + phone){
+    await fb.A.updatePhoneNumber(currentUser, credential);
+  }else if(!currentUser.phoneNumber){
+    await fb.A.linkWithCredential(currentUser, credential);
+  }
 }
 function initGoogle(){
   const go = () => {
@@ -2697,6 +2780,7 @@ function onGoogle(r){
 function signIn(u, silent){
   const guest = cart;
   user = {email:u.email, name:u.name || u.email.split('@')[0], picture:u.picture || '', authProvider:u.authProvider || ''};
+  if(u.uid) user.uid = u.uid;
   if(FB_CFG){ if(u.phone) user.phone = u.phone; if(u.first) user.first = u.first; if(u.last) user.last = u.last; if(u.favoriteColor) user.favoriteColor=u.favoriteColor; }
   else { const pr = profiles()[user.email.toLowerCase()]; if(pr){ user.name = pr.name; user.phone = pr.phone; user.first = pr.first; user.last = pr.last; user.favoriteColor=pr.favoriteColor||''; } }
   { const nm = (user.name||'').trim().split(/\s+/); if(!user.first) user.first = nm[0]||''; if(!user.last) user.last = nm.slice(1).join(' '); }
@@ -2709,9 +2793,11 @@ function signIn(u, silent){
     authRequired=true; renderAuth('setPassword'); openModal('auth');
   } else if(window.mbPendingRegistration){
     renderAuth('verify'); openModal('auth');
+  } else if(window.mbNeedsPhoneLink){
+    authRequired=true; renderAuth('linkPhone'); openModal('auth');
   } else if(!user.phone || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); } else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
 }
-function afterAuth(msg){ authRequired=false; closeModal('auth'); renderAcct(); renderAll(); if(msg) toast(msg); }
+function afterAuth(msg){ authRequired=false; window.mbNeedsPhoneLink=false; closeModal('auth'); renderAcct(); renderAll(); if(msg) toast(msg); }
 const PHONE_TAKEN = "Bu telefon raqam boshqa akkauntga ulangan. Boshqa raqam kiriting.";
 async function saveProfile(){
   const first = $('#pFirst').value.trim(), last = $('#pLast').value.trim(), ph = digits($('#pPhone').value), color=$('#pColor')?$('#pColor').value.trim().toLowerCase():'', name = first + ' ' + last;
@@ -2720,6 +2806,23 @@ async function saveProfile(){
   if(ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
   if(!color) return authErr("Yoqtirgan rangingizni tanlang");
   if(FB_CFG){
+    const btn = $('#pSave');
+    if(btn) btn.disabled = true;
+    try{
+      await fbInit();
+      const currentUser = fb.auth.currentUser;
+      if(!currentUser) throw new Error("Firebase'da faol kirish topilmadi.");
+      if(currentUser.phoneNumber !== '+998' + ph){
+        const existingPhone = await fb.F.getDoc(fb.F.doc(fb.db,'phones',ph));
+        if(existingPhone.exists() && existingPhone.data().uid !== currentUser.uid) return authErr(PHONE_TAKEN);
+        window.mbPendingProfile = {first,last,phone:ph,color};
+        window.mbPhoneLinkVerificationId = await requestPhoneVerification(ph);
+        clearPhoneRecaptcha();
+        renderAuth('profilePhoneVerify');
+        return;
+      }
+    }catch(e){ return authErr(phoneAuthError(e)); }
+    finally{ if(btn && btn.isConnected) btn.disabled = false; }
     try{ await fbSaveProfile(first, last, ph, color); }
     catch(e){ return authErr(e && (e.code==='phone-taken' || e.code==='permission-denied') ? PHONE_TAKEN : "Saqlab bo'lmadi: " + fbErrMsg(e)); }
   } else {
@@ -2731,8 +2834,14 @@ async function saveProfile(){
   afterAuth("Ma'lumotlar saqlandi");
 }
 function signOut(){
+  fbAuthFlowInProgress = false;
+  stopMyOrderWatch(); $('#myOrders').classList.remove('on');
+  clearPhoneRecaptcha();
   if(FB_CFG && fb.auth) fb.A.signOut(fb.auth).catch(()=>{});
-  user = null; window.mbNeedsPasswordSetup=false; saveSession(null);
+  user = null; window.mbNeedsPasswordSetup=false; window.mbNeedsPhoneLink=false;
+  delete window.mbPendingRegistration; delete window.mbPendingProfile; delete window.mbPhoneLinkVerificationId;
+  window.mbPhoneLinkSmsSent=false; delete window.mbPasswordResetSent; delete window.mbPasswordResetConfirmation;
+  saveSession(null);
   authRequired = false; window.mbAuthMode = 'login'; renderAuth('login');
   cart = store.get(ukey('mb_cart'),{}); favs = new Set(store.get(ukey('mb_favs'),[]));
   $('#umenu').classList.remove('on'); closeModal('admin');
@@ -2803,7 +2912,8 @@ async function admSave(){
   const old = admEditId ? P.find(x=>x.id===admEditId) : null;
   const item = prep({id: old ? old.id : Math.max(0,...P.map(x=>x.id)) + 1, t, c, b, p, d,
     created: old ? old.created : Date.now(), r: old ? old.r : 0, rv: old ? old.rv : 0, s: old ? old.s : 0,
-    img: admImg || PLACEHOLDER, tag: tag || undefined, cover: !!(old && old.cover && admImg === old.img)});
+    img: admImg || PLACEHOLDER, tag: tag || undefined, cover: !!(old && old.cover && admImg === old.img),
+    desc: old && old.desc || '', ownerUid: old && old.ownerUid, ownerEmail: old && old.ownerEmail});
   if(FB_CFG){
     try{ await fbSaveProduct(item); }catch(e){ return admErr(fbErrMsg(e)); }
     admList(); toast(old ? 'Mahsulot yangilandi' : "Mahsulot qo'shildi"); return;
@@ -2812,15 +2922,25 @@ async function admSave(){
   afterProducts(); admList(); toast(old ? 'Mahsulot yangilandi' : "Mahsulot qo'shildi");
 }
 function deleteProduct(id){
-  if(!isAdmin()) return;
+  const item = P.find(x=>x.id===id);
+  if(!item || (!isAdmin() && !ownsProduct(item))) return;
   if(FB_CFG){
     delete cart[id]; favs.delete(id); store.set(ukey('mb_cart'),cart); store.set(ukey('mb_favs'),[...favs]);
-    fbDeleteProduct(id).then(()=>toast("Mahsulot o'chirildi")).catch(e=>toast(fbErrMsg(e)));
+    fbDeleteProduct(id).then(()=>{
+      if(pdOpen && pd.id===id) leaveDetail();
+      P = P.filter(x=>x.id!==id); renderGrid(); renderCounts();
+      if($('#sellerManager').classList.contains('on')) renderSellerManager();
+      toast("Mahsulot o'chirildi");
+    }).catch(e=>toast(fbErrMsg(e)));
     return;
   }
+  if(pdOpen && pd.id===id) leaveDetail();
   P = P.filter(x=>x.id!==id); delete cart[id]; favs.delete(id);
   store.set(ukey('mb_cart'),cart); store.set(ukey('mb_favs'),[...favs]);
-  afterProducts(); if($('#admin').classList.contains('on')) admList(); toast("Mahsulot o'chirildi");
+  afterProducts();
+  if($('#admin').classList.contains('on')) admList();
+  if($('#sellerManager').classList.contains('on')) renderSellerManager();
+  toast("Mahsulot o'chirildi");
 }
 function readImage(file){
   return new Promise((res,rej)=>{
@@ -2833,20 +2953,118 @@ function readImage(file){
     fr.onerror = rej; fr.readAsDataURL(file);
   });
 }
+let sellerImg = null, sellerView = 'list';
+function openSellerManager(){
+  if(!user){ toast("E'lon joylash uchun avval akkauntga kiring"); renderAuth('login'); openModal('auth'); return; }
+  renderSellerManager();
+  openModal('sellerManager');
+}
+function renderSellerManager(){
+  sellerView = 'list';
+  const items = P.filter(ownsProduct).sort((a,b)=>(b.created||0)-(a.created||0));
+  $('#sellerBody').innerHTML = `<h3 style="text-align:left;font-size:22px;margin-bottom:16px;padding-right:46px">Mening mahsulotlarim</h3>
+    <button class="prim" id="sellerNew" type="button" style="width:auto;padding:0 20px;margin-bottom:14px">+ Mahsulot qo'shish</button>
+    <div class="seller-list">${items.length ? items.map(x=>`<div class="admrow seller-row" data-id="${x.id}">
+      <div class="th${x.cover?' cover':''}"><img src="${imgSrc(x)}" alt=""></div>
+      <div><h5>${esc(x.t)}</h5><small>${esc(x.c)} · ${esc(x.ownerEmail||'')}</small></div>
+      <div class="pr">${money(x.p)} so'm${x.d?`<br><small style="color:var(--red)">-${x.d}%</small>`:''}</div>
+      <div class="mini-act"><button class="del" type="button" data-seller-delete>O'chirish</button></div>
+    </div>`).join('') : '<div class="seller-list-empty">Hozircha mahsulot joylamagansiz.</div>'}</div>`;
+}
+function renderSellerForm(){
+  sellerView = 'form'; sellerImg = null;
+  const cats = allCats().map(c=>c.name);
+  $('#sellerBody').innerHTML = `<h3 style="text-align:left;font-size:22px;margin-bottom:16px;padding-right:46px">Yangi mahsulot</h3>
+    <div class="seller-form">
+      <div class="imgup"><div class="pv" id="sellerPv">${I.upload}</div>
+        <div><label class="sec" style="display:inline-flex;align-items:center;cursor:pointer">Rasm tanlash<input type="file" id="sellerFile" accept="image/*"></label>
+        <div style="font-size:12px;color:var(--mut);margin-top:6px">JPG yoki PNG. Avtomatik kichraytiriladi.</div></div></div>
+      <div class="fgrid">
+        <label class="fld full"><span>Nomi *</span><input id="sellerTitle" maxlength="120" placeholder="Mahsulot nomi"></label>
+        <label class="fld"><span>Toifa *</span><select id="sellerCategory">${cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></label>
+        <label class="fld"><span>Brend</span><input id="sellerBrand" maxlength="40" placeholder="Ixtiyoriy"></label>
+        <label class="fld"><span>Narx, so'm *</span><input id="sellerPrice" inputmode="numeric" placeholder="199000"></label>
+        <label class="fld"><span>Chegirma, %</span><input id="sellerDiscount" inputmode="numeric" value="0"></label>
+        <label class="fld full"><span>Izoh / tavsif</span><textarea id="sellerDescription" maxlength="1000" placeholder="Mahsulot holati yoki qo'shimcha ma'lumot"></textarea></label>
+      </div>
+    </div>
+    <div class="err" id="sellerErr"></div>
+    <div class="mact"><button class="sec" id="sellerBack" type="button">Bekor qilish</button><button class="prim" id="sellerSave" type="button" style="width:auto;padding:0 28px">Joylash</button></div>`;
+}
+async function saveSellerProduct(){
+  if(!user) return;
+  const title = $('#sellerTitle').value.trim(), category = $('#sellerCategory').value;
+  const brand = $('#sellerBrand').value.trim() || 'Boshqa';
+  const price = parseInt(digits($('#sellerPrice').value),10) || 0;
+  const discount = Math.min(90,parseInt(digits($('#sellerDiscount').value),10)||0);
+  const description = $('#sellerDescription').value.trim();
+  const error = $('#sellerErr'), button = $('#sellerSave');
+  if(!title) { error.textContent = 'Mahsulot nomini kiriting'; error.classList.add('on'); return; }
+  if(!category) { error.textContent = 'Toifani tanlang'; error.classList.add('on'); return; }
+  if(price <= 0) { error.textContent = 'Narxni kiriting'; error.classList.add('on'); return; }
+  button.disabled = true;
+  try{
+    let uid = `local:${user.email.toLowerCase()}`, email = user.email;
+    if(FB_CFG){
+      await fbInit();
+      const currentUser = fb.auth.currentUser;
+      if(!currentUser || !currentUser.email) throw new Error('Kirmagansiz');
+      uid = currentUser.uid; email = currentUser.email;
+    }
+    const id = Math.max(Date.now()*1000 + Math.floor(Math.random()*1000), ...P.map(x=>(Number(x.id)||0)+1));
+    const item = prep({
+      id, t:title, c:category, b:brand, p:price, d:discount, created:Date.now(),
+      r:0, rv:0, s:0, img:sellerImg||PLACEHOLDER, desc:description,
+      ownerUid:uid, ownerEmail:email, cover:false
+    });
+    if(FB_CFG){ await fb.F.setDoc(fb.F.doc(fb.db,'products',String(id)),fbClean(item)); fbEmpty = false; }
+    P.unshift(item);
+    afterProducts();
+    renderSellerManager();
+    toast("Mahsulot joylandi");
+  }catch(e){
+    error.textContent = fbErrMsg(e);
+    error.classList.add('on');
+  }finally{ if(button.isConnected) button.disabled = false; }
+}
+$('#sellerBody').addEventListener('click',e=>{
+  if(e.target.closest('#sellerNew')) return renderSellerForm();
+  if(e.target.closest('#sellerBack')) return renderSellerManager();
+  if(e.target.closest('#sellerSave')) return saveSellerProduct();
+  const del = e.target.closest('[data-seller-delete]');
+  if(del){
+    const row = del.closest('[data-id]');
+    armed(del,()=>deleteProduct(Number(row.dataset.id)));
+  }
+});
+$('#sellerBody').addEventListener('change',async e=>{
+  if(e.target.id==='sellerFile' && e.target.files[0]){
+    try{ sellerImg = await readImage(e.target.files[0]); $('#sellerPv').innerHTML = `<img src="${sellerImg}" alt="">`; }
+    catch(err){ const error=$('#sellerErr'); error.textContent="Rasmni o'qib bo'lmadi, boshqa rasm tanlang"; error.classList.add('on'); }
+  }
+});
 
 /* --- hodisalar --- */
 $('#hacc').addEventListener('click',accClick);
 $('#admlink').addEventListener('click',e=>{ e.preventDefault(); openAdmin(); });
+$('#myOrdersLink').addEventListener('click',e=>{ e.preventDefault(); openMyOrders(); });
+$('#sellerLink').addEventListener('click',e=>{ e.preventDefault(); openSellerManager(); });
+$('#footerSellerLink').addEventListener('click',e=>{ e.preventDefault(); openSellerManager(); });
 $('#umenu').addEventListener('click',e=>{
   const b = e.target.closest('[data-u]'); if(!b) return; const a = b.dataset.u;
   $('#umenu').classList.remove('on');
   if(a==='admin') openAdmin();
+  if(a==='orders') openMyOrders();
+  if(a==='seller') openSellerManager();
   if(a==='edit'){ renderAuth('profile'); openModal('auth'); }
   if(a==='out') signOut();
 });
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(m.id==='auth'&&authRequired) return; if(e.target===m || e.target.closest('.mclose')) m.classList.remove('on'); }));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{
+  if(m.id==='auth'&&authRequired) return;
+  if(e.target===m || e.target.closest('.mclose')){ m.classList.remove('on'); if(m.id==='myOrders') stopMyOrderWatch(); }
+}));
 document.addEventListener('click',e=>{ if(!e.target.closest('#umenu') && !e.target.closest('#hacc') && !e.target.closest('[data-n=me]')) $('#umenu').classList.remove('on'); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.modal').forEach(m=>{ if(m.id!=='auth'||!authRequired) m.classList.remove('on'); }); $('#umenu').classList.remove('on'); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.modal').forEach(m=>{ if(m.id!=='auth'||!authRequired) m.classList.remove('on'); }); stopMyOrderWatch(); $('#umenu').classList.remove('on'); } });
 $('#authBody').addEventListener('click',e=>{
   if(e.target.closest('[data-auth-mode]')){
     const mode = e.target.closest('[data-auth-mode]').dataset.authMode;
@@ -2892,6 +3110,8 @@ $('#authBody').addEventListener('click',e=>{
   if(e.target.closest('#forgotPassword')){
     authRequired = false;
     delete window.mbPasswordResetSent;
+    delete window.mbPasswordResetConfirmation;
+    clearPhoneRecaptcha();
     renderAuth('recovery');
     openModal('auth');
     return;
@@ -2921,17 +3141,25 @@ $('#authBody').addEventListener('click',e=>{
       return;
     }
     (async()=>{
+      fbAuthFlowInProgress = true;
       try{
         await fbInit();
-        await fb.A.createUserWithEmailAndPassword(fb.auth,pending.email,pending.password);
+        const currentUser = fb.auth.currentUser;
+        if(!currentUser || currentUser.email.toLowerCase() !== pending.email){
+          await fb.A.createUserWithEmailAndPassword(fb.auth,pending.email,pending.password);
+        }
         await fbSaveProfile(pending.first,pending.last,ph,color);
         if(!user) user = {email:pending.email,name:pending.first+' '+pending.last};
         Object.assign(user,{email:pending.email,name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:ph,favoriteColor:color});
         saveSession(user); delete window.mbPendingRegistration;
-        afterAuth("Akkaunt tasdiqlandi");
+        window.mbNeedsPhoneLink = true;
+        window.mbPhoneLinkSmsSent = false;
+        renderAuth('linkPhone');
       }catch(e){
+        fbAuthFlowInProgress = false;
         const c = e && e.code;
         if(c==='auth/email-already-in-use'){
+          fbAuthFlowInProgress = false;
           delete window.mbPendingRegistration;
           window.mbAuthMode='login';
           authRequired=false;
@@ -2945,58 +3173,151 @@ $('#authBody').addEventListener('click',e=>{
       }
     })();
   }
+  if(e.target.closest('#phoneLinkSend')){
+    const phone = digits(user && user.phone);
+    if(phone.length !== 9) return authErr("Profil telefon raqami noto'g'ri. Ma'lumotlarni tekshiring.");
+    const btn = $('#phoneLinkSend');
+    btn.disabled = true;
+    requestPhoneVerification(phone).then(verificationId=>{
+      clearPhoneRecaptcha();
+      window.mbPhoneLinkVerificationId = verificationId;
+      window.mbPhoneLinkSmsSent = true;
+      renderAuth('linkPhone');
+      toast("SMS kodi yuborildi.");
+    }).catch(error=>authErr(phoneAuthError(error))).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
+  }
+  if(e.target.closest('#phoneLinkConfirm')){
+    const code = $('#phoneLinkCode').value.trim();
+    const phone = digits(user && user.phone);
+    if(!/^\d{6}$/.test(code)) return authErr("SMS orqali kelgan 6 xonali kodni kiriting.");
+    fbAuthFlowInProgress = true;
+    const btn = $('#phoneLinkConfirm');
+    btn.disabled = true;
+    (async()=>{
+      try{
+        await confirmPhoneLink(phone, code);
+        clearPhoneRecaptcha();
+        delete window.mbPhoneLinkVerificationId;
+        window.mbPhoneLinkSmsSent = false;
+        window.mbNeedsPhoneLink = false;
+        fbAuthFlowInProgress = false;
+        afterAuth("Telefon raqami tasdiqlandi.");
+      }catch(error){
+        fbAuthFlowInProgress = false;
+        authErr(phoneAuthError(error));
+      }finally{ if(btn.isConnected) btn.disabled = false; }
+    })();
+  }
+  if(e.target.closest('#phoneLinkSignOut')){
+    fbAuthFlowInProgress = false;
+    delete window.mbPendingRegistration;
+    window.mbPhoneLinkSmsSent = false;
+    clearPhoneRecaptcha();
+    signOut();
+  }
   if(e.target.closest('#backToLogin')){
     authRequired = false;
     delete window.mbPasswordResetSent;
+    delete window.mbPasswordResetConfirmation;
+    delete window.mbPendingRegistration;
+    window.mbNeedsPhoneLink = false;
+    fbAuthFlowInProgress = false;
+    clearPhoneRecaptcha();
     window.mbAuthMode='login';
+    if(FB_CFG && fb.auth && fb.auth.currentUser) fb.A.signOut(fb.auth).catch(()=>{});
     renderAuth('login');
     openModal('auth');
   }
   if(e.target.closest('#recoverySubmit')){
-    const em = $('#recoveryEmail').value.trim().toLowerCase();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
+    const phone = digits($('#recoveryPhone').value);
+    if(phone.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam).");
     if(!FB_CFG){
-      return authErr("Parolni email kodi bilan tiklash uchun Firebase va Netlify sozlangan bo'lishi kerak.");
+      return authErr("SMS orqali parol tiklash uchun Firebase sozlangan bo'lishi kerak.");
     }
     const btn = $('#recoverySubmit');
     btn.disabled = true;
-    requestPasswordResetOtp('reset-send',em).then(()=>{
-      window.mbPasswordResetSent = em;
+    requestPhoneSignIn(phone).then(confirmation=>{
+      clearPhoneRecaptcha();
+      window.mbPasswordResetSent = phone;
+      window.mbPasswordResetConfirmation = confirmation;
       renderAuth('recovery');
-      toast("Agar email akkauntga ulangan bo'lsa, tiklash kodi yuborildi. Spam papkasini ham tekshiring.");
-    }).catch(error=>authErr(error.message)).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
-  }
-  if(e.target.closest('#recoveryResend')){
-    const email = window.mbPasswordResetSent;
-    if(!email) return authErr("Parol tiklashni qayta boshlang");
-    const btn = $('#recoveryResend');
-    btn.disabled = true;
-    requestPasswordResetOtp('reset-send',email).then(()=>{
-      toast("Agar email akkauntga ulangan bo'lsa, tiklash kodi yuborildi. Spam papkasini ham tekshiring.");
-    }).catch(error=>authErr(error.message)).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
+      toast("Agar raqam SMS tiklashga ulangan bo'lsa, tasdiqlash kodi yuboriladi.");
+    }).catch(error=>authErr(phoneAuthError(error))).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
   }
   if(e.target.closest('#recoveryConfirm')){
-    const email = window.mbPasswordResetSent;
+    const phone = window.mbPasswordResetSent;
+    const confirmationResult = window.mbPasswordResetConfirmation;
     const code = $('#recoveryCode').value.trim();
     const password = $('#recoveryPassword').value;
     const confirmation = $('#recoveryPasswordConfirm').value;
-    if(!email) return authErr("Parol tiklashni qayta boshlang");
-    if(!/^\d{6}$/.test(code)) return authErr("Emaildan kelgan 6 xonali kodni kiriting");
+    if(!phone || !confirmationResult) return authErr("Parol tiklashni qayta boshlang.");
+    if(!/^\d{6}$/.test(code)) return authErr("SMS orqali kelgan 6 xonali kodni kiriting.");
     if(password.length < 6 || password.length > 128) return authErr("Parol kamida 6 ta, ko'pi bilan 128 ta belgi bo'lishi kerak");
     if(password !== confirmation) return authErr("Kiritilgan parollar bir xil emas");
     const btn = $('#recoveryConfirm');
     btn.disabled = true;
-    requestPasswordResetOtp('reset-confirm',email,code,password).then(()=>{
-      delete window.mbPasswordResetSent;
-      window.mbAuthMode='login';
-      renderAuth('login');
-      toast("Parol yangilandi. Yangi parolingiz bilan kiring.");
-    }).catch(error=>authErr(error.message)).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
+    fbAuthFlowInProgress = true;
+    (async()=>{
+      try{
+        const result = await confirmationResult.confirm(code);
+        const recoveredUser = result.user;
+        const hasPassword = recoveredUser.providerData.some(provider=>provider.providerId==='password');
+        if(recoveredUser.phoneNumber !== '+998' + phone || !hasPassword){
+          throw new Error("Bu telefon email va parol bilan kiriladigan akkauntga ulanmagan.");
+        }
+        await fb.A.updatePassword(recoveredUser, password);
+        await fb.A.signOut(fb.auth);
+        delete window.mbPasswordResetSent;
+        delete window.mbPasswordResetConfirmation;
+        clearPhoneRecaptcha();
+        fbAuthFlowInProgress = false;
+        window.mbAuthMode='login';
+        renderAuth('login');
+        toast("Parol yangilandi. Yangi parolingiz bilan kiring.");
+      }catch(error){
+        if(fb.auth.currentUser) await fb.A.signOut(fb.auth).catch(()=>{});
+        fbAuthFlowInProgress = false;
+        authErr(error.code ? phoneAuthError(error) : error.message || phoneAuthError(error));
+      }finally{ if(btn.isConnected) btn.disabled = false; }
+    })();
+  }
+  if(e.target.closest('#profilePhoneBack')){
+    clearPhoneRecaptcha();
+    delete window.mbPhoneLinkVerificationId;
+    delete window.mbPendingProfile;
+    renderAuth('profile');
+  }
+  if(e.target.closest('#profilePhoneConfirm')){
+    const pending = window.mbPendingProfile;
+    const code = $('#profilePhoneCode').value.trim();
+    if(!pending || !/^\d{6}$/.test(code)) return authErr("SMS orqali kelgan 6 xonali kodni kiriting.");
+    const btn = $('#profilePhoneConfirm');
+    btn.disabled = true;
+    fbAuthFlowInProgress = true;
+    (async()=>{
+      try{
+        const currentUser = fb.auth.currentUser;
+        if(!currentUser || currentUser.phoneNumber !== '+998' + pending.phone){
+          await confirmPhoneLink(pending.phone, code);
+        }
+        await fbSaveProfile(pending.first, pending.last, pending.phone, pending.color);
+        Object.assign(user,{name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:pending.phone,favoriteColor:pending.color});
+        saveSession(user);
+        clearPhoneRecaptcha();
+        delete window.mbPhoneLinkVerificationId;
+        delete window.mbPendingProfile;
+        fbAuthFlowInProgress = false;
+        afterAuth("Telefon raqami tasdiqlandi va ma'lumotlar saqlandi.");
+      }catch(error){
+        fbAuthFlowInProgress = false;
+        authErr(phoneAuthError(error));
+      }finally{ if(btn.isConnected) btn.disabled = false; }
+    })();
   }
   if(e.target.closest('#pSave')) saveProfile();
 });
 $('#authBody').addEventListener('input',e=>{
-  if(['pPhone','regPhone','verifyPhone'].includes(e.target.id)) e.target.value = fmtPhone(e.target.value);
+  if(['pPhone','regPhone','verifyPhone','recoveryPhone'].includes(e.target.id)) e.target.value = fmtPhone(e.target.value);
   const er = $('#authErr'); if(er) er.classList.remove('on');
 });
 $('#authBody').addEventListener('change',e=>{
@@ -3009,7 +3330,7 @@ $('#authBody').addEventListener('change',e=>{
 $('#admBody').addEventListener('input',()=>{ const er = $('#admErr'); if(er) er.classList.remove('on'); });
 $('#authBody').addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
-  const b = $('#recoveryConfirm') || $('#recoverySubmit') || $('#verifySubmit') || $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
+  const b = $('#recoveryConfirm') || $('#recoverySubmit') || $('#phoneLinkConfirm') || $('#phoneLinkSend') || $('#profilePhoneConfirm') || $('#verifySubmit') || $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
 });
 $('#admBody').addEventListener('click',e=>{
   if(!isAdmin()) return;
@@ -3041,7 +3362,7 @@ const fbClean = x => { const d = {...x}; delete d.old; delete d.inst; return JSO
 function fbErrMsg(e){
   const c = e && e.code;
   if(c==='auth-required') return "Firebase'da faol kirish topilmadi. Chiqib, Google orqali qayta kiring.";
-  if(c==='permission-denied') return "Ruxsat yo'q: faqat admin o'zgartira oladi";
+  if(c==='permission-denied') return "Ruxsat berilmadi. Akkaunt va amal uchun Firestore qoidalarini tekshiring.";
   if(c==='unavailable') return "Internet yo'q yoki Firebase javob bermayapti";
   return 'Xatolik: ' + (c || (e && e.message) || "noma'lum");
 }
@@ -3060,26 +3381,36 @@ function fbInit(){
   return fb.ready;
 }
 async function fbOnAuth(fu){
+  if(fbAuthFlowInProgress) return;
   if(!fu){
+    stopMyOrderWatch(); $('#myOrders').classList.remove('on');
     if(user){ user = null; saveSession(null); cart = store.get(ukey('mb_cart'),{}); favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll(); }
     return;
+  }
+  if(user && user.email.toLowerCase() !== (fu.email||'').toLowerCase()){
+    stopMyOrderWatch(); $('#myOrders').classList.remove('on');
   }
   const tokenResult = await fu.getIdTokenResult();
   const authProvider = tokenResult.claims.firebase && tokenResult.claims.firebase.sign_in_provider || '';
   let prof = null;
   try{ const s = await fb.F.getDoc(fb.F.doc(fb.db,'users',fu.uid)); if(s.exists()) prof = s.data(); }catch(e){ console.warn(e); }
   if(prof) fbRestoreState(fu.email, prof);
-  const info = {email:fu.email, name:(prof && prof.name) || fu.displayName || '', picture:fu.photoURL || '', phone:prof && prof.phone, first:prof && prof.first, last:prof && prof.last, favoriteColor:prof && prof.favoriteColor, authProvider};
+  const info = {uid:fu.uid, email:fu.email, name:(prof && prof.name) || fu.displayName || '', picture:fu.photoURL || '', phone:prof && prof.phone, first:prof && prof.first, last:prof && prof.last, favoriteColor:prof && prof.favoriteColor, authProvider};
   const needsPasswordSetup = !isAdminEmail(fu.email) && fu.providerData.some(p=>p.providerId==='google.com') && !fu.providerData.some(p=>p.providerId==='password');
+  const needsPhoneLink = !isAdminEmail(fu.email) && fu.providerData.some(p=>p.providerId==='password')
+    && !!info.phone && fu.phoneNumber !== '+998' + info.phone;
   const silent = !fbInteractive;
   fbInteractive = false;
   window.mbNeedsPasswordSetup = needsPasswordSetup;
+  window.mbNeedsPhoneLink = needsPhoneLink;
   if(user && user.email.toLowerCase() === (fu.email||'').toLowerCase()){
+    user.uid = fu.uid;
     user.authProvider = authProvider;
     user.name = info.name || user.name; user.phone = info.phone || user.phone; user.first = info.first || user.first; user.last = info.last || user.last; user.favoriteColor=info.favoriteColor||user.favoriteColor;
     saveSession(user); cart = {...store.get(ukey('mb_cart'),{})}; favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll();
     if(window.mbPendingRegistration){ renderAuth('verify'); openModal('auth'); }
     else if(needsPasswordSetup){ window.mbNeedsPasswordSetup=true; authRequired=true; renderAuth('setPassword'); openModal('auth'); }
+    else if(needsPhoneLink){ authRequired=true; renderAuth('linkPhone'); openModal('auth'); }
     else if(!user.phone || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); }
     else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
     return;
@@ -3092,6 +3423,7 @@ function fbOnProducts(snap){
   const list = snap.docs.map(d=>d.data()).sort((a,b)=>(b.created||0)-(a.created||0) || a.id-b.id);
   P = (snap.empty ? DEFAULT_P.map(x=>({...x})) : list).map(prep);
   renderBrands(); renderMega(); renderAll();
+  if($('#sellerManager').classList.contains('on') && sellerView==='list') renderSellerManager();
   if(admView==='list' && $('#admin').classList.contains('on')) admList();
 }
 async function fbLogin(){
@@ -3124,7 +3456,7 @@ async function fbEmailAuth(email, password){
       : c==='auth/email-already-in-use'
       ? "Bu email oldin ro'yxatdan o'tgan. Kirish tugmasini tanlang yoki Google orqali kiring."
       : c==='auth/invalid-credential' || c==='auth/wrong-password'
-        ? "Email yoki parol noto'g'ri. Parolni unutgan bo'lsangiz, email kodidan foydalanib tiklang."
+        ? "Email yoki parol noto'g'ri. Parolni unutgan bo'lsangiz, SMS orqali tiklang."
       : c==='auth/user-not-found'
         ? "Bunday email topilmadi. Avval ro'yxatdan o'ting."
       : c==='auth/weak-password'
@@ -3151,7 +3483,10 @@ async function saveGooglePassword(){
     const credential = fb.A.EmailAuthProvider.credential(currentUser.email, password);
     await fb.A.linkWithCredential(currentUser, credential);
     window.mbNeedsPasswordSetup = false;
-    if(!user.phone || !user.last){ renderAuth('profile'); openModal('auth'); }
+    if(user.phone && currentUser.phoneNumber !== '+998' + user.phone){
+      window.mbNeedsPhoneLink = true;
+      renderAuth('linkPhone'); openModal('auth');
+    } else if(!user.phone || !user.last){ renderAuth('profile'); openModal('auth'); }
     else afterAuth("Parol o'rnatildi. Endi email va parol bilan kirishingiz mumkin.");
   }catch(e){
     const c = e && e.code;
@@ -3186,7 +3521,7 @@ async function fbSaveProduct(item){
   await fb.F.setDoc(fb.F.doc(fb.db,'products',String(item.id)), fbClean(item));
 }
 async function fbDeleteProduct(id){
-  await fbInit(); if(fbEmpty) await fbSeed();
+  await fbInit(); if(fbEmpty && isAdmin()) await fbSeed();
   await fb.F.deleteDoc(fb.F.doc(fb.db,'products',String(id)));
 }
 async function fbReset(){
@@ -3233,6 +3568,7 @@ async function placeOrder(paymentMethod){
 
 /* --- admin: buyurtmalar va foydalanuvchilar --- */
 const ST = {new:'Yangi', ok:'Tasdiqlandi', ship:"Yo'lda", done:'Yetkazildi', cancel:'Bekor qilindi'};
+const ADMIN_ORDER_NEXT = {new:['ok','ship','cancel'], ok:['ship','cancel'], ship:['cancel']};
 /* --- yangi buyurtmalar: belgi (hisoblagich) va jonli yangilanish --- */
 let ordNew = 0, ordUnsub = null, ordFirst = true;
 const E = v => esc(String(v == null ? '' : v));
@@ -3298,7 +3634,9 @@ const ordHTML = list => {
         <div class="oph">Telefon: <a href="tel:+998${ph}">+998 ${fmtPhone(ph)}</a> · ${E(o.name)}</div>
         <small><span>Topshirish punkti:</span> ${E(o.pickup || 'tanlanmagan')}</small>
         <small><span>To'lov usuli:</span> <b>${o.paymentMethod==='card' ? 'Bank kartasi orqali' : o.paymentMethod==='phone' ? 'Telefon raqami orqali' : '—'}</b></small>
-        <div class="oh"><b>${money(o.total)} so'm</b><select data-st>${Object.entries(ST).map(([k,l])=>`<option value="${k}"${o.status===k?' selected':''}>${l}</option>`).join('')}</select></div></div>`;
+        <div class="oh"><b>${money(o.total)} so'm</b><select data-st ${ADMIN_ORDER_NEXT[o.status]?'':'disabled'}>${ADMIN_ORDER_NEXT[o.status]
+          ? `<option value="" selected disabled>${ST[o.status]}</option>${ADMIN_ORDER_NEXT[o.status].map(k=>`<option value="${k}">${ST[k]}</option>`).join('')}`
+          : `<option selected>${ST[o.status]||E(o.status)}</option>`}</select></div></div>`;
     }).join('')}</div>` : '<p class="sub">Hozircha buyurtma yo\'q</p>');
 };
 const admOrders = () => admLoad('orders','orders', ordHTML);
@@ -3307,12 +3645,86 @@ const admUsers = () => admLoad('users','users', list => {
   return `<div class="admstats"><div><b>${list.length}</b><small>Foydalanuvchilar</small></div></div><div class="admtbl">${list.map(u=>`<div class="ord"><div class="oh"><b>${esc(u.name||'—')}</b><span class="st">${ADMIN_EMAILS.includes((u.email||'').toLowerCase())?'Admin':'Xaridor'}</span></div><small>${esc(u.email||'')}</small><div>+998 ${fmtPhone(u.phone||'')}</div></div>`).join('')}</div>`;
 });
 async function setOrderStatus(id, status){
+  if(!isAdmin() || !Object.values(ADMIN_ORDER_NEXT).some(states=>states.includes(status))) return;
+  if(!FB_CFG){
+    const current = store.get('mb_orders',[]).find(order=>order.id===id);
+    if(!current || !(ADMIN_ORDER_NEXT[current.status]||[]).includes(status)) return;
+  }
   try{
     if(FB_CFG){ await fbInit(); await fb.F.updateDoc(fb.F.doc(fb.db,'orders',id), {status}); }
     else { const all = store.get('mb_orders',[]), o = all.find(x=>x.id===id); if(o){ o.status = status; store.set('mb_orders',all); } renderOrdBadge(); if(admView==='orders') admOrders(); }
     toast('Holat: ' + ST[status]);
   }catch(e){ toast(fbErrMsg(e)); }
 }
+let myOrdUnsub = null, myOrdRequest = 0;
+function stopMyOrderWatch(){
+  myOrdRequest++;
+  if(myOrdUnsub){ myOrdUnsub(); myOrdUnsub = null; }
+}
+function renderMyOrders(list){
+  const sorted = [...list].sort((a,b)=>(b.created||0)-(a.created||0));
+  $('#myOrdersBody').innerHTML = sorted.length ? sorted.map(o=>`<article class="my-order" data-user-oid="${E(o.id)}">
+    <div class="oh"><b>Buyurtma ${E(o.id)}</b><span class="st">${E(ST[o.status]||o.status)}</span></div>
+    <small>${new Date(o.created||Date.now()).toLocaleString(window.mbSiteLang||'uz')}</small>
+    <div class="items">${(o.items||[]).map(i=>`${E(itemName(i))}${i.q>1?' × '+i.q:''}`).join(', ')}</div>
+    <div class="oh"><b>${money(o.total||0)} so'm</b>${o.status==='ship'
+      ? '<button class="confirm-received" type="button" data-confirm-received>Buyurtmani oldim</button>' : ''}</div>
+    ${o.status==='cancel'?'<small>Buyurtma admin tomonidan bekor qilingan.</small>':''}
+    ${o.status==='ship'?'<small>Buyurtma yo\'lda. Yetib kelgach, qabul qilinganini tasdiqlang.</small>':''}
+  </article>`).join('') : '<div class="my-orders-empty">Hozircha buyurtmalaringiz yo\'q.</div>';
+}
+function openMyOrders(){
+  if(!user){ toast("Buyurtmalarni ko'rish uchun avval akkauntga kiring"); renderAuth('login'); openModal('auth'); return; }
+  stopMyOrderWatch();
+  const request = myOrdRequest;
+  openModal('myOrders');
+  $('#myOrdersBody').innerHTML = '<p class="sub">Buyurtmalar yuklanmoqda…</p>';
+  if(!FB_CFG){
+    renderMyOrders(store.get('mb_orders',[]).filter(o=>(o.email||'').toLowerCase()===user.email.toLowerCase()));
+    return;
+  }
+  (async()=>{
+    try{
+      await fbInit();
+      const currentUser = fb.auth.currentUser;
+      if(!currentUser || !user || currentUser.uid!==user.uid) throw new Error('auth-required');
+      const q = fb.F.query(fb.F.collection(fb.db,'orders'),fb.F.where('uid','==',currentUser.uid));
+      myOrdUnsub = fb.F.onSnapshot(q,snap=>{
+        if(request!==myOrdRequest || !$('#myOrders').classList.contains('on')) return;
+        renderMyOrders(snap.docs.map(d=>d.data()));
+      },e=>{
+        if(request===myOrdRequest && $('#myOrders').classList.contains('on')) $('#myOrdersBody').innerHTML=`<div class="err on">${esc(fbErrMsg(e))}</div>`;
+        myOrdUnsub = null;
+      });
+    }catch(e){
+      if(request===myOrdRequest && $('#myOrders').classList.contains('on')) $('#myOrdersBody').innerHTML=`<div class="err on">${esc(fbErrMsg(e))}</div>`;
+    }
+  })();
+}
+async function confirmReceived(id, button){
+  if(!user || !id) return;
+  button.disabled = true;
+  try{
+    if(FB_CFG){
+      await fbInit();
+      const currentUser = fb.auth.currentUser;
+      if(!currentUser || currentUser.uid!==user.uid) throw new Error('auth-required');
+      const ref = fb.F.doc(fb.db,'orders',id), snap = await fb.F.getDoc(ref);
+      if(!snap.exists() || snap.data().uid!==currentUser.uid || snap.data().status!=='ship') throw new Error("Buyurtma holatini tasdiqlab bo'lmadi");
+      await fb.F.updateDoc(ref,{status:'done',receivedAt:fb.F.serverTimestamp()});
+    }else{
+      const all = store.get('mb_orders',[]), order = all.find(o=>o.id===id && (o.email||'').toLowerCase()===user.email.toLowerCase());
+      if(!order || order.status!=='ship') throw new Error("Buyurtma holatini tasdiqlab bo'lmadi");
+      order.status='done'; order.receivedAt=Date.now(); store.set('mb_orders',all);
+      renderMyOrders(all.filter(o=>(o.email||'').toLowerCase()===user.email.toLowerCase()));
+    }
+    toast('Buyurtma qabul qilingani tasdiqlandi');
+  }catch(e){ toast(fbErrMsg(e)); button.disabled = false; }
+}
+$('#myOrdersBody').addEventListener('click',e=>{
+  const button = e.target.closest('[data-confirm-received]'); if(!button) return;
+  confirmReceived(button.closest('[data-user-oid]').dataset.userOid,button);
+});
 
 renderAcct();
 if(authRequired){ renderAuth('login'); openModal('auth'); }
@@ -3544,6 +3956,7 @@ function renderPdInfo(x, d){
   const mem = d.mem[pd.mi] || d.mem[0];
   $('#pdInfo').innerHTML = `
     <h1 class="pd-t">${esc(x.t)}</h1>
+    <div class="pd-owner">Joylagan: ${esc(productOwner(x))}</div>
     <div class="pd-meta">${x.rv ? `${starsHTML(x.r)}<button class="lnk" type="button" data-pd="toRev">${x.r.toFixed(1)} (${money(x.rv)} sharh)</button>` : '<span>Yangi mahsulot</span>'}${x.s ? `<span>·</span><span>${ordersOf(x)} buyurtma</span>` : ''}</div>
     ${d.w ? `<div class="pd-w">${PI.shield}Kafolat ${d.w} oy</div>` : ''}
     ${d.colors.length ? `<div class="pd-opt"><div class="lab">Rang: <b>${esc(col.n)}</b></div><div class="pd-sw">${d.colors.map((c,k) => c.img
@@ -3599,7 +4012,7 @@ function renderPdRev(x, d){
 function renderPdDesc(x, d){
   const body = pd.tab === 'spec'
     ? `<div class="pd-spec">${d.spec.map(s => `<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join('')}</div>`
-    : `<ul class="pd-feat">${d.feat.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${d.banner ? `<img class="pd-banner" src="${imgSrc({img:d.banner})}" alt="${esc(x.t)}" loading="lazy">` : ''}`;
+    : `<ul class="pd-feat">${d.feat.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${d.banner ? `<img class="pd-banner" src="${imgSrc({img:d.banner})}" alt="${esc(x.t)}" loading="lazy">` : ''}${x.desc ? `<p class="pd-user-desc">${esc(x.desc)}</p>` : ''}`;
   $('#pdDesc').innerHTML = `<div class="pd-tabs"><button type="button" class="${pd.tab==='desc'?'on':''}" data-pd="tab" data-t="desc">Mahsulot tavsifi</button><button type="button" class="${pd.tab==='spec'?'on':''}" data-pd="tab" data-t="spec">Xususiyatlari</button></div>
     <div class="pd-art"><span>Artikul</span><button type="button" data-pd="copy">${artOf(x)}${PI.copy}</button></div>${body}`;
 }

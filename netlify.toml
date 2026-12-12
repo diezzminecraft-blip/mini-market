@@ -9,11 +9,6 @@
   directory = "netlify/functions"
 
 [[headers]]
-  for = "/api/auth-otp"
-  [headers.values]
-    Cache-Control = "no-store"
-
-[[headers]]
   for = "/*"
   [headers.values]
     # Firebase Google popup kirishi uchun kerak
