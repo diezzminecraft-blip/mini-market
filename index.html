@@ -3040,6 +3040,7 @@ let fbEmpty = true, fbInteractive = false;
 const fbClean = x => { const d = {...x}; delete d.old; delete d.inst; return JSON.parse(JSON.stringify(d)); };
 function fbErrMsg(e){
   const c = e && e.code;
+  if(c==='auth-required') return "Firebase'da faol kirish topilmadi. Chiqib, Google orqali qayta kiring.";
   if(c==='permission-denied') return "Ruxsat yo'q: faqat admin o'zgartira oladi";
   if(c==='unavailable') return "Internet yo'q yoki Firebase javob bermayapti";
   return 'Xatolik: ' + (c || (e && e.message) || "noma'lum");
@@ -3264,12 +3265,25 @@ function ordWatch(){
 const admTabs = a => `<div class="admtabs">${[['list','Mahsulotlar'],['orders','Buyurtmalar'],['users','Foydalanuvchilar']].map(([k,l])=>`<button type="button" class="${k===a?'on':''}" data-tab="${k}">${l}${k==='orders' ? ordBadge(ordCount()) : ''}</button>`).join('')}</div>`;
 async function admLoad(tab, name, mk){
   admView = tab; $('#admBody').innerHTML = admTabs(tab) + '<p class="sub">Yuklanmoqda…</p>';
+  let authDetails = '';
   try{
     let list;
-    if(FB_CFG){ await fbInit(); list = (await fb.F.getDocs(fb.F.collection(fb.db,name))).docs.map(d=>d.data()); }
+    if(FB_CFG){
+      await fbInit();
+      const currentUser = fb.auth.currentUser;
+      if(!currentUser){ const error = new Error('auth-required'); error.code = 'auth-required'; throw error; }
+      const tokenResult = await currentUser.getIdTokenResult(true);
+      const claims = tokenResult.claims;
+      const provider = claims.firebase && claims.firebase.sign_in_provider || 'nomaʼlum';
+      authDetails = `Email: ${claims.email || currentUser.email || 'nomaʼlum'}; email tasdiqlangan: ${claims.email_verified===true?'ha':'yoʻq'}; provider: ${provider}; Firebase loyiha: ${FB_CFG.projectId}`;
+      list = (await fb.F.getDocs(fb.F.collection(fb.db,name))).docs.map(d=>d.data());
+    }
     else list = name==='orders' ? store.get('mb_orders',[]) : Object.entries(profiles()).map(([email,p])=>({email,...p}));
     $('#admBody').innerHTML = admTabs(tab) + mk(list);
-  }catch(e){ $('#admBody').innerHTML = admTabs(tab) + `<div class="err on">${esc(fbErrMsg(e))}</div>`; }
+  }catch(e){
+    const message = fbErrMsg(e) + (e.code==='permission-denied' && authDetails ? ` (${authDetails})` : '');
+    $('#admBody').innerHTML = admTabs(tab) + `<div class="err on">${esc(message)}</div>`;
+  }
 }
 const itemName = i => String(i.t || '').split(',')[0].trim();
 const ordHTML = list => {
