@@ -55,7 +55,7 @@ Dizayn: oq sarlavha, yashil aksent, yumshoq kartalar va birinchi kirishda chiqad
 
 **Kirish**
 - Kirish oynasi foydalanuvchi akkaunt tugmasini bosgandagina ochiladi. Yangi hisob yaratish uchun oynadagi **Ro'yxatdan o'tish** bo'limini tanlang; ro'yxatdan o'tmagan mehmon katalogni ko'rishi mumkin.
-- "Kirish" tugmasi: Google bilan kirish oynasi. Google orqali ilk kirishda shu Firebase akkauntiga parol o'rnatiladi; keyingi safar email va parol bilan kirish mumkin.
+- "Kirish" tugmasi: Google bilan kirish oynasi. Google orqali ilk kirishda shu Firebase akkauntiga parol o'rnatiladi; keyingi safar email va parol bilan kirish mumkin. Telefon tasdiqlashni hozir bajarish yoki keyinroqqa qoldirish mumkin; tasdiqlanmagan raqamga SMS-parol tiklash ishlamaydi.
 - Ro'yxatdan o'tish ikki bosqichli: ism, familiya, email va 6 raqamli parolni kiriting; telefon raqamini shu yerda yoki xavfsizlik bosqichida kiritib SMS bilan tasdiqlash, yoki keyinroqqa qoldirish mumkin.
 - Telefon raqami bo'lmasa ham akkaunt yaratish mumkin. Buyurtma berish va parolni SMS orqali tiklashdan oldin telefon raqamini profilingizda tasdiqlang.
 - "Parolni unutdingizmi?" orqali akkauntga ulangan telefon raqamiga SMS-kod yuborib parolni tiklash mumkin.

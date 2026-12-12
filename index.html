@@ -2644,7 +2644,7 @@ function renderAuth(step){
     t.textContent = "Telefon raqamni tasdiqlang";
     s.textContent = window.mbPhoneLinkSmsSent
       ? "SMS orqali kelgan 6 xonali kodni kiriting."
-      : "Akkauntingizni himoyalash va SMS orqali parol tiklash uchun telefon raqamingizni tasdiqlang.";
+      : "Telefonni hozir SMS bilan tasdiqlashingiz yoki keyinroqqa qoldirishingiz mumkin. Tasdiqlamasangiz, SMS orqali parol tiklash ishlamaydi.";
     b.innerHTML = `<label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input value="${fmtPhone(user.phone||'')}" readonly></div></label>
       ${window.mbPhoneLinkSmsSent ? '<label class="fld"><span>SMS kodi *</span><input id="phoneLinkCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code"></label>' : ''}
       <div id="authRecaptcha"></div>
@@ -2652,6 +2652,7 @@ function renderAuth(step){
       ${window.mbPhoneLinkSmsSent
         ? '<button class="prim" id="phoneLinkConfirm" type="button">Telefonni tasdiqlash</button>'
         : '<button class="prim" id="phoneLinkSend" type="button">SMS kod yuborish</button>'}
+      <button class="sec" id="phoneLinkSkip" type="button" style="width:100%;margin-top:10px">Tasdiqlashni keyinroq</button>
       <button class="sec" id="phoneLinkSignOut" type="button" style="width:100%;margin-top:10px">Chiqish</button>`;
     if(window.mbPhoneLinkSmsSent) setTimeout(()=>$('#phoneLinkCode')?.focus(),220);
   } else if(step==='recovery'){
@@ -3230,6 +3231,19 @@ $('#authBody').addEventListener('click',e=>{
         authErr(phoneAuthError(error));
       }finally{ if(btn.isConnected) btn.disabled = false; }
     })();
+  }
+  if(e.target.closest('#phoneLinkSkip')){
+    clearPhoneRecaptcha();
+    delete window.mbPhoneLinkVerificationId;
+    window.mbPhoneLinkSmsSent = false;
+    window.mbNeedsPhoneLink = false;
+    fbAuthFlowInProgress = false;
+    if(!user.first || !user.last){
+      authRequired = true;
+      renderAuth('profile');
+      openModal('auth');
+    }else afterAuth("Telefon tasdiqlashni keyinroq qilishingiz mumkin.");
+    return;
   }
   if(e.target.closest('#phoneLinkSignOut')){
     fbAuthFlowInProgress = false;
