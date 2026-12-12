@@ -3,6 +3,6 @@
   "type": "module",
   "dependencies": {
     "@netlify/blobs": "^11.1.13",
-    "firebase-admin": "^14.6.0"
+    "firebase-admin": "^13.5.0"
   }
 }
