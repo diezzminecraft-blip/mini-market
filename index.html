@@ -3025,7 +3025,7 @@ async function saveSellerProduct(){
       ownerUid:uid, ownerEmail:email, cover:false
     });
     if(FB_CFG){ await fb.F.setDoc(fb.F.doc(fb.db,'products',String(id)),fbClean(item)); fbEmpty = false; }
-    P.unshift(item);
+    P = [item, ...P.filter(product=>String(product.id)!==String(item.id))];
     afterProducts();
     renderSellerManager();
     toast("Mahsulot joylandi");
