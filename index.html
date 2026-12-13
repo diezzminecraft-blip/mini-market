@@ -2727,6 +2727,7 @@ function phoneAuthError(e){
   if(code==='auth/captcha-check-failed') return "reCAPTCHA tekshiruvi bajarilmadi. Sahifani yangilab qayta urinib ko'ring.";
   if(code==='auth/credential-already-in-use' || code==='auth/phone-number-already-exists') return PHONE_TAKEN;
   if(code==='auth/requires-recent-login') return "Telefon raqamni o'zgartirish uchun qayta kiring va yana urinib ko'ring.";
+  if(code==='permission-denied') return "Telefon raqam tasdiqlandi, lekin profil Firestore'da saqlanmadi. Firestore Rules sozlamasini tekshiring.";
   return "SMS tasdiqlash amalga oshmadi: " + (code || (e && e.message) || "noma'lum xatolik");
 }
 async function requestPhoneVerification(phone){
@@ -2829,7 +2830,7 @@ async function saveProfile(){
     }catch(e){ return authErr(phoneAuthError(e)); }
     finally{ if(btn && btn.isConnected) btn.disabled = false; }
     try{ await fbSaveProfile(first, last, ph, color); }
-    catch(e){ return authErr(e && (e.code==='phone-taken' || e.code==='permission-denied') ? PHONE_TAKEN : "Saqlab bo'lmadi: " + fbErrMsg(e)); }
+    catch(e){ return authErr(e && e.code==='phone-taken' ? PHONE_TAKEN : "Saqlab bo'lmadi: " + fbErrMsg(e)); }
   } else {
     const all = profiles(), me = user.email.toLowerCase();
     if(ph && Object.entries(all).some(([em,p])=>em!==me && p.phone===ph)) return authErr(PHONE_TAKEN);
@@ -3186,9 +3187,7 @@ $('#authBody').addEventListener('click',e=>{
           openModal('auth');
           return authErr("Bu email oldin ro'yxatdan o'tgan. Kirish bo'limidan foydalaning.");
         }
-        authErr(c==='phone-taken' || c==='permission-denied'
-          ? PHONE_TAKEN
-          : "Saqlab bo'lmadi: "+fbErrMsg(e));
+        authErr(c==='phone-taken' ? PHONE_TAKEN : "Saqlab bo'lmadi: "+fbErrMsg(e));
       }
     })();
   }
@@ -3541,13 +3540,15 @@ async function fbSaveProfile(first, last, phone, favoriteColor){
   const F = fb.F, uref = F.doc(fb.db,'users',u.uid);
   await F.runTransaction(fb.db, async tx => {
     const us = await tx.get(uref), old = us.exists() ? us.data() : {};
+    const oldPhoneRef = old.phone && old.phone !== phone ? F.doc(fb.db,'phones',old.phone) : null;
+    const oldPhoneSnap = oldPhoneRef ? await tx.get(oldPhoneRef) : null;
     let pref = null;
     if(phone){
       pref = F.doc(fb.db,'phones',phone);
       const ps = await tx.get(pref);
       if(ps.exists() && ps.data().uid !== u.uid){ const er = new Error('phone-taken'); er.code = 'phone-taken'; throw er; }
     }
-    if(old.phone && old.phone !== phone) tx.delete(F.doc(fb.db,'phones',old.phone));
+    if(oldPhoneSnap && oldPhoneSnap.exists() && oldPhoneSnap.data().uid === u.uid) tx.delete(oldPhoneRef);
     const profile = {name:first+' '+last, first, last, favoriteColor, email:u.email, at:old.at || Date.now(), updatedAt:Date.now()};
     if(phone){ tx.set(pref, {uid:u.uid, updatedAt:Date.now()}); profile.phone = phone; }
     else if(old.phone) profile.phone = F.deleteField();
