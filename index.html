@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<script>try{ if(localStorage.getItem('mb_welcomed')) document.documentElement.classList.add('wl-seen'); localStorage.removeItem('mb_theme'); }catch(e){}</script>
+<script>try{ if(localStorage.getItem('mb_welcomed')) document.documentElement.classList.add('wl-seen'); var _s=localStorage.getItem('mb_session'); if(!_s||_s==='null'||!JSON.parse(_s)) document.documentElement.classList.add('auth-gate'); localStorage.removeItem('mb_theme'); }catch(e){ document.documentElement.classList.add('auth-gate'); }</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mini Market — Katalog</title>
@@ -250,8 +250,16 @@ footer{background:#0F1C16;color:#9FB0A7;padding:44px 0 30px;font-size:14px}
 
 /* ---------- auth / admin ---------- */
 .modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:16px;background:rgba(10,20,15,.58);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s}
-#auth.required{z-index:10000}
+#auth.required{
+  z-index:10000;
+  background:radial-gradient(circle at 18% 15%,rgba(16,185,129,.22),transparent 45%),
+             radial-gradient(circle at 85% 85%,rgba(255,176,32,.14),transparent 45%),
+             linear-gradient(145deg,#0A251B 0%,#0E3527 55%,#091F17 100%);
+  backdrop-filter:none;
+}
 #auth.required .mclose{display:none}
+html.auth-gate{overflow:hidden}
+html.auth-gate #welcome{display:none!important}
 .modal.on{opacity:1;pointer-events:auto}
 .mcard{position:relative;width:min(420px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;padding:34px 30px 28px;box-shadow:0 40px 80px rgba(0,0,0,.35);transform:translateY(16px) scale(.97);transition:.25s}
 .modal.on .mcard{transform:none}
@@ -280,475 +288,413 @@ footer{background:#0F1C16;color:#9FB0A7;padding:44px 0 30px;font-size:14px}
 .sec{height:46px;padding:0 18px;border-radius:13px;background:var(--bg);font-weight:700;font-size:14px;transition:.15s}
 .sec:hover{background:#E3E9E6}
 .err{color:var(--red);font-size:13px;margin:-4px 0 12px;font-weight:600;display:none}
-/* ---------- login modal reference ---------- */
-#auth .mcard{
-  width:min(552px,calc(100vw - 24px));
-  max-height:calc(100vh - 32px);
-  border-radius:26px;
-  padding:38px 32px 24px;
-  background:#fff;
-  border:0;
-  box-shadow:0 22px 70px rgba(17,24,39,.28);
-  overflow-y:auto;
-}
-#auth .mclose{
-  width:38px;height:38px;
-  right:17px;top:17px;
-  border-radius:50%;
-  background:#F4F6F8;
-  color:#1F2937;
-  box-shadow:none;
-}
-#auth .mlogo{
-  width:54px;height:54px;
-  margin:0 auto 12px;
-  border-radius:50%;
-  background:#EAF0FF;
-  color:#2864F0;
-  border:0;
-  box-shadow:none;
-  transform:none;
-}
-#auth .mlogo .ic{width:30px;height:30px;stroke-width:2.2}
-#auth h3{font-size:29px;line-height:1.15;letter-spacing:-1px;color:#202A3A;margin:0}
-#auth .sub{max-width:470px;margin:8px auto 16px;font-size:17px;line-height:1.5;color:#718096}
-#auth #authBody{width:100%}
-#auth .gbtn{
-  height:58px;
-  border:0;
-  border-radius:11px;
-  background:#252D38;
-  color:#fff;
-  font-size:17px;
-  box-shadow:none;
-}
-#auth .gbtn:hover{background:#1D2430;border:0}
-#auth .gbtn svg{width:21px;height:21px}
-#auth .auth-separator{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin:18px 0;
-  color:#6F7B8D;
-  font-size:15px;
-  white-space:nowrap;
-}
-#auth .auth-separator::before,#auth .auth-separator::after{
-  content:"";
-  height:1px;
-  background:#E2E6EC;
-  flex:1;
-}
-#auth .auth-tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  border:0;
-  border-bottom:1px solid #E5E9EF;
-  margin:0 0 18px;
-  background:#fff;
-  box-shadow:none;
-  border-radius:0;
-  overflow:visible;
-  height:52px;
-}
-#auth .auth-tabs button{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  height:52px;
-  color:#69758A;
-  font-size:16px;
-  font-weight:700;
-  border-bottom:3px solid transparent;
-  background:#fff;
-  border-radius:0;
-  box-shadow:none;
-}
-#auth .auth-tabs button.on{
-  color:#2864F0;
-  border-bottom-color:#2864F0;
-  background:#fff;
-  border-radius:0;
-  box-shadow:none;
-  transform:none;
-}
-#auth .auth-tabs svg{width:20px;height:20px}
-#auth .fld{
-  margin:0 0 12px;
-  position:relative;
-}
-#auth .fld>span{
-  color:#39465A;
-  font-size:16px;
-  margin-bottom:7px;
-}
-#auth .fld input,
-#auth .phone{
-  height:58px;
-  border:2px solid #DDE3EA;
-  border-radius:12px;
-  background:#fff;
-  box-shadow:none;
-  font-size:16px;
-}
-#auth .fld input{padding:0 17px}
-#auth .fld input::placeholder{color:#99A1AF}
-#auth .fld input:focus,
-#auth .phone:focus-within{
-  border-color:#AAB8CA;
-  box-shadow:none;
-}
-#auth .password-wrap{position:relative}
-#auth .password-wrap input{width:100%;padding-right:54px}
-#auth .password-toggle{
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  width:34px;height:34px;
-  display:grid;place-items:center;
-  color:#98A5B7;
-}
-#auth .password-toggle svg{width:20px;height:20px}
-#auth .auth-options{
-  display:flex;
-  justify-content:flex-end;
-  margin:-2px 0 8px;
-}
-#auth .auth-options button{
-  color:#2864F0;
-  font-size:14px;
-  font-weight:700;
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
-#auth .auth-lang{
-  position:absolute;
-  left:18px;
-  top:18px;
-  height:36px;
-  min-width:92px;
-  border:1px solid #E2E6EC;
-  border-radius:10px;
-  background:#F8FAFC;
-  color:#39465A;
-  font-size:13px;
-  font-weight:800;
-  text-align:center;
-  outline:none;
-  cursor:pointer;
-}
-#auth .auth-mode{
-  display:flex;
-  width:max-content;
-  max-width:100%;
-  margin:0 auto 16px;
-  padding:4px;
-  border-radius:12px;
-  background:#F1F4F8;
-}
-#auth .auth-mode button{
-  height:38px;
-  padding:0 16px;
-  border-radius:9px;
-  color:#69758A;
-  font-size:14px;
-  font-weight:800;
-}
-#auth .auth-mode button.on{
-  background:#fff;
-  color:#2864F0;
-  box-shadow:0 2px 8px rgba(31,41,55,.09);
-}
-#auth .prim,
-#auth #demoGoPrimary{
-  height:58px;
-  border:0;
-  border-radius:999px;
-  background:linear-gradient(90deg,#2864F0 0%,#A74AF4 100%);
-  color:#fff;
-  font-size:18px;
-  font-weight:800;
-  box-shadow:none;
-  margin-top:12px;
-}
-#auth .prim:hover,
-#auth #demoGoPrimary:hover{
-  background:linear-gradient(90deg,#2459D8 0%,#9639DF 100%);
-  transform:none;
-  box-shadow:none;
-}
-#auth .note{display:none}
-#auth .err{margin:8px 0 0}
-#auth .auth-steps{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:8px;
-  margin:-4px 0 16px;
-}
-#auth .auth-steps span{
-  height:34px;
-  border-radius:10px;
-  background:#F1F4F8;
-  color:#7A8698;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:13px;
-  font-weight:800;
-}
-#auth .auth-steps span.on{
-  background:#EAF0FF;
-  color:#2864F0;
-}
-#auth .security-options{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:8px;
-  margin:0 0 14px;
-}
-#auth .security-options button{
-  height:44px;
-  border:2px solid #DDE3EA;
-  border-radius:12px;
-  background:#fff;
-  font-size:12px;
-  font-weight:800;
-  color:#39465A;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-}
-#auth .security-options button.on{
-  border-color:#2864F0;
-  background:#EDF3FF;
-  color:#2864F0;
-}
-@media(max-width:620px){
-  #auth .mcard{
-    width:calc(100vw - 24px);
-    max-height:calc(100vh - 24px);
-    padding:34px 18px 20px;
-  }
-  #auth .mlogo{margin-bottom:10px}
-  #auth h3{font-size:22px}
-  #auth .sub{font-size:14px;margin:6px auto 12px}
-  #auth .gbtn,#auth .fld input,#auth .phone,#auth .prim{height:52px}
-  #auth .auth-separator{margin:14px 0;font-size:13px}
-  #auth .auth-tabs,#auth .auth-tabs button{height:46px}
-  #auth .auth-tabs button{font-size:14px}
-  #auth .fld>span{font-size:14px}
-}
-/* ---------- refreshed sign-in and registration ---------- */
+/* ---------- redesigned asymmetric bento auth modal ---------- */
 #auth.modal{
-  padding:18px;
-  background:rgba(9,24,17,.68);
-  backdrop-filter:blur(8px);
+  padding:16px;
+  background:rgba(11,28,21,.68);
+  backdrop-filter:blur(10px);
 }
 #auth .mcard{
-  width:min(488px,calc(100vw - 28px));
-  max-height:calc(100vh - 36px);
-  padding:42px 34px 30px;
-  border:1px solid rgba(14,159,110,.12);
-  border-radius:28px;
-  background:linear-gradient(180deg,#fff 0%,#FCFEFD 100%);
-  box-shadow:0 32px 90px rgba(5,35,23,.32),0 4px 14px rgba(19,32,26,.08);
+  width:min(940px,calc(100vw - 24px));
+  max-height:calc(100vh - 28px);
+  padding:0;
+  border-radius:30px;
+  background:#fff;
+  border:1px solid rgba(14,159,110,.14);
+  box-shadow:0 34px 90px rgba(7,26,18,.34),0 4px 16px rgba(19,32,26,.08);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1.18fr .82fr;
+}
+#auth .auth-main{
+  padding:26px 34px 30px;
+  overflow-y:auto;
+  max-height:calc(100vh - 28px);
   scrollbar-width:thin;
   scrollbar-color:#C8E6D7 transparent;
+  display:flex;
+  flex-direction:column;
 }
-#auth .mcard::before{
-  content:"";
-  position:absolute;
-  top:0;left:0;right:0;
-  height:5px;
-  background:linear-gradient(90deg,#0A7A55,#16B981,#B5E8CE);
+#auth .auth-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:20px;
+}
+#auth .auth-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:-.4px;
+  color:var(--ink);
+}
+#auth .auth-brand i{
+  width:32px;height:32px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#12B981,#0A7A55);
+  color:#fff;
+  display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(14,159,110,.28);
+}
+#auth .auth-brand i .ic{width:17px;height:17px;stroke-width:2.1}
+#auth .auth-brand em{font-style:normal;color:var(--g)}
+#auth .auth-top-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+#auth .auth-lang{
+  height:34px;min-width:86px;
+  padding:0 8px;
+  border:1px solid #DDE7E1;
+  border-radius:10px;
+  background:#F6FAF7;
+  color:#415349;
+  font-size:12px;font-weight:800;
+  outline:none;cursor:pointer;
 }
 #auth .mclose{
-  width:38px;height:38px;
-  right:16px;top:16px;
-  border-radius:12px;
-  background:#F1F6F3;
-  color:#53645A;
+  position:static;
+  width:34px;height:34px;
+  border-radius:10px;
+  background:#F2F6F3;
+  color:#4E5F55;
   transition:background .15s,color .15s,transform .15s;
 }
-#auth .mclose:hover{background:#E4F3EA;color:var(--g2);transform:rotate(5deg)}
-#auth .mlogo{
-  width:58px;height:58px;
-  margin:0 auto 15px;
-  border-radius:19px;
-  background:linear-gradient(145deg,#E7F8EF,#D4F1E1);
+#auth .mclose:hover{background:#E3F2EA;color:var(--g2);transform:rotate(90deg)}
+#auth .auth-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  align-self:flex-start;
+  padding:5px 11px;
+  border-radius:999px;
+  background:#EAF8F1;
   color:var(--g2);
-  box-shadow:inset 0 0 0 1px rgba(14,159,110,.08);
-  transform:rotate(-5deg);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  margin-bottom:10px;
 }
-#auth .mlogo .ic{width:28px;height:28px;stroke-width:2}
+#auth .auth-badge:empty{display:none}
 #auth h3{
+  text-align:left;
+  font-size:28px;
+  line-height:1.15;
+  letter-spacing:-.9px;
   color:var(--ink);
-  font-size:26px;
-  line-height:1.2;
-  letter-spacing:-.8px;
+  margin:0;
 }
 #auth .sub{
-  max-width:390px;
-  margin:8px auto 22px;
+  text-align:left;
+  max-width:none;
+  margin:7px 0 20px;
   color:var(--mut);
   font-size:14px;
   line-height:1.55;
 }
-#auth .auth-lang{
-  left:18px;top:17px;
-  height:34px;min-width:88px;
-  padding:0 8px;
-  border:1px solid #E1EBE5;
-  border-radius:10px;
-  background:#F8FBF9;
-  color:#52645A;
-  font-size:12px;
+#auth #authBody{width:100%;display:flex;flex-direction:column}
+#auth .auth-choice-list{display:grid;gap:10px;margin-bottom:14px}
+#auth .auth-choice{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:15px 16px;
+  border-radius:16px;
+  text-align:left;
+  transition:transform .16s,box-shadow .16s,border-color .16s,background .16s;
 }
+#auth .auth-choice.primary{
+  background:linear-gradient(120deg,#0E9F6E 0%,#097651 100%);
+  color:#fff;
+  box-shadow:0 10px 22px rgba(14,159,110,.24);
+}
+#auth .auth-choice.primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(14,159,110,.32)}
+#auth .auth-choice.secondary{
+  background:#F7FAF8;
+  color:var(--ink);
+  border:1.5px solid #DCE7E0;
+}
+#auth .auth-choice.secondary:hover{border-color:var(--g);background:#F0FAF5;transform:translateY(-1px)}
+#auth .auth-choice .ac-ic{
+  width:42px;height:42px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  flex:none;
+}
+#auth .auth-choice.primary .ac-ic{background:rgba(255,255,255,.18);color:#fff}
+#auth .auth-choice.secondary .ac-ic{background:#E3F5EB;color:var(--g2)}
+#auth .auth-choice .ac-txt{flex:1;min-width:0}
+#auth .auth-choice b{display:block;font-size:15px;font-weight:800}
+#auth .auth-choice small{display:block;font-size:12.5px;opacity:.82;margin-top:2px}
+#auth .auth-choice .ac-arr{width:18px;height:18px;opacity:.75;flex:none}
 #auth .gbtn{
-  height:52px;
-  border:1.5px solid #DDE8E1;
+  height:48px;
+  border:1.5px solid #DCE6DF;
   border-radius:14px;
   background:#fff;
-  color:#26382E;
+  color:#203028;
   font-size:14px;
+  font-weight:700;
   box-shadow:0 2px 6px rgba(19,32,26,.03);
 }
-#auth .gbtn:hover{
-  border-color:#A9D7BC;
-  background:#F8FCF9;
-  box-shadow:0 4px 12px rgba(14,159,110,.08);
-}
+#auth .gbtn:hover{border-color:#9DD4B6;background:#F7FCF9;box-shadow:0 4px 12px rgba(14,159,110,.09)}
+#auth .gbtn svg{width:19px;height:19px}
 #auth .auth-separator{
-  gap:12px;
-  margin:18px 0;
-  color:#87948C;
-  font-size:12px;
+  display:flex;align-items:center;gap:12px;
+  margin:14px 0;
+  color:#86948C;font-size:12px;font-weight:700;
+  white-space:nowrap;
 }
-#auth .auth-separator::before,#auth .auth-separator::after{background:#E7EDE9}
-#auth .auth-mode{
-  width:100%;
-  margin:0 0 20px;
-  padding:4px;
-  border:1px solid #E7EEEA;
-  border-radius:13px;
-  background:#F4F8F5;
+#auth .auth-separator::before,#auth .auth-separator::after{content:"";height:1px;background:#E6ECE8;flex:1}
+#auth .auth-info-links{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin-top:14px;padding-top:12px;border-top:1px solid #EDF2EE;
 }
-#auth .auth-mode button{
-  flex:1;
-  height:40px;
-  border-radius:9px;
-  color:#718078;
+#auth .auth-link{
+  font-size:13px;font-weight:700;color:var(--g2);
+  display:inline-flex;align-items:center;gap:5px;
+  transition:color .15s;
+}
+#auth .auth-link:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#auth .auth-footer-links{
+  margin-top:14px;
+  text-align:center;
   font-size:13px;
-  transition:background .15s,color .15s,box-shadow .15s;
+  color:var(--mut);
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
 }
-#auth .auth-mode button.on{
-  background:#fff;
-  color:var(--g2);
-  box-shadow:0 2px 7px rgba(19,32,26,.09);
-}
-#auth .fld{margin:0 0 14px}
+#auth .fld{margin:0 0 13px;position:relative}
 #auth .fld>span{
-  margin-bottom:7px;
-  color:#34443B;
-  font-size:13px;
-  font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:6px;color:#2E3E35;font-size:13px;font-weight:700;
 }
+#auth .fld-hint{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.4}
+#auth .fld-hint.ok{color:var(--g2);font-weight:700}
+#auth .fld-hint.bad{color:var(--red);font-weight:600}
 #auth .fld input,#auth .fld select,#auth .phone{
-  height:50px;
+  height:48px;
   border:1.5px solid #DCE7E0;
-  border-radius:12px;
-  background:#fff;
+  border-radius:13px;
+  background:#F8FBF9;
   color:var(--ink);
-  font-size:14px;
+  font-size:14.5px;
   transition:border-color .15s,box-shadow .15s,background .15s;
 }
 #auth .fld input{padding:0 14px}
-#auth .fld input::placeholder{color:#A0ADA5}
+#auth .fld input::placeholder{color:#9BA9A1}
 #auth .fld input:focus,#auth .fld select:focus,#auth .phone:focus-within{
-  border-color:#36A878;
-  background:#FCFFFD;
-  box-shadow:0 0 0 3px rgba(14,159,110,.11);
+  border-color:var(--g);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(14,159,110,.12);
 }
 #auth .phone{overflow:hidden}
-#auth .phone b{
-  padding:0 12px;
-  background:#F2F7F4;
-  color:#53645A;
-  font-size:14px;
-}
+#auth .phone b{padding:0 12px;background:#ECF3EE;color:#47594E;font-size:14px}
 #auth .phone input{height:100%;border:0;box-shadow:none;background:transparent}
-#auth .password-wrap input{padding-right:52px}
-#auth .password-toggle{color:#87968D}
-#auth .password-toggle:hover{color:var(--g2)}
-#auth .auth-options{margin:0 0 8px}
-#auth .auth-options button{
-  color:var(--g2);
-  font-size:13px;
-  text-decoration:none;
+#auth .password-wrap{position:relative;display:flex;align-items:center;gap:8px}
+#auth .password-wrap input{flex:1;min-width:0}
+#auth .password-toggle{
+  position:static;transform:none;
+  height:48px;padding:0 13px;width:auto;
+  border:1.5px solid #DCE7E0;
+  border-radius:13px;
+  background:#fff;
+  color:#3B4D43;
+  font-size:12.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;
+  white-space:nowrap;flex:none;
+  transition:border-color .15s,color .15s,background .15s;
 }
+#auth .password-toggle:hover{border-color:var(--g);color:var(--g2);background:#F3FAF6}
+#auth .password-toggle svg{width:16px;height:16px}
+#auth .pw-meter{margin-top:8px}
+#auth .pw-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:5px}
+#auth .pw-bars i{height:5px;border-radius:99px;background:#E4ECE7;transition:background .2s}
+#auth .pw-meter[data-lvl="1"] .pw-bars i:nth-child(1){background:#EF4437}
+#auth .pw-meter[data-lvl="2"] .pw-bars i:nth-child(-n+2){background:#F59E0B}
+#auth .pw-meter[data-lvl="3"] .pw-bars i:nth-child(-n+3){background:#10B981}
+#auth .pw-meter[data-lvl="4"] .pw-bars i{background:#059669}
+#auth .pw-label{font-size:12px;font-weight:700;color:var(--mut)}
+#auth .pw-meter[data-lvl="1"] .pw-label{color:#DC2626}
+#auth .pw-meter[data-lvl="2"] .pw-label{color:#D97706}
+#auth .pw-meter[data-lvl="3"] .pw-label,
+#auth .pw-meter[data-lvl="4"] .pw-label{color:#059669}
+#auth .pw-suggest{
+  width:100%;height:42px;
+  border:1.5px dashed #9ED5B7;
+  border-radius:12px;
+  background:#F4FBF7;
+  color:var(--g2);
+  font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-bottom:12px;
+  transition:background .15s,border-color .15s;
+}
+#auth .pw-suggest:hover{background:#E6F6ED;border-color:var(--g)}
+#auth .pw-suggest .ic{width:16px;height:16px}
+#auth .auth-notice{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:11px 13px;
+  border-radius:13px;
+  background:#FFF8E6;
+  border:1px solid #FDE4A6;
+  color:#7A5100;
+  font-size:12.5px;
+  line-height:1.45;
+  margin-bottom:14px;
+}
+#auth .auth-notice .ic{width:18px;height:18px;flex:none;margin-top:1px;color:#D97706}
+#auth .auth-options{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+#auth .auth-options button{color:var(--g2);font-size:13px;font-weight:700}
 #auth .auth-options button:hover{text-decoration:underline;text-underline-offset:3px}
 #auth .prim,#auth #demoGoPrimary{
-  height:52px;
-  margin-top:6px;
-  border-radius:13px;
+  height:50px;margin-top:4px;
+  border-radius:14px;
   background:linear-gradient(110deg,#0E9F6E,#087A53);
-  color:#fff;
-  font-size:15px;
-  box-shadow:0 8px 18px rgba(14,159,110,.2);
+  color:#fff;font-size:15px;font-weight:800;
+  box-shadow:0 8px 18px rgba(14,159,110,.22);
   transition:transform .15s,box-shadow .15s,background .15s;
 }
 #auth .prim:hover,#auth #demoGoPrimary:hover{
   background:linear-gradient(110deg,#0C9064,#076B49);
   transform:translateY(-1px);
-  box-shadow:0 10px 22px rgba(14,159,110,.27);
+  box-shadow:0 11px 24px rgba(14,159,110,.28);
 }
-#auth .auth-steps{gap:8px;margin:0 0 16px}
+#auth .auth-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 16px}
 #auth .auth-steps span{
-  height:34px;
-  border:1px solid #E6EEEA;
-  border-radius:10px;
-  background:#F6F9F7;
-  color:#76847B;
-  font-size:12px;
+  height:34px;border:1px solid #E5EDE8;border-radius:10px;
+  background:#F6F9F7;color:#78867E;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;
 }
-#auth .auth-steps span.on{
-  border-color:#CDE9D8;
-  background:#EAF7EF;
+#auth .auth-steps span.on{border-color:#BCE5CD;background:#EAF8F0;color:var(--g2)}
+#auth .color-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+#auth .color-chip{
+  height:34px;padding:0 12px;border-radius:999px;
+  border:1.5px solid #DCE7E0;background:#fff;
+  font-size:12.5px;font-weight:700;color:#394B41;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:.15s;
+}
+#auth .color-chip i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+#auth .color-chip.on{border-color:var(--g);background:#EAF8F0;color:var(--g2)}
+#auth .sec-q-box{
+  background:#F6FAF8;
+  border:1px solid #DFECE4;
+  border-radius:16px;
+  padding:13px 14px 4px;
+  margin-bottom:13px;
+}
+#auth .sec-q-title{
+  font-size:12.5px;
+  font-weight:800;
   color:var(--g2);
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
 }
-#auth .security-options button{
-  border:1.5px solid #DCE7E0;
-  color:#43534A;
+#auth .sec-q-box .fld{margin-bottom:10px}
+#auth .sec-q-box .fld>span{font-size:12.5px;margin-bottom:5px}
+#auth .sec-q-box .fld input{height:42px;background:#fff;font-size:13.5px}
+#auth .auth-info-card{
+  background:#F6FAF8;
+  border:1px solid #E1ECE5;
+  border-radius:16px;
+  padding:16px;
+  display:grid;gap:12px;
+  margin-bottom:16px;
 }
-#auth .security-options button.on{
-  border-color:#8AC9A7;
-  background:#EAF7EF;
-  color:var(--g2);
+#auth .auth-info-item{display:flex;gap:11px;align-items:flex-start}
+#auth .auth-info-item b{display:block;font-size:13.5px;color:var(--ink)}
+#auth .auth-info-item small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.45}
+#auth .auth-info-num{
+  width:26px;height:26px;border-radius:8px;
+  background:#DCF3E6;color:var(--g2);
+  font-size:12px;font-weight:800;
+  display:grid;place-items:center;flex:none;
 }
-#auth .err{font-size:12.5px}
-@media(max-width:620px){
-  #auth.modal{padding:12px}
+#auth .note{display:none}
+#auth .err{margin:6px 0 8px;font-size:12.5px}
+
+/* Right Showcase Aside — completely distinct from dark green grid */
+#auth .auth-aside{
+  position:relative;
+  padding:28px 26px;
+  background:radial-gradient(circle at 88% 12%,rgba(255,193,71,.24),transparent 46%),
+             radial-gradient(circle at 12% 88%,rgba(14,159,110,.18),transparent 52%),
+             linear-gradient(155deg,#EEFBF4 0%,#E2F6EC 54%,#FFF7E4 100%);
+  border-left:1px solid #E2EEE7;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  color:var(--ink);
+}
+#auth .aside-pill{
+  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  padding:6px 12px;border-radius:999px;
+  background:#fff;border:1px solid #D4E8DC;
+  font-size:11.5px;font-weight:800;color:var(--g2);
+  box-shadow:0 2px 8px rgba(14,159,110,.08);
+}
+#auth .aside-pill i{width:7px;height:7px;border-radius:50%;background:var(--g)}
+#auth .aside-head h4{
+  font-size:23px;line-height:1.18;letter-spacing:-.7px;font-weight:800;
+  margin:14px 0 8px;color:#0F241B;
+}
+#auth .aside-head h4 span{color:var(--g)}
+#auth .aside-head p{font-size:13px;line-height:1.5;color:#4B6156}
+#auth .aside-bento{display:grid;gap:10px}
+#auth .bento-hero{
+  background:#fff;border:1px solid #DCEBE2;border-radius:18px;
+  padding:15px 16px;
+  display:flex;align-items:center;gap:13px;
+  box-shadow:0 8px 20px rgba(14,72,49,.06);
+}
+#auth .bento-ic{
+  width:46px;height:46px;border-radius:14px;
+  background:linear-gradient(135deg,#0E9F6E,#14B881);
+  color:#fff;display:grid;place-items:center;flex:none;
+}
+#auth .bento-ic .ic{width:22px;height:22px}
+#auth .bento-hero b{display:block;font-size:14px;font-weight:800;color:#11261D}
+#auth .bento-hero small{display:block;font-size:12px;color:#5D7267;margin-top:2px;line-height:1.4}
+#auth .bento-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#auth .bento-stat{
+  background:rgba(255,255,255,.86);
+  border:1px solid #DCEBE2;border-radius:16px;
+  padding:13px 14px;
+}
+#auth .bento-stat b{display:block;font-size:19px;font-weight:800;letter-spacing:-.5px;color:#0A7A55}
+#auth .bento-stat small{display:block;font-size:11.5px;color:#556B5F;margin-top:2px;font-weight:600}
+#auth .aside-checks{display:grid;gap:8px;list-style:none}
+#auth .aside-checks li{
+  display:flex;align-items:center;gap:9px;
+  font-size:12.5px;font-weight:700;color:#274034;
+}
+#auth .aside-checks span{
+  width:20px;height:20px;border-radius:50%;
+  background:#0E9F6E;color:#fff;
+  display:grid;place-items:center;flex:none;
+}
+#auth .aside-checks svg{width:12px;height:12px;stroke-width:2.8}
+
+@media(max-width:820px){
   #auth .mcard{
-    width:calc(100vw - 24px);
-    max-height:calc(100vh - 24px);
-    padding:48px 20px 22px;
-    border-radius:23px;
+    width:min(500px,calc(100vw - 20px));
+    grid-template-columns:1fr;
+    border-radius:24px;
   }
-  #auth .auth-lang{left:14px;top:13px}
-  #auth .mclose{right:13px;top:13px}
-  #auth .mlogo{width:52px;height:52px;margin-bottom:12px;border-radius:17px}
+  #auth .auth-aside{display:none}
+  #auth .auth-main{padding:20px 20px 22px}
   #auth h3{font-size:23px}
-  #auth .sub{font-size:13px;margin:7px auto 18px}
-  #auth .gbtn,#auth .fld input,#auth .fld select,#auth .phone,#auth .prim{height:48px}
-  #auth .auth-mode{margin-bottom:16px}
-  #auth .auth-mode button{height:38px;font-size:12px}
-  #auth .auth-separator{margin:15px 0}
-  #auth .fld>span{font-size:12.5px}
-  #auth .security-options{gap:5px}
-  #auth .security-options button{height:40px;font-size:11px}
+  #auth .sub{font-size:13.5px;margin-bottom:16px}
+}
+@media(max-width:480px){
+  #auth.modal{padding:10px}
+  #auth .mcard{width:calc(100vw - 20px);max-height:calc(100vh - 20px);border-radius:22px}
+  #auth .auth-main{padding:16px 16px 20px}
+  #auth .password-toggle{padding:0 10px;font-size:12px}
 }
 .err.on{display:block}
 .umenu{position:fixed;top:84px;right:max(20px,calc((100vw - 1320px)/2 + 20px));width:300px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(10,20,15,.28);z-index:120;padding:18px;display:none;animation:fade .15s}
@@ -1672,7 +1618,7 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
   var w=document.getElementById('welcome'); if(!w) return;
   var root=document.documentElement, closed=false;
   // faqat birinchi kirishda ko'rsatiladi (brauzerda eslab qolinadi)
-  try{ if(localStorage.getItem('mb_welcomed')){ w.parentNode.removeChild(w); return; } }catch(e){}
+  try{ if(localStorage.getItem('mb_welcomed') || document.documentElement.classList.contains('auth-gate')){ w.parentNode.removeChild(w); return; } }catch(e){}
   root.classList.add('wl-lock');
   function close(){
     if(closed) return; closed=true;
@@ -1810,10 +1756,47 @@ footer{background:radial-gradient(800px 320px at 85% 0,rgba(16,185,129,.22),tran
   <div class="dfoot" id="dfoot"></div>
 </aside>
 <div class="modal" id="auth"><div class="mcard">
-  <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="mlogo"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c.7-4 3.2-6 7-6s6.3 2 7 6"/></svg></div>
-  <h3 id="authT">Kirish</h3><p class="sub" id="authS"></p>
-  <div id="authBody"></div>
+  <div class="auth-main">
+    <div class="auth-top">
+      <div class="auth-brand"><i><svg class="ic" viewBox="0 0 36 32"><path d="M6 1h24l4 9.5a4.5 4.5 0 0 1-8 2.7 4.5 4.5 0 0 1-8 0 4.5 4.5 0 0 1-8 0A4.5 4.5 0 0 1 2 10.5z"/><path d="M5 17.5a7 7 0 0 0 4-1.2 6 6 0 0 0 9 0 6 6 0 0 0 9 0 7 7 0 0 0 4 1.2V28a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><rect x="12" y="22" width="12" height="5" rx="1.5" fill="#fff"/></svg></i><span>Mini <em>Market</em></span></div>
+      <div class="auth-top-r">
+        <select class="auth-lang" id="authLang" aria-label="Sayt tili">
+          <option value="uz">UZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <span class="auth-badge" id="authBadge"></span>
+    <h3 id="authT">Kirish</h3>
+    <p class="sub" id="authS"></p>
+    <div id="authBody"></div>
+  </div>
+  <aside class="auth-aside" aria-hidden="true">
+    <div>
+      <span class="aside-pill"><i></i>O'zbekiston onlayn bozori</span>
+      <div class="aside-head">
+        <h4>Tez xarid. <span>Ishonchli</span> bozor.</h4>
+        <p>Shaxsiy hisobingiz bilan buyurtmalarni kuzating, sevimlilarni saqlang va o'z mahsulotlaringizni soting.</p>
+      </div>
+    </div>
+    <div class="aside-bento">
+      <div class="bento-hero">
+        <div class="bento-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><b>Xavfsiz hisob va Market AI</b><small>Mahsulotlar tekshiruvi, aqlli tavsiya va bir bosishda buyurtma</small></div>
+      </div>
+      <div class="bento-row">
+        <div class="bento-stat"><b>14 hudud</b><small>Topshirish punktlari</small></div>
+        <div class="bento-stat"><b>0% ustama</b><small>12 oygacha bo'lib to'lash</small></div>
+      </div>
+    </div>
+    <ul class="aside-checks">
+      <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Email shart emas — username bilan ham kirish</li>
+      <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Buyurtma holatini jonli kuzatish</li>
+      <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>O'z e'loningizni bepul joylashtirish</li>
+    </ul>
+  </aside>
 </div></div>
 <div class="modal" id="pickup"><div class="mcard wide pk">
   <button class="x mclose" aria-label="Yopish"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -2541,18 +2524,144 @@ const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=
 const saveSession = u => store.set('mb_session',u);
 const isAdminEmail = email => ADMIN_EMAILS.some(e=>e.toLowerCase()===String(email||'').toLowerCase());
 const isAdmin = () => !!user && isAdminEmail(user.email) && (!FB_CFG || user.authProvider==='google.com');
-const ownsProduct = x => !!x && !!user && (FB_CFG
+const ownsProduct = x => !!x && !!user && (FB_CFG && user.authProvider!=='security-questions'
   ? !!user.uid && x.ownerUid === user.uid
-  : String(x.ownerEmail||'').toLowerCase() === user.email.toLowerCase());
-const productOwner = x => x.ownerEmail || 'Admin';
+  : ((!!user.uid && x.ownerUid === user.uid) || String(x.ownerEmail||'').toLowerCase() === user.email.toLowerCase()));
+const hasFbSession = () => !!(FB_CFG && fb.auth && fb.auth.currentUser && (!user || !user.uid || fb.auth.currentUser.uid === user.uid));
+const USER_EMAIL_DOMAIN = '@username.minimarket.uz';
+const displayIdentity = em => {
+  const s = String(em || '').trim();
+  return s.toLowerCase().endsWith(USER_EMAIL_DOMAIN) ? '@' + s.slice(0, -USER_EMAIL_DOMAIN.length) : s;
+};
+const resolveAuthIdentity = raw => {
+  let v = String(raw || '').trim();
+  if(!v) return {valid:false, error:"Username yoki email kiriting"};
+  if(v.startsWith('@') && !v.slice(1).includes('@')) v = v.slice(1).trim();
+  if(v.includes('@')){
+    const em = v.toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return {valid:false, error:"To'g'ri email manzil kiriting"};
+    return {valid:true, isEmail:true, email:em, username:em.split('@')[0]};
+  }
+  const u = v.toLowerCase();
+  if(!/^[a-z0-9._]{3,20}$/.test(u)) return {valid:false, error:"Username 3-20 belgi (lotin harflari, raqam, _ va nuqta) bo'lsin"};
+  return {valid:true, isEmail:false, username:u, email:u + USER_EMAIL_DOMAIN};
+};
+const passwordStrength = pw => {
+  const s = String(pw || '');
+  if(!s) return {level:0, label:'', ok:false};
+  const hasLower = /[a-z]/.test(s), hasUpper = /[A-Z]/.test(s), hasDigit = /\d/.test(s), hasSym = /[^A-Za-z0-9]/.test(s);
+  const ok = s.length >= 7 && hasLower && hasUpper && hasDigit;
+  let score = 0;
+  if(s.length >= 7) score++;
+  if(hasLower && hasUpper) score++;
+  if(hasDigit) score++;
+  if((s.length >= 11 && ok) || (ok && hasSym)) score++;
+  const level = Math.max(1, Math.min(4, score));
+  const labels = {1:'Zaif', 2:"O'rtacha", 3:'Kuchli', 4:'Juda kuchli'};
+  return {level, label:labels[level], ok};
+};
+const makeStrongPassword = () => {
+  const lower = 'abcdefghijkmnopqrstuvwxyz', upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ', nums = '23456789', syms = '!@#$%*?';
+  const all = lower + upper + nums + syms;
+  const pick = src => src[Math.floor(Math.random() * src.length)];
+  const chars = [pick(lower), pick(upper), pick(nums), pick(syms)];
+  for(let i = 0; i < 8; i++) chars.push(pick(all));
+  for(let i = chars.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join('');
+};
+const SECURITY_QUESTIONS = [
+  { key:'q1', label:"1. Sevimli rangingiz nima?", ph:"Masalan: yashil" },
+  { key:'q2', label:"2. Bolalikdagi eng yaqin do'stingiz ismi?", ph:"Masalan: Ali" },
+  { key:'q3', label:"3. Sevimli taomingiz nima?", ph:"Masalan: osh" },
+  { key:'q4', label:"4. Tug'ilgan shahringiz yoki tumaningiz?", ph:"Masalan: Toshkent" }
+];
+const normalizeAnswer = s => String(s || '').trim().toLowerCase();
+const encodeSecurityAnswers = ans => {
+  const out = {};
+  SECURITY_QUESTIONS.forEach(q => { out[q.key] = normalizeAnswer(ans && ans[q.key]); });
+  return JSON.stringify(out);
+};
+const parseSecurityAnswers = val => {
+  const empty = { q1:'', q2:'', q3:'', q4:'' };
+  if(!val) return empty;
+  let obj = null;
+  if(typeof val === 'object') obj = val;
+  else {
+    const s = String(val).trim();
+    if(s.startsWith('{')){
+      try{
+        const parsed = JSON.parse(s);
+        if(parsed && typeof parsed === 'object') obj = parsed;
+      }catch(e){}
+    }
+    if(!obj) obj = { q1: s };
+  }
+  const out = { ...empty };
+  SECURITY_QUESTIONS.forEach(q => { out[q.key] = normalizeAnswer(obj[q.key]); });
+  return out;
+};
+const recoveryStore = () => store.get('mb_recovery', {});
+const saveRecoveryRecord = rec => {
+  if(!rec || !rec.email) return;
+  const all = recoveryStore();
+  const em = rec.email.toLowerCase();
+  const uname = (rec.username || displayIdentity(em).replace(/^@/,'')).toLowerCase();
+  const clean = {
+    uid: rec.uid || '',
+    email: em,
+    username: uname,
+    name: rec.name || uname,
+    first: rec.first || '',
+    last: rec.last || '',
+    phone: rec.phone || '',
+    securityAnswers: parseSecurityAnswers(rec.securityAnswers || rec.favoriteColor)
+  };
+  all[em] = clean;
+  if(uname) all['user:' + uname] = clean;
+  store.set('mb_recovery', all);
+};
+const findRecoveryRecord = id => {
+  if(!id || !id.valid) return null;
+  const all = recoveryStore();
+  const direct = all[id.email] || all['user:' + id.username];
+  if(direct) return direct;
+  const pr = profiles()[id.email];
+  if(pr){
+    return {
+      email: id.email,
+      username: id.username,
+      name: pr.name || id.username,
+      first: pr.first || '',
+      last: pr.last || '',
+      phone: pr.phone || '',
+      securityAnswers: parseSecurityAnswers(pr.securityAnswers || pr.favoriteColor)
+    };
+  }
+  return null;
+};
+const productOwner = x => displayIdentity(x.ownerEmail) || 'Admin';
 const profiles = () => store.get('mb_profiles',{});
-let authRequired = false;
-window.mbAuthMode = 'login';
+let authRequired = !user;
+window.mbAuthMode = 'welcome';
+window.mbCurrentAuthStep = 'welcome';
 const digits = s => String(s||'').replace(/\D/g,'');
 const fmtPhone = s => { const d = digits(s).slice(0,9); return [d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' '); };
 const avatar = u => u.picture ? `<img src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">` : esc((u.name||u.email||'?').trim().charAt(0).toUpperCase());
-const openModal = id => { const modal=$('#'+id); modal.classList.toggle('required',id==='auth'&&authRequired); modal.classList.add('on'); };
-const closeModal = id => { if(id==='auth'&&authRequired) return; $('#'+id).classList.remove('on'); };
+const openModal = id => {
+  const modal=$('#'+id);
+  const req = id==='auth' && authRequired;
+  modal.classList.toggle('required',req);
+  if(id==='auth') document.documentElement.classList.toggle('auth-gate',req);
+  modal.classList.add('on');
+};
+const closeModal = id => {
+  if(id==='auth'&&authRequired) return;
+  $('#'+id).classList.remove('on');
+  if(id==='auth') document.documentElement.classList.remove('auth-gate');
+};
 function armed(btn,cb){
   if(btn.dataset.armed){ clearTimeout(btn._t); cb(); return; }
   btn.dataset.armed = '1'; const html = btn.innerHTML; btn.textContent = 'Aniqmi?';
@@ -2569,14 +2678,14 @@ function renderAcct(){
   renderOrdBadge(); ordWatch();
 }
 function accClick(){
-  if(!user){ renderAuth('login'); openModal('auth'); setTimeout(()=>{ const i=$('#demoEmail'); if(i) i.focus(); },220); }
+  if(!user){ window.mbAuthMode = 'welcome'; renderAuth('welcome'); openModal('auth'); }
   else toggleUMenu();
 }
 function toggleUMenu(){
   const m = $('#umenu');
   if(!user || m.classList.contains('on')){ m.classList.remove('on'); return; }
   const a = isAdmin();
-  m.innerHTML = `<div class="uhead"><div class="av">${avatar(user)}</div><div><b>${esc(user.name)}</b><small>${esc(user.email)}</small><br><span class="role ${a?'admin':'buyer'}">${a?'Admin':'Xaridor'}</span></div></div>
+  m.innerHTML = `<div class="uhead"><div class="av">${avatar(user)}</div><div><b>${esc(user.name)}</b><small>${esc(displayIdentity(user.email))}</small><br><span class="role ${a?'admin':'buyer'}">${a?'Admin':'Xaridor'}</span></div></div>
     <div class="row"><span>Telefon</span><b>+998 ${fmtPhone(user.phone||'')}</b></div>
     <button class="mb" data-u="orders">Buyurtmalarim</button>
     <button class="mb" data-u="seller">Mahsulotlarim / e'lon berish</button>
@@ -2587,184 +2696,237 @@ function toggleUMenu(){
 }
 
 /* --- kirish oynasi --- */
+function updatePasswordMeterUI(){
+  const pwEl = $('#demoPassword'), meter = $('#pwMeter'), matchEl = $('#pwMatchHint'), confEl = $('#demoPasswordConfirm');
+  if(pwEl && meter){
+    const st = passwordStrength(pwEl.value);
+    meter.dataset.lvl = st.level;
+    const lbl = meter.querySelector('.pw-label');
+    if(lbl) lbl.textContent = st.level ? ('Parol kuchi: ' + st.label) : 'Kamida 7 belgi: kichik harf, bosh harf va raqam';
+  }
+  if(pwEl && confEl && matchEl){
+    if(!confEl.value){ matchEl.textContent = ''; matchEl.className = 'fld-hint'; }
+    else if(confEl.value === pwEl.value){ matchEl.textContent = 'Parollar mos keldi'; matchEl.className = 'fld-hint ok'; }
+    else { matchEl.textContent = 'Parollar bir xil emas'; matchEl.className = 'fld-hint bad'; }
+  }
+}
 function renderAuth(step){
-  const b = $('#authBody'), t = $('#authT'), s = $('#authS');
-  const lang = localStorage.getItem('mb_auth_lang') || 'uz';
+  const b = $('#authBody'), t = $('#authT'), s = $('#authS'), badge = $('#authBadge');
+  const lang = localStorage.getItem('mb_auth_lang') || localStorage.getItem('mb_language') || 'uz';
+  const langSel = $('#authLang'); if(langSel) langSel.value = lang;
+  window.mbCurrentAuthStep = step;
+  window.mbAuthLang = lang;
   const tr = ({
-    uz:{title:"Tizimga kirish / Ro'yxatdan o'tish",sub:"Kirish yoki yangi hisob yaratish",google:"Google bilan davom etish",or:"yoki email orqali",login:"Kirish",register:"Ro'yxatdan o'tish",email:"Elektron pochta",emailPh:"name@gmail.com",password:"Parol",passPh:"6 ta raqam",passLogin:"Parol kiriting",confirmPass:"Parolni takrorlang",first:"Ism",last:"Familiya",phone:"Telefon raqam",stepPersonal:"1. Shaxsiy ma'lumot",stepSecurity:"2. Xavfsizlik",verifyTitle:"Xavfsizlik ma'lumotlari",verifySub:"Yoqtirgan rangingizni tanlang va telefon raqamingizni tasdiqlang.",color:"Yoqtirgan rangingiz",securityPhone:"Xavfsizlik uchun telefon raqami",verifyButton:"Davom etish",forgot:"Parolni unutdingizmi?",submitLogin:"Tizimga kirish",submitRegister:"Davom etish"},
-    ru:{title:"Вход / Регистрация",sub:"Войдите или создайте новый аккаунт",google:"Продолжить с Google",or:"или через email",login:"Войти",register:"Регистрация",email:"Электронная почта",emailPh:"name@gmail.com",password:"Пароль",passPh:"6 цифр",passLogin:"Введите пароль",confirmPass:"Повторите пароль",first:"Имя",last:"Фамилия",phone:"Номер телефона",stepPersonal:"1. Личные данные",stepSecurity:"2. Безопасность",verifyTitle:"Данные безопасности",verifySub:"Укажите любимый цвет и подтвердите номер телефона.",color:"Любимый цвет",securityPhone:"Номер телефона для проверки",verifyButton:"Продолжить",forgot:"Забыли пароль?",submitLogin:"Войти",submitRegister:"Продолжить"},
-    en:{title:"Sign in / Create account",sub:"Sign in or create a new account",google:"Continue with Google",or:"or with email",login:"Sign in",register:"Create account",email:"Email",emailPh:"name@gmail.com",password:"Password",passPh:"6 digits",passLogin:"Enter your password",confirmPass:"Confirm password",first:"First name",last:"Last name",phone:"Phone number",stepPersonal:"1. Personal details",stepSecurity:"2. Security",verifyTitle:"Security information",verifySub:"Choose your favorite color and confirm your phone number.",color:"Favorite color",securityPhone:"Phone number for verification",verifyButton:"Continue",forgot:"Forgot password?",submitLogin:"Sign in",submitRegister:"Continue"}
+    uz:{
+      welcomeBadge:"Boshlash", welcomeTitle:"Xush kelibsiz", welcomeSub:"Mahsulot sotish va xarid qilish uchun hisob kerak. Username va parol yetarli — email majburiy emas.",
+      newAcc:"Yangi hisob yaratish", newAccSub:"1 daqiqada noyob username oching",
+      hasAcc:"Menda hisob bor", hasAccSub:"Username yoki email bilan kiring",
+      how:"Qanday ishlaydi?", rules:"Qoidalar", back:"Orqaga",
+      loginBadge:"Qaytganingiz bilan", loginTitle:"Kirish", loginSub:"Yaratgan username (yoki email) va parolingizni kiriting.",
+      regBadge:"1-qadam", regTitle:"Yangi hisob", regSub:"Username va parol o'ylab toping. Username noyob: uni boshqa odam ola olmaydi.",
+      google:"Google bilan davom etish", or:"yoki",
+      identity:"Username yoki email", identityPh:"ali_2026 yoki name@gmail.com",
+      username:"Username", usernamePh:"masalan: ali_2026", usernameHint:"3-20 belgi: lotin harflari, raqam, _ va nuqta",
+      password:"Parol", passPh:"Kamida 7 belgi", passLogin:"Parolingizni kiriting", confirmPass:"Parolni takrorlang",
+      show:"Ko'rsatish", hide:"Yashirish", suggest:"Kuchli parol taklif qilish",
+      rememberNote:"Parolni eslab qoling. Parol esdan chiqsa, keyingi bosqichdagi 4 ta xavfsizlik savoli orqali hisobingizga kirasiz.",
+      noAcc:"Hisobingiz yo'qmi?", haveAcc:"Hisobingiz bormi?", goReg:"Yangi hisob yaratish", goLogin:"Kirish",
+      first:"Ism", last:"Familiya", phone:"Telefon raqam",
+      stepAccount:"1. Hisob ma'lumoti", stepProfile:"2. Profil va xavfsizlik",
+      verifyBadge:"2-qadam", verifyTitle:"Profil va xavfsizlik", verifySub:"Ismingiz va parol esdan chiqqanda tiklash uchun 4 ta xavfsizlik savoliga javob bering.",
+      color:"Yoqtirgan rangingiz", securityPhone:"Telefon raqam", verifyButton:"Hisob yaratish",
+      forgot:"Parolni unutdingizmi?", submitLogin:"Kirish", submitRegister:"Davom etish"
+    },
+    ru:{
+      welcomeBadge:"Начало", welcomeTitle:"Добро пожаловать", welcomeSub:"Для покупок и продаж нужен аккаунт. Достаточно логина и пароля — email не обязателен.",
+      newAcc:"Создать аккаунт", newAccSub:"Откройте уникальный username за минуту",
+      hasAcc:"У меня есть аккаунт", hasAccSub:"Войти по username или email",
+      how:"Как это работает?", rules:"Правила", back:"Назад",
+      loginBadge:"С возвращением", loginTitle:"Вход", loginSub:"Введите ваш username (или email) и пароль.",
+      regBadge:"Шаг 1", regTitle:"Новый аккаунт", regSub:"Придумайте уникальный username и надёжный пароль.",
+      google:"Продолжить с Google", or:"или",
+      identity:"Username или email", identityPh:"ali_2026 или name@gmail.com",
+      username:"Username", usernamePh:"например: ali_2026", usernameHint:"3-20 символов: латиница, цифры, _ и точка",
+      password:"Пароль", passPh:"Минимум 7 символов", passLogin:"Введите пароль", confirmPass:"Повторите пароль",
+      show:"Показать", hide:"Скрыть", suggest:"Предложить надёжный пароль",
+      rememberNote:"Запомните пароль. Если забудете его, сможете войти через 4 контрольных вопроса со следующего шага.",
+      noAcc:"Нет аккаунта?", haveAcc:"Уже есть аккаунт?", goReg:"Создать аккаунт", goLogin:"Войти",
+      first:"Имя", last:"Фамилия", phone:"Номер телефона",
+      stepAccount:"1. Аккаунт", stepProfile:"2. Профиль и защита",
+      verifyBadge:"Шаг 2", verifyTitle:"Профиль и защита", verifySub:"Укажите имя и ответьте на 4 контрольных вопроса для входа при потере пароля.",
+      color:"Любимый цвет", securityPhone:"Номер телефона", verifyButton:"Создать аккаунт",
+      forgot:"Забыли пароль?", submitLogin:"Войти", submitRegister:"Продолжить"
+    },
+    en:{
+      welcomeBadge:"Get started", welcomeTitle:"Welcome", welcomeSub:"Create an account to buy and sell. A username and password are enough — no email required.",
+      newAcc:"Create new account", newAccSub:"Pick a unique username in seconds",
+      hasAcc:"I have an account", hasAccSub:"Sign in with username or email",
+      how:"How it works?", rules:"Rules", back:"Back",
+      loginBadge:"Welcome back", loginTitle:"Sign in", loginSub:"Enter your username (or email) and password.",
+      regBadge:"Step 1", regTitle:"New account", regSub:"Choose a unique username and a strong password.",
+      google:"Continue with Google", or:"or",
+      identity:"Username or email", identityPh:"ali_2026 or name@gmail.com",
+      username:"Username", usernamePh:"e.g. ali_2026", usernameHint:"3-20 chars: Latin letters, digits, _ and dot",
+      password:"Password", passPh:"At least 7 characters", passLogin:"Enter your password", confirmPass:"Confirm password",
+      show:"Show", hide:"Hide", suggest:"Suggest strong password",
+      rememberNote:"Remember your password. If you forget it, you can sign back in using the 4 security questions from the next step.",
+      noAcc:"Don't have an account?", haveAcc:"Already have an account?", goReg:"Create account", goLogin:"Sign in",
+      first:"First name", last:"Last name", phone:"Phone number",
+      stepAccount:"1. Account", stepProfile:"2. Profile & security",
+      verifyBadge:"Step 2", verifyTitle:"Profile & security", verifySub:"Enter your name and answer 4 security questions to recover access if you forget your password.",
+      color:"Favorite color", securityPhone:"Phone number", verifyButton:"Create account",
+      forgot:"Forgot password?", submitLogin:"Sign in", submitRegister:"Continue"
+    }
   })[lang] || {};
-  if(step==='login'){
-    t.textContent = tr.title;
-    s.textContent = tr.sub;
-    window.mbAuthMode = window.mbAuthMode || 'login';
-    window.mbAuthLang = lang;
-    const authGoogle = FB_CFG ? 'fbGo' : (GOOGLE_CLIENT_ID ? null : 'demoGo');
-    b.innerHTML = `<select class="auth-lang" id="authLang" aria-label="Til">
-        <option value="uz"${lang==='uz'?' selected':''}>UZ - O‘zbekcha</option>
-        <option value="ru"${lang==='ru'?' selected':''}>RU - Русский</option>
-        <option value="en"${lang==='en'?' selected':''}>EN - English</option>
-      </select>
-      ${authGoogle ? `<button class="gbtn" id="${authGoogle}" type="button">${G_SVG}${tr.google}</button>` : (GOOGLE_CLIENT_ID ? '<div id="gbtn" style="display:grid;place-items:center;min-height:58px"></div>' : '')}
-      <div class="auth-separator">${tr.or}</div>
-      <div class="auth-mode" role="tablist">
-        <button type="button" data-auth-mode="login" class="${window.mbAuthMode==='login'?'on':''}">${tr.login}</button>
-        <button type="button" data-auth-mode="register" class="${window.mbAuthMode==='register'?'on':''}">${tr.register}</button>
+  const authGoogle = FB_CFG ? 'fbGo' : (GOOGLE_CLIENT_ID ? null : 'demoGo');
+  const eyeSvg = '<svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.6"/></svg>';
+
+  if(step==='welcome'){
+    window.mbAuthMode = 'welcome';
+    if(badge) badge.textContent = tr.welcomeBadge;
+    t.textContent = tr.welcomeTitle;
+    s.textContent = tr.welcomeSub;
+    b.innerHTML = `<div class="auth-choice-list">
+        <button type="button" class="auth-choice primary" data-auth-mode="register">
+          <span class="ac-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+          <span class="ac-txt"><b>${tr.newAcc}</b><small>${tr.newAccSub}</small></span>
+          <svg class="ic ac-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="auth-choice secondary" data-auth-mode="login">
+          <span class="ac-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg></span>
+          <span class="ac-txt"><b>${tr.hasAcc}</b><small>${tr.hasAccSub}</small></span>
+          <svg class="ic ac-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </div>
-      ${window.mbAuthMode==='register' ? `<div class="auth-steps"><span class="on">${tr.stepPersonal}</span><span>${tr.stepSecurity}</span></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>${tr.first} *</span><input id="regFirst" placeholder="${tr.first}" maxlength="30" autocomplete="given-name"></label><label class="fld"><span>${tr.last} *</span><input id="regLast" placeholder="${tr.last}" maxlength="30" autocomplete="family-name"></label></div>
-      <label class="fld"><span>${tr.phone} (ixtiyoriy)</span><div class="phone"><b>+998</b><input id="regPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>
-      <button class="sec" id="skipRegPhone" type="button" style="width:100%">Telefon raqamni keyinroq kiritish</button>` : ''}
-      <label class="fld"><span>${tr.email} *</span><input id="demoEmail" type="email" placeholder="${tr.emailPh}" autocomplete="email"></label>
-      <label class="fld"><span>${tr.password} *</span><div class="password-wrap"><input id="demoPassword" type="password" placeholder="${window.mbAuthMode==='register'?tr.passPh:tr.passLogin}" ${window.mbAuthMode==='register'?'inputmode="numeric" maxlength="6" pattern="[0-9]{6}"':''} autocomplete="${window.mbAuthMode==='register'?'new-password':'current-password'}"><button class="password-toggle" type="button" aria-label="${tr.password}"><svg class="ic" viewBox="0 0 24 24"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/></svg></button></div></label>
-      ${window.mbAuthMode==='register' ? `<label class="fld"><span>${tr.confirmPass} *</span><input id="demoPasswordConfirm" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="${tr.confirmPass}" autocomplete="new-password"></label>` : ''}
-      <div class="auth-options"><button type="button" id="forgotPassword">${tr.forgot}</button></div>
-      <div class="err" id="authErr"></div>
-      <button class="prim" id="authSubmit" type="button">${window.mbAuthMode==='register'?tr.submitRegister:tr.submitLogin}</button>`;
-    if(FB_CFG){
-      // Firebase Google and email handlers are attached by the shared auth listeners.
-    } else if(GOOGLE_CLIENT_ID){
-      initGoogle();
+      <div class="auth-separator">${tr.or}</div>
+      ${authGoogle ? `<button class="gbtn" id="${authGoogle}" type="button">${G_SVG}${tr.google}</button>` : (GOOGLE_CLIENT_ID ? '<div id="gbtn" style="display:grid;place-items:center;min-height:48px"></div>' : '')}
+      <div class="auth-info-links">
+        <button type="button" class="auth-link" data-auth-step="how">${tr.how}</button>
+        <span style="color:#CBD5CF">·</span>
+        <button type="button" class="auth-link" data-auth-step="rules">${tr.rules}</button>
+      </div>`;
+    if(!FB_CFG && GOOGLE_CLIENT_ID) initGoogle();
+  } else if(step==='how'){
+    if(badge) badge.textContent = tr.how;
+    t.textContent = tr.how;
+    s.textContent = "Mini Market platformasida xarid qilish va e'lon joylash juda oson.";
+    b.innerHTML = `<div class="auth-info-card">
+        <div class="auth-info-item"><span class="auth-info-num">1</span><div><b>Hisob oching</b><small>Faqat username va kuchli parol tanlang. Xohlasangiz Google orqali ham bir bosishda kirishingiz mumkin.</small></div></div>
+        <div class="auth-info-item"><span class="auth-info-num">2</span><div><b>Mahsulot tanlang yoki soting</b><small>Katalogdan kerakli tovarni toping, Market AI yordamida solishtiring yoki "Sotuvchi bo'lish" orqali o'z mahsulotingizni joylang.</small></div></div>
+        <div class="auth-info-item"><span class="auth-info-num">3</span><div><b>Topshirish punktidan oling</b><small>O'zbekistonning 14 hududidagi punktlardan birini tanlang va buyurtma holatini kuzating.</small></div></div>
+      </div>
+      <button class="prim" type="button" data-auth-step="welcome">${tr.back}</button>`;
+  } else if(step==='rules'){
+    if(badge) badge.textContent = tr.rules;
+    t.textContent = tr.rules;
+    s.textContent = "Xavfsiz va ishonchli savdo uchun asosiy qoidalar:";
+    b.innerHTML = `<div class="auth-info-card">
+        <div class="auth-info-item"><span class="auth-info-num">1</span><div><b>Haqiqiy ma'lumotlar</b><small>E'lon joylaganda mahsulot nomi, narxi va rasmi aniq bo'lishi shart. Soxta e'lonlar o'chiriladi.</small></div></div>
+        <div class="auth-info-item"><span class="auth-info-num">2</span><div><b>Bitta telefon — bitta hisob</b><small>Har bir telefon raqami faqat bitta asosiy akkauntga ulanishi mumkin.</small></div></div>
+        <div class="auth-info-item"><span class="auth-info-num">3</span><div><b>Hisob xavfsizligi</b><small>Parolingizni boshqalarga bermang. Kuchli parol tavsiya funksiyasidan foydalanish tavsiya etiladi.</small></div></div>
+      </div>
+      <button class="prim" type="button" data-auth-step="welcome">${tr.back}</button>`;
+  } else if(step==='login'){
+    if(window.mbAuthMode !== 'register') window.mbAuthMode = 'login';
+    const isReg = window.mbAuthMode === 'register';
+    const pending = window.mbPendingRegistration || {};
+    if(badge) badge.textContent = isReg ? tr.regBadge : tr.loginBadge;
+    t.textContent = isReg ? tr.regTitle : tr.loginTitle;
+    s.textContent = isReg ? tr.regSub : tr.loginSub;
+    if(isReg){
+      b.innerHTML = `<div class="auth-steps"><span class="on">${tr.stepAccount}</span><span>${tr.stepProfile}</span></div>
+        <label class="fld"><span>${tr.username} *</span><input id="demoEmail" type="text" placeholder="${tr.usernamePh}" value="${esc(pending.username||'')}" maxlength="20" autocomplete="username"><div class="fld-hint" id="userHint">${tr.usernameHint}</div></label>
+        <label class="fld"><span>${tr.password} *</span><div class="password-wrap"><input id="demoPassword" type="password" placeholder="${tr.passPh}" value="${esc(pending.password||'')}" autocomplete="new-password"><button class="password-toggle" type="button" data-pass-toggle="demoPassword">${eyeSvg}<span>${tr.show}</span></button></div>
+          <div class="pw-meter" id="pwMeter" data-lvl="0"><div class="pw-bars"><i></i><i></i><i></i><i></i></div><div class="pw-label">Kamida 7 belgi: kichik harf, bosh harf va raqam</div></div>
+        </label>
+        <label class="fld"><span>${tr.confirmPass} *</span><div class="password-wrap"><input id="demoPasswordConfirm" type="password" placeholder="${tr.confirmPass}" value="${esc(pending.password||'')}" autocomplete="new-password"><button class="password-toggle" type="button" data-pass-toggle="demoPasswordConfirm">${eyeSvg}<span>${tr.show}</span></button></div><div class="fld-hint" id="pwMatchHint"></div></label>
+        <button class="pw-suggest" id="suggestPass" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>${tr.suggest}</button>
+        <div class="auth-notice"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg><span>${tr.rememberNote}</span></div>
+        <div class="err" id="authErr"></div>
+        <button class="prim" id="authSubmit" type="button">${tr.submitRegister}</button>
+        <div class="auth-footer-links"><span>${tr.haveAcc}</span><button type="button" class="auth-link" data-auth-mode="login">${tr.goLogin}</button><span>·</span><button type="button" class="auth-link" data-auth-step="welcome">${tr.back}</button></div>`;
+      updatePasswordMeterUI();
+    } else {
+      b.innerHTML = `<label class="fld"><span>${tr.identity} *</span><input id="demoEmail" type="text" placeholder="${tr.identityPh}" autocomplete="username"></label>
+        <label class="fld"><span>${tr.password} *</span><div class="password-wrap"><input id="demoPassword" type="password" placeholder="${tr.passLogin}" autocomplete="current-password"><button class="password-toggle" type="button" data-pass-toggle="demoPassword">${eyeSvg}<span>${tr.show}</span></button></div></label>
+        <div class="auth-options"><button type="button" id="forgotPassword">${tr.forgot}</button></div>
+        <div class="err" id="authErr"></div>
+        <button class="prim" id="authSubmit" type="button">${tr.submitLogin}</button>
+        <div class="auth-separator">${tr.or}</div>
+        ${authGoogle ? `<button class="gbtn" id="${authGoogle}" type="button">${G_SVG}${tr.google}</button>` : (GOOGLE_CLIENT_ID ? '<div id="gbtn" style="display:grid;place-items:center;min-height:48px"></div>' : '')}
+        <div class="auth-footer-links"><span>${tr.noAcc}</span><button type="button" class="auth-link" data-auth-mode="register">${tr.goReg}</button><span>·</span><button type="button" class="auth-link" data-auth-step="welcome">${tr.back}</button></div>`;
+      if(!FB_CFG && GOOGLE_CLIENT_ID) initGoogle();
     }
   } else if(step==='verify'){
     const pending = window.mbPendingRegistration || {};
+    const ans = parseSecurityAnswers(pending.securityAnswers);
+    if(badge) badge.textContent = tr.verifyBadge;
     t.textContent = tr.verifyTitle;
-    s.textContent = tr.verifySub + (FB_CFG
-      ? " Telefon raqamingizni SMS bilan tasdiqlang yoki keyinroq kiriting. Buyurtma va SMS orqali parol tiklash uchun raqam kerak bo'ladi."
-      : " Telefon raqamini keyinroq kiritishingiz mumkin.");
-    b.innerHTML = `<div class="auth-steps"><span>${tr.stepPersonal}</span><span class="on">${tr.stepSecurity}</span></div>
-      <label class="fld"><span>${tr.color} *</span><input id="securityColor" placeholder="${tr.color}" maxlength="40" autocomplete="off"></label>
+    s.textContent = tr.verifySub;
+    b.innerHTML = `<div class="auth-steps"><span>${tr.stepAccount}</span><span class="on">${tr.stepProfile}</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>${tr.first} *</span><input id="regFirst" placeholder="${tr.first}" value="${esc(pending.first||'')}" maxlength="30" autocomplete="given-name"></label><label class="fld"><span>${tr.last} *</span><input id="regLast" placeholder="${tr.last}" value="${esc(pending.last||'')}" maxlength="30" autocomplete="family-name"></label></div>
       <label class="fld"><span>${tr.securityPhone} (ixtiyoriy)</span><div class="phone"><b>+998</b><input id="verifyPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
-      <button class="sec" id="skipVerifyPhone" type="button" style="width:100%">Telefon raqamni keyinroq kiritish</button>
+      <div class="sec-q-box">
+        <div class="sec-q-title">Xavfsizlik savollari (4 ta — parol esdan chiqsa kerak bo'ladi)</div>
+        ${SECURITY_QUESTIONS.map((q,i)=>`<label class="fld"><span>${q.label} *</span><input id="secQ${i+1}" placeholder="${q.ph}" value="${esc(ans[q.key]||'')}" maxlength="50" autocomplete="off"></label>`).join('')}
+      </div>
       <div class="err" id="authErr"></div>
-      <button class="prim" id="verifySubmit" type="button">${tr.verifyButton}</button>`;
-    setTimeout(()=>$('#securityColor')?.focus(),220);
-  } else if(step==='linkPhone'){
-    t.textContent = "Telefon raqamni tasdiqlang";
-    s.textContent = window.mbPhoneLinkSmsSent
-      ? "SMS orqali kelgan 6 xonali kodni kiriting."
-      : "Telefonni hozir SMS bilan tasdiqlashingiz yoki keyinroqqa qoldirishingiz mumkin. Tasdiqlamasangiz, SMS orqali parol tiklash ishlamaydi.";
-    b.innerHTML = `<label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input value="${fmtPhone(user.phone||'')}" readonly></div></label>
-      ${window.mbPhoneLinkSmsSent ? '<label class="fld"><span>SMS kodi *</span><input id="phoneLinkCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code"></label>' : ''}
-      <div id="authRecaptcha"></div>
-      <div class="err" id="authErr"></div>
-      ${window.mbPhoneLinkSmsSent
-        ? '<button class="prim" id="phoneLinkConfirm" type="button">Telefonni tasdiqlash</button>'
-        : '<button class="prim" id="phoneLinkSend" type="button">SMS kod yuborish</button>'}
-      <button class="sec" id="phoneLinkSkip" type="button" style="width:100%;margin-top:10px">Tasdiqlashni keyinroq</button>
-      <button class="sec" id="phoneLinkSignOut" type="button" style="width:100%;margin-top:10px">Chiqish</button>`;
-    if(window.mbPhoneLinkSmsSent) setTimeout(()=>$('#phoneLinkCode')?.focus(),220);
+      <button class="prim" id="verifySubmit" type="button">${tr.verifyButton}</button>
+      <button class="sec" id="backToStep1" type="button" style="width:100%;margin-top:8px">1-qadamga qaytish</button>`;
+    setTimeout(()=>$('#regFirst')?.focus(),200);
   } else if(step==='recovery'){
-    t.textContent = "Parolni tiklash";
-    if(window.mbPasswordResetSent){
-      s.textContent = "SMS orqali kelgan 6 xonali kodni kiriting.";
-      b.innerHTML = `<label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input value="${fmtPhone(window.mbPasswordResetSent)}" readonly></div></label>
-        <label class="fld"><span>SMS kodi *</span><input id="recoveryCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"></label>
-        <label class="fld"><span>Yangi parol *</span><input id="recoveryPassword" type="password" minlength="6" maxlength="128" placeholder="Kamida 6 ta belgi" autocomplete="new-password"></label>
-        <label class="fld"><span>Yangi parolni takrorlang *</span><input id="recoveryPasswordConfirm" type="password" minlength="6" maxlength="128" placeholder="Parolni qayta kiriting" autocomplete="new-password"></label>
-        <div id="authRecaptcha"></div>
+    const target = window.mbRecoveryTarget;
+    if(badge) badge.textContent = "Xavfsizlik savollari";
+    t.textContent = target ? "Savollarga javob bering" : "Parolni unutdingizmi?";
+    if(target){
+      const ans = parseSecurityAnswers(target.securityAnswers);
+      const activeQs = SECURITY_QUESTIONS.filter(q => q.key==='q1' || !!normalizeAnswer(ans[q.key]));
+      s.textContent = `${displayIdentity(target.email)} hisobiga kirish uchun xavfsizlik savollariga to'g'ri javob bering.`;
+      b.innerHTML = `<div class="sec-q-box">
+          <div class="sec-q-title">Xavfsizlik savollari (${activeQs.length} ta)</div>
+          ${activeQs.map(q=>`<label class="fld"><span>${q.label} *</span><input id="rec_${q.key}" placeholder="Javobingizni kiriting" maxlength="50" autocomplete="off"></label>`).join('')}
+        </div>
         <div class="err" id="authErr"></div>
-        <button class="prim" id="recoveryConfirm" type="button">Kodni tasdiqlash va parolni saqlash</button>
-        <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:10px">Kirishga qaytish</button>`;
-      setTimeout(()=>$('#recoveryCode')?.focus(),220);
+        <button class="prim" id="recoveryVerifyEnter" type="button">Tasdiqlash va kirish</button>
+        <button class="sec" id="recoveryBackIdentity" type="button" style="width:100%;margin-top:8px">Orqaga</button>`;
+      setTimeout(()=>$('#rec_q1')?.focus(),200);
     }else{
-      s.textContent = "Akkauntingizga ulangan O‘zbekiston telefon raqamini kiriting. Sizga SMS-kod yuboramiz.";
-      b.innerHTML = `<label class="fld"><span>Telefon raqam *</span><div class="phone"><b>+998</b><input id="recoveryPhone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="tel-national"></div></label>
-        <div id="authRecaptcha"></div>
+      s.textContent = "Username yoki emailingizni kiriting. Keyin xavfsizlik savollari orqali hisobingizga kirasiz.";
+      b.innerHTML = `<label class="fld"><span>${tr.identity} *</span><input id="recoveryIdentity" type="text" value="${esc(window.mbRecoveryPrefill||'')}" placeholder="${tr.identityPh}" autocomplete="username"></label>
         <div class="err" id="authErr"></div>
-        <button class="prim" id="recoverySubmit" type="button">SMS kod yuborish</button>
-        <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:10px">Kirishga qaytish</button>`;
-      setTimeout(()=>$('#recoveryPhone')?.focus(),220);
+        <button class="prim" id="recoveryNext" type="button">Davom etish</button>
+        <button class="sec" id="backToLogin" type="button" style="width:100%;margin-top:8px">Kirishga qaytish</button>`;
+      setTimeout(()=>$('#recoveryIdentity')?.focus(),200);
     }
-  } else if(step==='profilePhoneVerify'){
-    const pending = window.mbPendingProfile || {};
-    t.textContent = "Telefon raqamni tasdiqlang";
-    s.textContent = "SMS orqali kelgan 6 xonali kodni kiriting.";
-    b.innerHTML = `<label class="fld"><span>Telefon raqam</span><div class="phone"><b>+998</b><input value="${fmtPhone(pending.phone||'')}" readonly></div></label>
-      <label class="fld"><span>SMS kodi *</span><input id="profilePhoneCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code"></label>
-      <div id="authRecaptcha"></div>
-      <div class="err" id="authErr"></div>
-      <button class="prim" id="profilePhoneConfirm" type="button">Telefonni tasdiqlash</button>
-      <button class="sec" id="profilePhoneBack" type="button" style="width:100%;margin-top:10px">Orqaga</button>`;
-    setTimeout(()=>$('#profilePhoneCode')?.focus(),220);
   } else if(step==='setPassword'){
+    if(badge) badge.textContent = "Xavfsizlik";
     t.textContent = "Parol o'rnating";
     s.textContent = "Google akkauntingizga parol ulang. Keyingi safar email va parol bilan kirasiz.";
     b.innerHTML = `<label class="fld"><span>Elektron pochta</span><input value="${esc(user.email||'')}" type="email" readonly autocomplete="email"></label>
-      <label class="fld"><span>Yangi parol *</span><input id="googleNewPassword" type="password" placeholder="Kamida 6 ta belgi" autocomplete="new-password"></label>
+      <label class="fld"><span>Yangi parol *</span><input id="googleNewPassword" type="password" placeholder="Kamida 7 ta belgi" autocomplete="new-password"></label>
       <label class="fld"><span>Parolni takrorlang *</span><input id="googleConfirmPassword" type="password" placeholder="Parolni qayta kiriting" autocomplete="new-password"></label>
       <div class="err" id="authErr"></div>
       <button class="prim" id="setPasswordSubmit" type="button">Parolni saqlash va davom etish</button>`;
     setTimeout(()=>$('#googleNewPassword')?.focus(),220);
   } else {
     const pending = window.mbPendingProfile || {};
-    t.textContent = "Ma'lumotlaringiz"; s.textContent = "Ism, familiya va telefon raqamingizni kiriting. Bu bir marta so'raladi";
-    b.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Ism</span><input id="pFirst" placeholder="Ismingiz" value="${esc(pending.first||user.first||'')}" maxlength="30" autocomplete="given-name"></label>
-      <label class="fld"><span>Familiya</span><input id="pLast" placeholder="Familiyangiz" value="${esc(pending.last||user.last||'')}" maxlength="30" autocomplete="family-name"></label></div>
+    const ans = parseSecurityAnswers(pending.securityAnswers || user.securityAnswers || user.favoriteColor);
+    if(badge) badge.textContent = "Profil";
+    t.textContent = "Ma'lumotlaringiz"; s.textContent = "Ism, familiya, telefon (ixtiyoriy) va 4 ta xavfsizlik savolini kiriting.";
+    b.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fld"><span>Ism *</span><input id="pFirst" placeholder="Ismingiz" value="${esc(pending.first||user.first||'')}" maxlength="30" autocomplete="given-name"></label>
+      <label class="fld"><span>Familiya *</span><input id="pLast" placeholder="Familiyangiz" value="${esc(pending.last||user.last||'')}" maxlength="30" autocomplete="family-name"></label></div>
       <label class="fld"><span>Telefon raqam (ixtiyoriy)</span><div class="phone"><b>+998</b><input id="pPhone" inputmode="numeric" placeholder="90 123 45 67" value="${fmtPhone(pending.phone||user.phone||'')}" maxlength="12" autocomplete="tel-national"></div></label>
-      <label class="fld"><span>Yoqtirgan rangingiz</span><input id="pColor" value="${esc(pending.color||user.favoriteColor||'')}" placeholder="Masalan: ko‘k" maxlength="40" autocomplete="off"></label>
-      <div id="authRecaptcha"></div>
+      <div class="sec-q-box">
+        <div class="sec-q-title">Xavfsizlik savollari (4 ta)</div>
+        ${SECURITY_QUESTIONS.map((q,i)=>`<label class="fld"><span>${q.label} *</span><input id="pQ${i+1}" placeholder="${q.ph}" value="${esc(ans[q.key]||'')}" maxlength="50" autocomplete="off"></label>`).join('')}
+      </div>
       <div class="err" id="authErr"></div>
       <button class="prim" id="pSave" type="button">Saqlash va davom etish</button>`;
-    setTimeout(()=>{ const i = (user.first && user.last) ? $('#pPhone') : $('#pFirst'); if(i) i.focus(); },220);
+    setTimeout(()=>{ const i = (user.first && user.last) ? $('#pQ1') : $('#pFirst'); if(i) i.focus(); },220);
   }
 }
 const authErr = msg => { const e = $('#authErr'); if(!e) return; e.textContent = window.translateSiteText ? window.translateSiteText(msg) : msg; e.classList.toggle('on', !!msg); };
 let fbAuthFlowInProgress = false;
-function clearPhoneRecaptcha(){
-  const verifier = window.mbPhoneRecaptchaVerifier;
-  if(verifier){ verifier.clear(); delete window.mbPhoneRecaptchaVerifier; }
-}
-function phoneAuthError(e){
-  const code = e && e.code;
-  if(!code) return e && e.message ? e.message : "SMS tasdiqlash amalga oshmadi.";
-  if(code==='auth/operation-not-allowed') return "Firebase Console → Authentication → Sign-in method bo'limida Phone provayderini yoqing.";
-  if(code==='auth/unauthorized-domain') return "Sayt domenini Firebase Authentication → Settings → Authorized domains bo'limiga qo'shing.";
-  if(code==='auth/invalid-phone-number') return "Telefon raqam noto'g'ri.";
-  if(code==='auth/invalid-verification-code' || code==='auth/code-expired') return "SMS kodi noto'g'ri yoki muddati o'tgan.";
-  if(code==='auth/too-many-requests' || code==='auth/quota-exceeded') return "SMS urinishlari limiti tugadi. Birozdan keyin qayta urinib ko'ring.";
-  if(code==='auth/captcha-check-failed') return "reCAPTCHA tekshiruvi bajarilmadi. Sahifani yangilab qayta urinib ko'ring.";
-  if(code==='auth/credential-already-in-use' || code==='auth/phone-number-already-exists') return PHONE_TAKEN;
-  if(code==='auth/requires-recent-login') return "Telefon raqamni o'zgartirish uchun qayta kiring va yana urinib ko'ring.";
-  if(code==='permission-denied') return "Telefon raqam tasdiqlandi, lekin profil Firestore'da saqlanmadi. Firestore Rules sozlamasini tekshiring.";
-  return "SMS tasdiqlash amalga oshmadi: " + (code || (e && e.message) || "noma'lum xatolik");
-}
-async function requestPhoneVerification(phone){
-  await fbInit();
-  clearPhoneRecaptcha();
-  const verifier = new fb.A.RecaptchaVerifier(fb.auth, 'authRecaptcha', {size:'invisible'});
-  window.mbPhoneRecaptchaVerifier = verifier;
-  try{
-    const provider = new fb.A.PhoneAuthProvider(fb.auth);
-    return await provider.verifyPhoneNumber('+998' + phone, verifier);
-  }catch(e){
-    clearPhoneRecaptcha();
-    throw e;
-  }
-}
-async function requestPhoneSignIn(phone){
-  await fbInit();
-  clearPhoneRecaptcha();
-  const verifier = new fb.A.RecaptchaVerifier(fb.auth, 'authRecaptcha', {size:'invisible'});
-  window.mbPhoneRecaptchaVerifier = verifier;
-  try{
-    return await fb.A.signInWithPhoneNumber(fb.auth, '+998' + phone, verifier);
-  }catch(e){
-    clearPhoneRecaptcha();
-    throw e;
-  }
-}
-async function confirmPhoneLink(phone, code){
-  const currentUser = fb.auth.currentUser;
-  if(!currentUser || !window.mbPhoneLinkVerificationId) throw new Error("SMS tasdiqlashni qayta boshlang.");
-  const credential = fb.A.PhoneAuthProvider.credential(window.mbPhoneLinkVerificationId, code);
-  if(currentUser.phoneNumber && currentUser.phoneNumber !== '+998' + phone){
-    await fb.A.updatePhoneNumber(currentUser, credential);
-  }else if(!currentUser.phoneNumber){
-    await fb.A.linkWithCredential(currentUser, credential);
-  }
-}
 function initGoogle(){
   const go = () => {
     google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:onGoogle});
@@ -2787,73 +2949,79 @@ function signIn(u, silent){
   const guest = cart;
   user = {email:u.email, name:u.name || u.email.split('@')[0], picture:u.picture || '', authProvider:u.authProvider || ''};
   if(u.uid) user.uid = u.uid;
-  if(FB_CFG){ if(u.phone) user.phone = u.phone; if(u.first) user.first = u.first; if(u.last) user.last = u.last; if(u.favoriteColor) user.favoriteColor=u.favoriteColor; }
-  else { const pr = profiles()[user.email.toLowerCase()]; if(pr){ user.name = pr.name; user.phone = pr.phone; user.first = pr.first; user.last = pr.last; user.favoriteColor=pr.favoriteColor||''; } }
+  if(FB_CFG){
+    if(u.phone) user.phone = u.phone;
+    if(u.first) user.first = u.first;
+    if(u.last) user.last = u.last;
+    if(u.favoriteColor) user.favoriteColor = u.favoriteColor;
+    if(u.securityAnswers || u.favoriteColor) user.securityAnswers = parseSecurityAnswers(u.securityAnswers || u.favoriteColor);
+  } else {
+    const pr = profiles()[user.email.toLowerCase()];
+    if(pr){
+      user.name = pr.name; user.phone = pr.phone; user.first = pr.first; user.last = pr.last;
+      user.favoriteColor = pr.favoriteColor || '';
+      user.securityAnswers = parseSecurityAnswers(pr.securityAnswers || pr.favoriteColor);
+    }
+  }
   { const nm = (user.name||'').trim().split(/\s+/); if(!user.first) user.first = nm[0]||''; if(!user.last) user.last = nm.slice(1).join(' '); }
   saveSession(user);
+  if(user.first && user.last && (user.securityAnswers || user.favoriteColor)){
+    saveRecoveryRecord({
+      uid:user.uid||'', email:user.email, name:user.name, first:user.first, last:user.last,
+      phone:user.phone||'', securityAnswers:user.securityAnswers || user.favoriteColor
+    });
+  }
   cart = {...store.get(ukey('mb_cart'),{})};
   Object.entries(guest).forEach(([id,q])=>{ cart[id] = (cart[id]||0) + q; });
   store.set(ukey('mb_cart'),cart); store.set('mb_cart:guest',{});
   favs = new Set(store.get(ukey('mb_favs'),[]));
+  const needsSec = !isAdminEmail(user.email) && !normalizeAnswer(parseSecurityAnswers(user.securityAnswers || user.favoriteColor).q1);
   if(window.mbNeedsPasswordSetup){
     authRequired=true; renderAuth('setPassword'); openModal('auth');
   } else if(window.mbPendingRegistration){
     renderAuth('verify'); openModal('auth');
-  } else if(window.mbNeedsPhoneLink){
-    authRequired=true; renderAuth('linkPhone'); openModal('auth');
-  } else if(!user.first || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); } else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
+  } else if(!user.first || !user.last || needsSec){ authRequired=true; renderAuth('profile'); openModal('auth'); } else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
 }
-function afterAuth(msg){ authRequired=false; window.mbNeedsPhoneLink=false; closeModal('auth'); renderAcct(); renderAll(); if(msg) toast(msg); }
+function afterAuth(msg){ authRequired=false; closeModal('auth'); renderAcct(); renderAll(); if(msg) toast(msg); }
 const PHONE_TAKEN = "Bu telefon raqam boshqa akkauntga ulangan. Boshqa raqam kiriting.";
 async function saveProfile(){
-  const first = $('#pFirst').value.trim(), last = $('#pLast').value.trim(), ph = digits($('#pPhone').value), color=$('#pColor')?$('#pColor').value.trim().toLowerCase():'', name = first + ' ' + last;
+  const first = $('#pFirst').value.trim(), last = $('#pLast').value.trim(), ph = digits($('#pPhone').value), name = first + ' ' + last;
+  const answers = {};
+  SECURITY_QUESTIONS.forEach((q,i)=>{ answers[q.key] = normalizeAnswer($('#pQ'+(i+1)) ? $('#pQ'+(i+1)).value : ''); });
   if(first.length < 2) return authErr('Ismingizni kiriting');
   if(last.length < 2) return authErr('Familiyangizni kiriting');
   if(ph && ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
-  if(!color) return authErr("Yoqtirgan rangingizni tanlang");
-  if(FB_CFG){
+  if(SECURITY_QUESTIONS.some(q => !answers[q.key])) return authErr("Barcha 4 ta xavfsizlik savoliga javob bering");
+  const encodedSec = encodeSecurityAnswers(answers);
+  if(hasFbSession()){
     const btn = $('#pSave');
     if(btn) btn.disabled = true;
-    try{
-      await fbInit();
-      const currentUser = fb.auth.currentUser;
-      if(!currentUser) throw new Error("Firebase'da faol kirish topilmadi.");
-      if(ph && currentUser.phoneNumber !== '+998' + ph){
-        const existingPhone = await fb.F.getDoc(fb.F.doc(fb.db,'phones',ph));
-        if(existingPhone.exists() && existingPhone.data().uid !== currentUser.uid) return authErr(PHONE_TAKEN);
-        window.mbPendingProfile = {first,last,phone:ph,color};
-        window.mbPhoneLinkVerificationId = await requestPhoneVerification(ph);
-        clearPhoneRecaptcha();
-        renderAuth('profilePhoneVerify');
-        return;
-      }
-    }catch(e){ return authErr(phoneAuthError(e)); }
-    finally{ if(btn && btn.isConnected) btn.disabled = false; }
-    try{ await fbSaveProfile(first, last, ph, color); }
+    try{ await fbSaveProfile(first, last, ph, encodedSec); }
     catch(e){ return authErr(e && e.code==='phone-taken' ? PHONE_TAKEN : "Saqlab bo'lmadi: " + fbErrMsg(e)); }
+    finally{ if(btn && btn.isConnected) btn.disabled = false; }
   } else {
     const all = profiles(), me = user.email.toLowerCase();
     if(ph && Object.entries(all).some(([em,p])=>em!==me && p.phone===ph)) return authErr(PHONE_TAKEN);
-    all[me] = {name, first, last, phone:ph, favoriteColor:color, at:(all[me] && all[me].at) || Date.now()}; store.set('mb_profiles',all);
+    all[me] = {...(all[me]||{}), name, first, last, phone:ph, favoriteColor:encodedSec, securityAnswers:answers, at:(all[me] && all[me].at) || Date.now()};
+    store.set('mb_profiles',all);
   }
-  Object.assign(user,{name,first,last,favoriteColor:color});
+  Object.assign(user,{name,first,last,favoriteColor:encodedSec,securityAnswers:answers});
   if(ph) user.phone=ph; else delete user.phone;
   saveSession(user);
+  saveRecoveryRecord({uid:user.uid||'',email:user.email,name,first,last,phone:ph,securityAnswers:answers});
   afterAuth("Ma'lumotlar saqlandi");
 }
 function signOut(){
   fbAuthFlowInProgress = false;
   stopMyOrderWatch(); $('#myOrders').classList.remove('on');
-  clearPhoneRecaptcha();
   if(FB_CFG && fb.auth) fb.A.signOut(fb.auth).catch(()=>{});
-  user = null; window.mbNeedsPasswordSetup=false; window.mbNeedsPhoneLink=false;
-  delete window.mbPendingRegistration; delete window.mbPendingProfile; delete window.mbPhoneLinkVerificationId;
-  window.mbPhoneLinkSmsSent=false; delete window.mbPasswordResetSent; delete window.mbPasswordResetConfirmation;
+  user = null; window.mbNeedsPasswordSetup=false;
+  delete window.mbPendingRegistration; delete window.mbRecoveryTarget;
   saveSession(null);
-  authRequired = false; window.mbAuthMode = 'login'; renderAuth('login');
+  authRequired = true; window.mbAuthMode = 'welcome'; renderAuth('welcome');
   cart = store.get(ukey('mb_cart'),{}); favs = new Set(store.get(ukey('mb_favs'),[]));
   $('#umenu').classList.remove('on'); closeModal('admin');
-  renderAcct(); renderAll(); closeModal('auth'); toast('Akkauntdan chiqdingiz');
+  renderAcct(); renderAll(); openModal('auth'); toast('Akkauntdan chiqdingiz');
 }
 
 /* --- admin panel --- */
@@ -2932,7 +3100,7 @@ async function admSave(){
 function deleteProduct(id){
   const item = P.find(x=>x.id===id);
   if(!item || (!isAdmin() && !ownsProduct(item))) return;
-  if(FB_CFG){
+  if(hasFbSession()){
     delete cart[id]; favs.delete(id); store.set(ukey('mb_cart'),cart); store.set(ukey('mb_favs'),[...favs]);
     fbDeleteProduct(id).then(()=>{
       if(pdOpen && pd.id===id) leaveDetail();
@@ -3012,8 +3180,9 @@ async function saveSellerProduct(){
   if(price <= 0) { error.textContent = 'Narxni kiriting'; error.classList.add('on'); return; }
   button.disabled = true;
   try{
-    let uid = `local:${user.email.toLowerCase()}`, email = user.email;
-    if(FB_CFG){
+    let uid = user.uid || `local:${user.email.toLowerCase()}`, email = user.email;
+    const useFb = hasFbSession();
+    if(useFb){
       await fbInit();
       const currentUser = fb.auth.currentUser;
       if(!currentUser || !currentUser.email) throw new Error('Kirmagansiz');
@@ -3025,7 +3194,7 @@ async function saveSellerProduct(){
       r:0, rv:0, s:0, img:sellerImg||PLACEHOLDER, desc:description,
       ownerUid:uid, ownerEmail:email, cover:false
     });
-    if(FB_CFG){ await fb.F.setDoc(fb.F.doc(fb.db,'products',String(id)),fbClean(item)); fbEmpty = false; }
+    if(useFb){ await fb.F.setDoc(fb.F.doc(fb.db,'products',String(id)),fbClean(item)); fbEmpty = false; }
     P = [item, ...P.filter(product=>String(product.id)!==String(item.id))];
     afterProducts();
     renderSellerManager();
@@ -3074,107 +3243,157 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{
 document.addEventListener('click',e=>{ if(!e.target.closest('#umenu') && !e.target.closest('#hacc') && !e.target.closest('[data-n=me]')) $('#umenu').classList.remove('on'); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.querySelectorAll('.modal').forEach(m=>{ if(m.id!=='auth'||!authRequired) m.classList.remove('on'); }); stopMyOrderWatch(); $('#umenu').classList.remove('on'); } });
 $('#authBody').addEventListener('click',e=>{
+  const stepBtn = e.target.closest('[data-auth-step]');
+  if(stepBtn){
+    const nextStep = stepBtn.dataset.authStep;
+    authRequired = !user;
+    delete window.mbPendingRegistration;
+    if(nextStep==='welcome') window.mbAuthMode = 'welcome';
+    renderAuth(nextStep);
+    openModal('auth');
+    return;
+  }
   if(e.target.closest('[data-auth-mode]')){
     const mode = e.target.closest('[data-auth-mode]').dataset.authMode;
     window.mbAuthMode = mode;
-    authRequired = mode==='register';
+    authRequired = !user;
     delete window.mbPendingRegistration;
     renderAuth('login');
     openModal('auth');
     setTimeout(()=>$('#demoEmail')?.focus(),180);
     return;
   }
-  if(e.target.closest('.password-toggle')){
-    const pass = $('#demoPassword');
-    if(pass){ pass.type = pass.type === 'password' ? 'text' : 'password'; }
+  const toggleBtn = e.target.closest('.password-toggle');
+  if(toggleBtn){
+    const targetId = toggleBtn.dataset.passToggle || 'demoPassword';
+    const pass = $('#' + targetId);
+    if(pass){
+      const nextType = pass.type === 'password' ? 'text' : 'password';
+      pass.type = nextType;
+      const lbl = toggleBtn.querySelector('span');
+      if(lbl) lbl.textContent = nextType === 'text' ? 'Yashirish' : "Ko'rsatish";
+    }
+    return;
+  }
+  if(e.target.closest('#suggestPass')){
+    const strong = makeStrongPassword();
+    const p1 = $('#demoPassword'), p2 = $('#demoPasswordConfirm');
+    if(p1){ p1.value = strong; p1.type = 'text'; }
+    if(p2){ p2.value = strong; p2.type = 'text'; }
+    document.querySelectorAll('#authBody .password-toggle span').forEach(s=>{ s.textContent = 'Yashirish'; });
+    updatePasswordMeterUI();
+    toast("Kuchli parol yaratildi — uni eslab qoling");
+    return;
+  }
+  const colorBtn = e.target.closest('[data-color-pick]');
+  if(colorBtn){
+    document.querySelectorAll('#authBody .color-chip').forEach(c=>c.classList.remove('on'));
+    colorBtn.classList.add('on');
+    const sc = $('#securityColor'); if(sc) sc.value = colorBtn.dataset.colorPick;
+    return;
+  }
+  if(e.target.closest('#backToStep1')){
+    window.mbAuthMode = 'register';
+    renderAuth('login');
+    setTimeout(()=>$('#demoEmail')?.focus(),180);
+    return;
   }
   if(e.target.closest('#demoGo')){
-    const em = $('#demoEmail').value.trim().toLowerCase();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
-    signIn({email:em, name:em.split('@')[0]});
-  }
-  if(e.target.closest('#skipRegPhone')){
-    $('#regPhone').value = '';
-    toast("Telefon raqami keyinroq so'raladi");
+    const raw = $('#demoEmail') ? $('#demoEmail').value : '';
+    if(!raw.trim()){ window.mbAuthMode = 'login'; renderAuth('login'); setTimeout(()=>$('#demoEmail')?.focus(),180); return authErr("Kirish uchun username yoki email kiriting"); }
+    const id = resolveAuthIdentity(raw);
+    if(!id.valid) return authErr(id.error);
+    signIn({email:id.email, name:id.username});
     return;
   }
   if(e.target.closest('#authSubmit')){
-    const em = $('#demoEmail').value.trim().toLowerCase();
-    const pw = $('#demoPassword').value;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
+    const id = resolveAuthIdentity($('#demoEmail')?.value);
+    const pw = $('#demoPassword')?.value || '';
+    if(!id.valid) return authErr(id.error);
     if(window.mbAuthMode==='register'){
-      if(FB_CFG && isAdminEmail(em)) return authErr("Admin akkauntiga faqat Google orqali kiring.");
-      const confirmation = $('#demoPasswordConfirm').value;
-      if(!/^\d{6}$/.test(pw)) return authErr("Parol aynan 6 ta raqamdan iborat bo'lsin");
+      if(id.isEmail) return authErr("Ro'yxatdan o'tishda faqat username kiriting (3-20 belgi, @ belgisiz)");
+      if(FB_CFG && isAdminEmail(id.email)) return authErr("Admin akkauntiga faqat Google orqali kiring.");
+      const st = passwordStrength(pw);
+      if(!st.ok) return authErr("Parol kamida 7 belgi, kichik harf, bosh harf va raqamdan iborat bo'lsin");
+      const confirmation = $('#demoPasswordConfirm')?.value || '';
       if(pw !== confirmation) return authErr("Kiritilgan parollar bir xil emas");
-      const first = $('#regFirst').value.trim(), last = $('#regLast').value.trim(), ph = digits($('#regPhone').value);
-      if(first.length < 2) return authErr('Ismingizni kiriting');
-      if(last.length < 2) return authErr('Familiyangizni kiriting');
-      if(ph && ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
-      window.mbPendingRegistration = {first,last,phone:ph,email:em,password:pw};
+      if(!FB_CFG && profiles()[id.email]){
+        return authErr("Bu username band. Boshqa username tanlang yoki kirish bo'limiga o'ting.");
+      }
+      window.mbPendingRegistration = {
+        ...(window.mbPendingRegistration||{}),
+        username:id.username, email:id.email, password:pw
+      };
       renderAuth('verify');
       return;
     }
     if(pw.length < 6) return authErr("Parol kamida 6 ta belgidan iborat bo'lsin");
-    if(FB_CFG && isAdminEmail(em)) return authErr("Admin akkauntiga faqat Google orqali kiring.");
-    if(FB_CFG) fbEmailAuth(em,pw);
-    else signIn({email:em, name:em.split('@')[0]});
+    if(FB_CFG && isAdminEmail(id.email)) return authErr("Admin akkauntiga faqat Google orqali kiring.");
+    if(FB_CFG) fbEmailAuth(id.email, pw);
+    else {
+      const all = profiles();
+      const pr = all[id.email];
+      if(pr && pr.password && pr.password !== pw) return authErr("Username yoki parol noto'g'ri");
+      signIn({email:id.email, name:(pr && pr.name) || id.username});
+    }
+    return;
   }
   if(e.target.closest('#forgotPassword')){
-    authRequired = false;
-    delete window.mbPasswordResetSent;
-    delete window.mbPasswordResetConfirmation;
-    clearPhoneRecaptcha();
+    authRequired = !user;
+    window.mbRecoveryPrefill = ($('#demoEmail') && $('#demoEmail').value || '').trim();
+    delete window.mbRecoveryTarget;
     renderAuth('recovery');
     openModal('auth');
     return;
   }
   if(e.target.closest('#setPasswordSubmit')){ saveGooglePassword(); return; }
   if(e.target.closest('#fbGo')) fbLogin();
-  if(e.target.closest('#demoGo')){
-    const em = $('#demoEmail') ? $('#demoEmail').value.trim().toLowerCase() : '';
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return authErr("To'g'ri email manzil kiriting");
-    signIn({email:em,name:em.split('@')[0]});
-  }
   if(e.target.closest('#verifySubmit')){
     const pending = window.mbPendingRegistration;
     if(!pending) return authErr("Ro'yxatdan o'tishni qayta boshlang");
-    const color = $('#securityColor') ? $('#securityColor').value.trim().toLowerCase() : '';
+    const first = $('#regFirst') ? $('#regFirst').value.trim() : '';
+    const last = $('#regLast') ? $('#regLast').value.trim() : '';
     const ph = digits($('#verifyPhone') ? $('#verifyPhone').value : '');
-    if(!color) return authErr("Yoqtirgan rangingizni tanlang");
+    const answers = {};
+    SECURITY_QUESTIONS.forEach((q,i)=>{ answers[q.key] = normalizeAnswer($('#secQ'+(i+1)) ? $('#secQ'+(i+1)).value : ''); });
+    if(first.length < 2) return authErr('Ismingizni kiriting');
+    if(last.length < 2) return authErr('Familiyangizni kiriting');
     if(ph && ph.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam)");
-    if(pending.phone && ph && ph !== pending.phone) return authErr("Telefon raqam ro'yxatdan o'tishdagi raqam bilan bir xil bo'lsin");
+    if(SECURITY_QUESTIONS.some(q => !answers[q.key])) return authErr("Barcha 4 ta xavfsizlik savoliga javob bering");
+    const encodedSec = encodeSecurityAnswers(answers);
+    pending.first = first; pending.last = last; pending.phone = ph; pending.securityAnswers = answers;
     if(!FB_CFG){
       const all = profiles(), me = pending.email;
+      if(all[me]) return authErr("Bu username band. Boshqa username tanlang.");
       if(ph && Object.entries(all).some(([em,p])=>em!==me && p.phone===ph)) return authErr(PHONE_TAKEN);
-      all[me] = {name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:ph,email:me,favoriteColor:color,at:Date.now()};
+      all[me] = {name:first+' '+last, first, last, phone:ph, email:me, username:pending.username, password:pending.password, favoriteColor:encodedSec, securityAnswers:answers, at:Date.now()};
       store.set('mb_profiles',all);
-      signIn({email:me,name:pending.first+' '+pending.last,phone:ph});
+      saveRecoveryRecord({email:me, username:pending.username, name:first+' '+last, first, last, phone:ph, securityAnswers:answers});
       delete window.mbPendingRegistration;
-      afterAuth("Akkaunt tasdiqlandi");
+      signIn({email:me,name:first+' '+last,phone:ph,favoriteColor:encodedSec,securityAnswers:answers});
+      afterAuth("Hisob muvaffaqiyatli yaratildi");
       return;
     }
+    const btn = $('#verifySubmit');
+    if(btn) btn.disabled = true;
     (async()=>{
       fbAuthFlowInProgress = true;
       try{
         await fbInit();
-        const currentUser = fb.auth.currentUser;
-        if(!currentUser || currentUser.email.toLowerCase() !== pending.email){
-          await fb.A.createUserWithEmailAndPassword(fb.auth,pending.email,pending.password);
+        let currentUser = fb.auth.currentUser;
+        if(!currentUser || (currentUser.email||'').toLowerCase() !== pending.email){
+          const cred = await fb.A.createUserWithEmailAndPassword(fb.auth,pending.email,pending.password);
+          currentUser = cred.user || fb.auth.currentUser;
         }
-        await fbSaveProfile(pending.first,pending.last,ph,color);
-        if(!user) user = {email:pending.email,name:pending.first+' '+pending.last};
-        Object.assign(user,{uid:currentUser.uid,email:pending.email,name:pending.first+' '+pending.last,first:pending.first,last:pending.last,favoriteColor:color});
+        await fbSaveProfile(first,last,ph,encodedSec);
+        if(!user) user = {email:pending.email,name:first+' '+last};
+        Object.assign(user,{uid:currentUser.uid,email:pending.email,name:first+' '+last,first,last,favoriteColor:encodedSec,securityAnswers:answers});
         if(ph) user.phone=ph; else delete user.phone;
-        saveSession(user); delete window.mbPendingRegistration;
-        if(ph){
-          window.mbNeedsPhoneLink = true;
-          window.mbPhoneLinkSmsSent = false;
-          renderAuth('linkPhone');
-        }else{
-          fbAuthFlowInProgress = false;
-          afterAuth("Akkaunt yaratildi. Telefon raqamini keyinroq profilingizda qo'shishingiz mumkin.");
-        }
+        saveSession(user);
+        saveRecoveryRecord({uid:currentUser.uid, email:pending.email, username:pending.username, name:first+' '+last, first, last, phone:ph, securityAnswers:answers});
+        delete window.mbPendingRegistration;
+        fbAuthFlowInProgress = false;
+        afterAuth("Hisob muvaffaqiyatli yaratildi");
       }catch(e){
         fbAuthFlowInProgress = false;
         const c = e && e.code;
@@ -3182,191 +3401,97 @@ $('#authBody').addEventListener('click',e=>{
           fbAuthFlowInProgress = false;
           delete window.mbPendingRegistration;
           window.mbAuthMode='login';
-          authRequired=false;
+          authRequired=!user;
           renderAuth('login');
           openModal('auth');
-          return authErr("Bu email oldin ro'yxatdan o'tgan. Kirish bo'limidan foydalaning.");
+          return authErr("Bu username band. Kirish bo'limidan foydalaning.");
         }
         authErr(c==='phone-taken' ? PHONE_TAKEN : "Saqlab bo'lmadi: "+fbErrMsg(e));
-      }
+      }finally{ if(btn && btn.isConnected) btn.disabled = false; }
     })();
-  }
-  if(e.target.closest('#skipVerifyPhone')){
-    $('#verifyPhone').value = '';
-    toast("Telefon raqami keyinroq so'raladi");
-    return;
-  }
-  if(e.target.closest('#phoneLinkSend')){
-    const phone = digits(user && user.phone);
-    if(phone.length !== 9) return authErr("Profil telefon raqami noto'g'ri. Ma'lumotlarni tekshiring.");
-    const btn = $('#phoneLinkSend');
-    btn.disabled = true;
-    requestPhoneVerification(phone).then(verificationId=>{
-      clearPhoneRecaptcha();
-      window.mbPhoneLinkVerificationId = verificationId;
-      window.mbPhoneLinkSmsSent = true;
-      renderAuth('linkPhone');
-      toast("SMS kodi yuborildi.");
-    }).catch(error=>authErr(phoneAuthError(error))).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
-  }
-  if(e.target.closest('#phoneLinkConfirm')){
-    const code = $('#phoneLinkCode').value.trim();
-    const phone = digits(user && user.phone);
-    if(!/^\d{6}$/.test(code)) return authErr("SMS orqali kelgan 6 xonali kodni kiriting.");
-    fbAuthFlowInProgress = true;
-    const btn = $('#phoneLinkConfirm');
-    btn.disabled = true;
-    (async()=>{
-      try{
-        await confirmPhoneLink(phone, code);
-        clearPhoneRecaptcha();
-        delete window.mbPhoneLinkVerificationId;
-        window.mbPhoneLinkSmsSent = false;
-        window.mbNeedsPhoneLink = false;
-        fbAuthFlowInProgress = false;
-        afterAuth("Telefon raqami tasdiqlandi.");
-      }catch(error){
-        fbAuthFlowInProgress = false;
-        authErr(phoneAuthError(error));
-      }finally{ if(btn.isConnected) btn.disabled = false; }
-    })();
-  }
-  if(e.target.closest('#phoneLinkSkip')){
-    clearPhoneRecaptcha();
-    delete window.mbPhoneLinkVerificationId;
-    window.mbPhoneLinkSmsSent = false;
-    window.mbNeedsPhoneLink = false;
-    fbAuthFlowInProgress = false;
-    if(!user.first || !user.last){
-      authRequired = true;
-      renderAuth('profile');
-      openModal('auth');
-    }else afterAuth("Telefon tasdiqlashni keyinroq qilishingiz mumkin.");
-    return;
-  }
-  if(e.target.closest('#phoneLinkSignOut')){
-    fbAuthFlowInProgress = false;
-    delete window.mbPendingRegistration;
-    window.mbPhoneLinkSmsSent = false;
-    clearPhoneRecaptcha();
-    signOut();
   }
   if(e.target.closest('#backToLogin')){
-    authRequired = false;
-    delete window.mbPasswordResetSent;
-    delete window.mbPasswordResetConfirmation;
+    authRequired = !user;
+    delete window.mbRecoveryTarget;
     delete window.mbPendingRegistration;
-    window.mbNeedsPhoneLink = false;
     fbAuthFlowInProgress = false;
-    clearPhoneRecaptcha();
     window.mbAuthMode='login';
     if(FB_CFG && fb.auth && fb.auth.currentUser) fb.A.signOut(fb.auth).catch(()=>{});
     renderAuth('login');
     openModal('auth');
   }
-  if(e.target.closest('#recoverySubmit')){
-    const phone = digits($('#recoveryPhone').value);
-    if(phone.length !== 9) return authErr("Telefon raqamni to'liq kiriting (9 ta raqam).");
-    if(!FB_CFG){
-      return authErr("SMS orqali parol tiklash uchun Firebase sozlangan bo'lishi kerak.");
+  if(e.target.closest('#recoveryNext')){
+    const id = resolveAuthIdentity($('#recoveryIdentity')?.value);
+    if(!id.valid) return authErr(id.error);
+    if(isAdminEmail(id.email)) return authErr("Admin akkauntiga faqat Google orqali kiring.");
+    const rec = findRecoveryRecord(id);
+    if(!rec) return authErr("Bu qurilmada ushbu hisobning xavfsizlik savollari topilmadi.");
+    const ans = parseSecurityAnswers(rec.securityAnswers);
+    if(!normalizeAnswer(ans.q1)) return authErr("Bu hisob uchun xavfsizlik savollari saqlanmagan.");
+    window.mbRecoveryTarget = rec;
+    renderAuth('recovery');
+    return;
+  }
+  if(e.target.closest('#recoveryBackIdentity')){
+    delete window.mbRecoveryTarget;
+    renderAuth('recovery');
+    return;
+  }
+  if(e.target.closest('#recoveryVerifyEnter')){
+    const target = window.mbRecoveryTarget;
+    if(!target) return authErr("Avval username yoki email kiriting.");
+    if(isAdminEmail(target.email)) return authErr("Admin akkauntiga faqat Google orqali kiring.");
+    const saved = parseSecurityAnswers(target.securityAnswers);
+    const activeQs = SECURITY_QUESTIONS.filter(q => q.key==='q1' || !!normalizeAnswer(saved[q.key]));
+    for(const q of activeQs){
+      const val = normalizeAnswer($('#rec_' + q.key)?.value);
+      if(!val) return authErr("Barcha xavfsizlik savollariga javob bering.");
+      if(val !== normalizeAnswer(saved[q.key])) return authErr("Javoblar noto'g'ri. Qayta tekshirib kiriting.");
     }
-    const btn = $('#recoverySubmit');
-    btn.disabled = true;
-    requestPhoneSignIn(phone).then(confirmation=>{
-      clearPhoneRecaptcha();
-      window.mbPasswordResetSent = phone;
-      window.mbPasswordResetConfirmation = confirmation;
-      renderAuth('recovery');
-      toast("Agar raqam SMS tiklashga ulangan bo'lsa, tasdiqlash kodi yuboriladi.");
-    }).catch(error=>authErr(phoneAuthError(error))).finally(()=>{ if(btn.isConnected) btn.disabled = false; });
-  }
-  if(e.target.closest('#recoveryConfirm')){
-    const phone = window.mbPasswordResetSent;
-    const confirmationResult = window.mbPasswordResetConfirmation;
-    const code = $('#recoveryCode').value.trim();
-    const password = $('#recoveryPassword').value;
-    const confirmation = $('#recoveryPasswordConfirm').value;
-    if(!phone || !confirmationResult) return authErr("Parol tiklashni qayta boshlang.");
-    if(!/^\d{6}$/.test(code)) return authErr("SMS orqali kelgan 6 xonali kodni kiriting.");
-    if(password.length < 6 || password.length > 128) return authErr("Parol kamida 6 ta, ko'pi bilan 128 ta belgi bo'lishi kerak");
-    if(password !== confirmation) return authErr("Kiritilgan parollar bir xil emas");
-    const btn = $('#recoveryConfirm');
-    btn.disabled = true;
-    fbAuthFlowInProgress = true;
-    (async()=>{
-      try{
-        const result = await confirmationResult.confirm(code);
-        const recoveredUser = result.user;
-        const hasPassword = recoveredUser.providerData.some(provider=>provider.providerId==='password');
-        if(recoveredUser.phoneNumber !== '+998' + phone || !hasPassword){
-          throw new Error("Bu telefon email va parol bilan kiriladigan akkauntga ulanmagan.");
-        }
-        await fb.A.updatePassword(recoveredUser, password);
-        await fb.A.signOut(fb.auth);
-        delete window.mbPasswordResetSent;
-        delete window.mbPasswordResetConfirmation;
-        clearPhoneRecaptcha();
-        fbAuthFlowInProgress = false;
-        window.mbAuthMode='login';
-        renderAuth('login');
-        toast("Parol yangilandi. Yangi parolingiz bilan kiring.");
-      }catch(error){
-        if(fb.auth.currentUser) await fb.A.signOut(fb.auth).catch(()=>{});
-        fbAuthFlowInProgress = false;
-        authErr(error.code ? phoneAuthError(error) : error.message || phoneAuthError(error));
-      }finally{ if(btn.isConnected) btn.disabled = false; }
-    })();
-  }
-  if(e.target.closest('#profilePhoneBack')){
-    clearPhoneRecaptcha();
-    delete window.mbPhoneLinkVerificationId;
-    delete window.mbPendingProfile;
-    renderAuth('profile');
-  }
-  if(e.target.closest('#profilePhoneConfirm')){
-    const pending = window.mbPendingProfile;
-    const code = $('#profilePhoneCode').value.trim();
-    if(!pending || !/^\d{6}$/.test(code)) return authErr("SMS orqali kelgan 6 xonali kodni kiriting.");
-    const btn = $('#profilePhoneConfirm');
-    btn.disabled = true;
-    fbAuthFlowInProgress = true;
-    (async()=>{
-      try{
-        const currentUser = fb.auth.currentUser;
-        if(!currentUser || currentUser.phoneNumber !== '+998' + pending.phone){
-          await confirmPhoneLink(pending.phone, code);
-        }
-        await fbSaveProfile(pending.first, pending.last, pending.phone, pending.color);
-        Object.assign(user,{name:pending.first+' '+pending.last,first:pending.first,last:pending.last,phone:pending.phone,favoriteColor:pending.color});
-        saveSession(user);
-        clearPhoneRecaptcha();
-        delete window.mbPhoneLinkVerificationId;
-        delete window.mbPendingProfile;
-        fbAuthFlowInProgress = false;
-        afterAuth("Telefon raqami tasdiqlandi va ma'lumotlar saqlandi.");
-      }catch(error){
-        fbAuthFlowInProgress = false;
-        authErr(phoneAuthError(error));
-      }finally{ if(btn.isConnected) btn.disabled = false; }
-    })();
+    delete window.mbRecoveryTarget;
+    delete window.mbRecoveryPrefill;
+    signIn({
+      uid: target.uid || '',
+      email: target.email,
+      name: target.name,
+      first: target.first,
+      last: target.last,
+      phone: target.phone,
+      favoriteColor: encodeSecurityAnswers(saved),
+      securityAnswers: saved,
+      authProvider: 'security-questions'
+    }, true);
+    afterAuth("Xavfsizlik savollari tasdiqlandi! Xush kelibsiz");
+    return;
   }
   if(e.target.closest('#pSave')) saveProfile();
 });
 $('#authBody').addEventListener('input',e=>{
-  if(['pPhone','regPhone','verifyPhone','recoveryPhone'].includes(e.target.id)) e.target.value = fmtPhone(e.target.value);
+  if(['pPhone','regPhone','verifyPhone'].includes(e.target.id)) e.target.value = fmtPhone(e.target.value);
+  if(e.target.id==='demoEmail' && window.mbAuthMode==='register'){
+    const hint = $('#userHint');
+    if(hint){
+      const raw = e.target.value.trim();
+      if(!raw){ hint.textContent = '3-20 belgi: lotin harflari, raqam, _ va nuqta'; hint.className = 'fld-hint'; }
+      else if(raw.includes('@')){ hint.textContent = "Faqat username kiriting (@ belgisisiz)"; hint.className = 'fld-hint bad'; }
+      else if(/^[a-zA-Z0-9._]{3,20}$/.test(raw)){ hint.textContent = '@' + raw.toLowerCase() + ' — username tayyor'; hint.className = 'fld-hint ok'; }
+      else { hint.textContent = '3-20 belgi: lotin harflari, raqam, _ va nuqta'; hint.className = 'fld-hint bad'; }
+    }
+  }
+  if(['demoPassword','demoPasswordConfirm'].includes(e.target.id) && window.mbAuthMode==='register'){
+    updatePasswordMeterUI();
+  }
   const er = $('#authErr'); if(er) er.classList.remove('on');
 });
-$('#authBody').addEventListener('change',e=>{
-  if(e.target.id==='authLang'){
-    localStorage.setItem('mb_auth_lang',e.target.value);
-    if(typeof setSiteLanguage==='function') setSiteLanguage(e.target.value);
-    renderAuth('login');
-  }
+$('#authLang')?.addEventListener('change',e=>{
+  localStorage.setItem('mb_auth_lang',e.target.value);
+  if(typeof setSiteLanguage==='function') setSiteLanguage(e.target.value);
+  renderAuth(window.mbCurrentAuthStep || 'welcome');
 });
 $('#admBody').addEventListener('input',()=>{ const er = $('#admErr'); if(er) er.classList.remove('on'); });
 $('#authBody').addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
-  const b = $('#recoveryConfirm') || $('#recoverySubmit') || $('#phoneLinkConfirm') || $('#phoneLinkSend') || $('#profilePhoneConfirm') || $('#verifySubmit') || $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
+  const b = $('#recoveryVerifyEnter') || $('#recoveryNext') || $('#verifySubmit') || $('#setPasswordSubmit') || $('#authSubmit') || $('#demoGo') || $('#pSave'); if(b){ e.preventDefault(); b.click(); }
 });
 $('#admBody').addEventListener('click',e=>{
   if(!isAdmin()) return;
@@ -3420,7 +3545,12 @@ async function fbOnAuth(fu){
   if(fbAuthFlowInProgress) return;
   if(!fu){
     stopMyOrderWatch(); $('#myOrders').classList.remove('on');
-    if(user){ user = null; saveSession(null); cart = store.get(ukey('mb_cart'),{}); favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll(); }
+    if(user && user.authProvider === 'security-questions') return;
+    if(user){
+      user = null; saveSession(null); cart = store.get(ukey('mb_cart'),{}); favs = new Set(store.get(ukey('mb_favs'),[]));
+      renderAcct(); renderAll();
+      authRequired = true; window.mbAuthMode = 'welcome'; renderAuth('welcome'); openModal('auth');
+    }
     return;
   }
   if(user && user.email.toLowerCase() !== (fu.email||'').toLowerCase()){
@@ -3433,21 +3563,23 @@ async function fbOnAuth(fu){
   if(prof) fbRestoreState(fu.email, prof);
   const info = {uid:fu.uid, email:fu.email, name:(prof && prof.name) || fu.displayName || '', picture:fu.photoURL || '', phone:prof && prof.phone, first:prof && prof.first, last:prof && prof.last, favoriteColor:prof && prof.favoriteColor, authProvider};
   const needsPasswordSetup = !isAdminEmail(fu.email) && fu.providerData.some(p=>p.providerId==='google.com') && !fu.providerData.some(p=>p.providerId==='password');
-  const needsPhoneLink = !isAdminEmail(fu.email) && fu.providerData.some(p=>p.providerId==='password')
-    && !!info.phone && fu.phoneNumber !== '+998' + info.phone;
   const silent = !fbInteractive;
   fbInteractive = false;
   window.mbNeedsPasswordSetup = needsPasswordSetup;
-  window.mbNeedsPhoneLink = needsPhoneLink;
   if(user && user.email.toLowerCase() === (fu.email||'').toLowerCase()){
     user.uid = fu.uid;
     user.authProvider = authProvider;
     user.name = info.name || user.name; user.phone = info.phone || user.phone; user.first = info.first || user.first; user.last = info.last || user.last; user.favoriteColor=info.favoriteColor||user.favoriteColor;
-    saveSession(user); cart = {...store.get(ukey('mb_cart'),{})}; favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll();
+    if(user.favoriteColor) user.securityAnswers = parseSecurityAnswers(user.favoriteColor);
+    saveSession(user);
+    if(user.first && user.last && user.favoriteColor){
+      saveRecoveryRecord({uid:fu.uid,email:user.email,name:user.name,first:user.first,last:user.last,phone:user.phone||'',securityAnswers:user.favoriteColor});
+    }
+    cart = {...store.get(ukey('mb_cart'),{})}; favs = new Set(store.get(ukey('mb_favs'),[])); renderAcct(); renderAll();
+    const needsSec = !isAdminEmail(user.email) && !normalizeAnswer(parseSecurityAnswers(user.securityAnswers || user.favoriteColor).q1);
     if(window.mbPendingRegistration){ renderAuth('verify'); openModal('auth'); }
     else if(needsPasswordSetup){ window.mbNeedsPasswordSetup=true; authRequired=true; renderAuth('setPassword'); openModal('auth'); }
-    else if(needsPhoneLink){ authRequired=true; renderAuth('linkPhone'); openModal('auth'); }
-    else if(!user.first || !user.last){ authRequired=true; renderAuth('profile'); openModal('auth'); }
+    else if(!user.first || !user.last || needsSec){ authRequired=true; renderAuth('profile'); openModal('auth'); }
     else afterAuth(silent ? '' : 'Xush kelibsiz, ' + user.name.split(' ')[0]);
     return;
   }
@@ -3480,7 +3612,7 @@ async function fbLogin(){
   }
 }
 async function fbEmailAuth(email, password){
-  const btn = $('#fbGoPrimary'); if(btn) btn.disabled = true;
+  const btn = $('#authSubmit'); if(btn) btn.disabled = true;
   try{
     await fbInit(); fbInteractive = true;
     await fb.A.signInWithEmailAndPassword(fb.auth, email, password);
@@ -3490,19 +3622,19 @@ async function fbEmailAuth(email, password){
     const message = c==='auth/operation-not-allowed'
       ? "Firebase'da Email/Password provayderi yoqilmagan. Firebase Console → Authentication → Sign-in method → Email/Password → Enable."
       : c==='auth/email-already-in-use'
-      ? "Bu email oldin ro'yxatdan o'tgan. Kirish tugmasini tanlang yoki Google orqali kiring."
+      ? "Bu username yoki email oldin ro'yxatdan o'tgan. Kirish tugmasini tanlang yoki Google orqali kiring."
       : c==='auth/invalid-credential' || c==='auth/wrong-password'
-        ? "Email yoki parol noto'g'ri. Parolni unutgan bo'lsangiz, SMS orqali tiklang."
+        ? "Username (yoki email) yoki parol noto'g'ri."
       : c==='auth/user-not-found'
-        ? "Bunday email topilmadi. Avval ro'yxatdan o'ting."
+        ? "Bunday hisob topilmadi. Avval ro'yxatdan o'ting."
       : c==='auth/weak-password'
-        ? "Parol kamida 6 ta belgidan iborat bo'lsin."
+        ? "Parol kamida 7 ta belgidan iborat bo'lsin."
         : c==='auth/too-many-requests'
           ? "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring."
           : 'Kirishda xatolik: ' + (c || (e && e.message) || e);
     authErr(message);
   }finally{
-    if(btn) btn.disabled = false;
+    if(btn && btn.isConnected) btn.disabled = false;
   }
 }
 async function saveGooglePassword(){
@@ -3519,10 +3651,7 @@ async function saveGooglePassword(){
     const credential = fb.A.EmailAuthProvider.credential(currentUser.email, password);
     await fb.A.linkWithCredential(currentUser, credential);
     window.mbNeedsPasswordSetup = false;
-    if(user.phone && currentUser.phoneNumber !== '+998' + user.phone){
-      window.mbNeedsPhoneLink = true;
-      renderAuth('linkPhone'); openModal('auth');
-    } else if(!user.first || !user.last){ renderAuth('profile'); openModal('auth'); }
+    if(!user.first || !user.last){ renderAuth('profile'); openModal('auth'); }
     else afterAuth("Parol o'rnatildi. Endi email va parol bilan kirishingiz mumkin.");
   }catch(e){
     const c = e && e.code;
@@ -3604,7 +3733,7 @@ async function placeOrder(paymentMethod){
   const o = {id:'o'+Date.now().toString(36), uid:'', email:user.email, name:user.name, phone:user.phone, status:'new', created:Date.now(), paymentMethod,
     items:rows.map(r=>({id:r.x.id, t:r.x.t, q:r.q, p:r.x.p})), sum, ship, total:sum+ship, pickup:pi ? pkName(pi.d)+', '+pi.r.name : ''};
   try{
-    if(FB_CFG){ await fbInit(); const u = fb.auth.currentUser; if(!u) throw new Error('Kirmagansiz'); o.uid = u.uid; await fb.F.setDoc(fb.F.doc(fb.db,'orders',o.id), o); }
+    if(hasFbSession()){ await fbInit(); const u = fb.auth.currentUser; if(!u) throw new Error('Kirmagansiz'); o.uid = u.uid; await fb.F.setDoc(fb.F.doc(fb.db,'orders',o.id), o); }
     else { const all = store.get('mb_orders',[]); all.unshift(o); store.set('mb_orders',all); }
   }catch(e){ toast(fbErrMsg(e)); return; }
   cart = {}; store.set(ukey('mb_cart'),cart); renderAll(); closeModal('payment'); closeAll(); toast("Buyurtma qabul qilindi! Tez orada bog'lanamiz");
@@ -3723,7 +3852,7 @@ function openMyOrders(){
   const request = myOrdRequest;
   openModal('myOrders');
   $('#myOrdersBody').innerHTML = '<p class="sub">Buyurtmalar yuklanmoqda…</p>';
-  if(!FB_CFG){
+  if(!hasFbSession()){
     renderMyOrders(store.get('mb_orders',[]).filter(o=>(o.email||'').toLowerCase()===user.email.toLowerCase()));
     return;
   }
@@ -3749,7 +3878,7 @@ async function confirmReceived(id, button){
   if(!user || !id) return;
   button.disabled = true;
   try{
-    if(FB_CFG){
+    if(hasFbSession()){
       await fbInit();
       const currentUser = fb.auth.currentUser;
       if(!currentUser || currentUser.uid!==user.uid) throw new Error('auth-required');
@@ -3771,7 +3900,7 @@ $('#myOrdersBody').addEventListener('click',e=>{
 });
 
 renderAcct();
-if(authRequired){ renderAuth('login'); openModal('auth'); }
+if(authRequired){ window.mbAuthMode = 'welcome'; renderAuth('welcome'); openModal('auth'); }
 if(FB_CFG) fbInit();
 
 /* ============ TOPSHIRISH PUNKTLARI (viloyat → tuman) ============ */
